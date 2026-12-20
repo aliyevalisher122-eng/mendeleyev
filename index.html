@@ -177,6 +177,7 @@ sub,sup{font-size:.72em;line-height:0}
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
 const CHANNEL="https://t.me/mendelyevkundaligi";
+if(/MendeleyevApp/.test(navigator.userAgent))window.MK_APP=true;
 const API=(window.MK_API||"").replace(/\/$/,"");
 async function call(path,{method="GET",body}={}){
   const r=await fetch(API+path,{method,headers:Object.assign({"content-type":"application/json"},S.token?{"x-session":S.token}:{}),body:body?JSON.stringify(body):undefined});
@@ -208,7 +209,7 @@ S.dirty=Object.assign({a:{},log:[],bon:{},certs:[]},S.dirty||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let BOOKS=[];let view={name:"home"};let RUN=null;
 
-const PROG=[{code:"M-1",books:["b1","b2","b3"],name:"1-bosqich",els:"H · He · Li",parts:"I, II va III qismlar"}];
+let PROG=[{code:"M-1",books:["b1","b2","b3"],name:"1-bosqich",els:"H · He · Li",parts:"I, II va III qismlar"}];
 function progStats(p){let n=0,att=0,solved=0,coins=0,have=0;for(const b of BOOKS){if(!p.books.includes(b.id))continue;have++;for(const s of b.sections){const t=secStats(s);n+=t.n;att+=t.att;solved+=t.solved;coins+=t.coins}}
   return {n,att,solved,coins,pct:n?Math.round(100*solved/n):0,done:have==p.books.length&&n>0&&att==n,prog:n?Math.round(100*att/n):0}}
 let syncT=null,syncing=false;
@@ -585,7 +586,10 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 (()=>{const c=document.getElementById('clk');const f=()=>{const d=new Date();c.textContent=`${d.getHours()}:${pad(d.getMinutes())}`};f();setInterval(f,30000)})();
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
-Promise.all(["data/b1.json","data/b2.json","data/b3.json"].map(u=>fetch(u).then(r=>r.json()))).then(bs=>{BOOKS=bs;render();if(API&&S.token&&S.user){call("/me").then(r=>{S.user=Object.assign(S.user,r.user);save();render()}).catch(()=>{});flush()}setTimeout(()=>{const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),500)}},900)}).catch(()=>{main().innerHTML='<div class="card">Ma\'lumotlarni yuklab bo\'lmadi. Sahifani yangilang.</div>'});
+fetch("data/books.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({books:["b1","b2","b3"]})).then(cfg=>{
+  if(cfg.programs&&cfg.programs.length)PROG=cfg.programs;
+  return Promise.all(cfg.books.map(id=>fetch("data/"+id+".json",{cache:"no-cache"}).then(r=>r.json())));
+}).then(bs=>{BOOKS=bs;render();if(API&&S.token&&S.user){call("/me").then(r=>{S.user=Object.assign(S.user,r.user);save();render()}).catch(()=>{});flush()}setTimeout(()=>{const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),500)}},900)}).catch(()=>{main().innerHTML='<div class="card">Ma\'lumotlarni yuklab bo\'lmadi. Sahifani yangilang.</div>'});
 }
 </script>
 </body>

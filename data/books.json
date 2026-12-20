@@ -1,0 +1,20 @@
+{
+ "books": [
+  "b1",
+  "b2",
+  "b3"
+ ],
+ "programs": [
+  {
+   "code": "M-1",
+   "books": [
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "name": "1-bosqich",
+   "els": "H · He · Li",
+   "parts": "I, II va III qismlar"
+  }
+ ]
+}
