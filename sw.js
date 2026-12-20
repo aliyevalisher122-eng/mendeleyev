@@ -1,5 +1,5 @@
 // Mendeleyev kundaligi — tez ochilish va internetsiz ishlash uchun kesh
-const CACHE = "mk-v1";
+const CACHE = "mk-v2";
 const CORE = ["./", "index.html", "manifest.json", "data/books.json",
   "fonts/manrope-latin-500-normal.woff2", "fonts/manrope-latin-600-normal.woff2",
   "fonts/manrope-latin-700-normal.woff2", "fonts/manrope-latin-800-normal.woff2",
@@ -13,11 +13,12 @@ self.addEventListener("fetch", e => {
   if (r.method !== "GET" || u.origin !== location.origin) return;
   const fresh = r.mode === "navigate" || u.pathname.endsWith("/index.html") || u.pathname.endsWith("/") || u.pathname.endsWith("books.json") || u.pathname.endsWith("sw.js");
   if (fresh) {
-    // Darrov keshdan beramiz, orqa fonda yangilaymiz
+    // Avval internetdan (yangi versiya darrov keladi), 2,5 soniyada javob bo'lmasa yoki internet yo'q bo'lsa — keshdan
     e.respondWith(caches.open(CACHE).then(async c => {
       const hit = await c.match(r, { ignoreSearch: true });
-      const net = fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }).catch(() => hit);
-      return hit || net;
+      const net = fetch(r.url, { cache: "no-cache" }).then(res => { if (res.ok) c.put(r, res.clone()); return res; });
+      if (!hit) return net;
+      return Promise.race([net.catch(() => hit), new Promise(ok => setTimeout(() => ok(hit), 2500))]);
     }));
   } else {
     // Kitoblar (?v=...), shriftlar, rasmlar: keshdan, bo'lmasa internetdan

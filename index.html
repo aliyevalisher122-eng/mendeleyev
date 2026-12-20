@@ -196,7 +196,7 @@ function fm(t){
   return esc(t).split(/(\s+)/).map(tok=>{
     if(!/[A-Z]/.test(tok)||/^[A-D]\)/.test(tok)) return tok;
     let s=tok.replace(/\*/g,"·").replace(/\^([0-9]*[+\-−–]+[0-9]*)/g,(m,a)=>"<sup>"+a.replace(/[−–]/g,"−").replace(/-/g,"−")+"</sup>");
-    s=s.replace(/(^|[^<\/a-z])([A-Z][a-z]?|\)|\])(\d+)/g,(m,p,a,b)=>p+a+"<sub>"+b+"</sub>");
+    s=s.replace(/(?<![<\/a-z])([A-Z][a-z]?|\)|\])(\d+)/g,(m,a,b)=>a+"<sub>"+b+"</sub>");
     s=s.replace(/(<\/sub>|[a-z\)])(\d+)(?=[A-Z(\[]|$|[,.;:?])/g,(m,a,b)=>a+"<sub>"+b+"</sub>");
     return s;
   }).join("");
