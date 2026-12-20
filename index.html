@@ -209,6 +209,8 @@ S.dirty=Object.assign({a:{},log:[],bon:{},certs:[]},S.dirty||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let BOOKS=[];let view={name:"home"};let RUN=null;
 
+const ROMN=["I","II","III","IV","V","VI","VII","VIII","IX","X"],ELS=["H","He","Li","Be","B","C","N","O","F","Ne"],COVC=["","background:#3B1D6E","background:#0E5E4E","background:#7A2E0E","background:#1F4E8C","background:#5A3E00","background:#0B5563","background:#6B1F4B","background:#2E5E1E","background:#41306B"];const RN=id=>ROMN[(+String(id).slice(1))-1]||id;
+const BC=f=>Object.fromEntries(BOOKS.map(b=>[b.id,f(b)]));
 let PROG=[{code:"M-1",books:["b1","b2","b3"],name:"1-bosqich",els:"H · He · Li",parts:"I, II va III qismlar"}];
 function progStats(p){let n=0,att=0,solved=0,coins=0,have=0;for(const b of BOOKS){if(!p.books.includes(b.id))continue;have++;for(const s of b.sections){const t=secStats(s);n+=t.n;att+=t.att;solved+=t.solved;coins+=t.coins}}
   return {n,att,solved,coins,pct:n?Math.round(100*solved/n):0,done:have==p.books.length&&n>0&&att==n,prog:n?Math.round(100*att/n):0}}
@@ -332,8 +334,8 @@ function home(){
   let h=`<button class="gift" data-tab="gift"><div style="font-size:34px">🎁</div><div><span class="soon">TEZ KUNDA</span><div style="font-weight:800">Yaqinda reytingdagi eng faol o'quvchilar sovg'aga ega bo'lishadi!</div><div class="small">MenCoin yig'ishda davom eting</div></div></button>`;
   PROG.forEach(p=>{const t=progStats(p),c=S.certs[p.code];h+=`<button class="mcard" data-act="cert" data-code="${p.code}"><div class="seal">${p.code}</div><div class="sp"><b>${c?`${p.code} sertifikati olindi ✓`:`${p.code} sertifikati`}</b><div class="small" style="opacity:.85;margin-bottom:6px">${c?`${c.pct}% · ${fmtC(c.coins)} MenCoin · ${fmtDT(c.at)}`:`${p.parts} tugatilganda beriladi · ${t.att}/${t.n} savol ishlandi`}</div>${c?'':`<div class="bar"><b style="width:${t.prog}%"></b></div>`}</div><span style="font-size:22px;opacity:.8">›</span></button>`});
   h+=`<h2 class="sec">Kitoblar</h2>`;
-  BOOKS.forEach((b,i)=>{const t=bookStats(b);h+=`<button class="book" data-book="${b.id}"><div class="cover" style="${['','background:#3B1D6E','background:#0E5E4E'][i]||''}"><small>${i+1}</small><b>${['H','He','Li'][i]||''}</b><small>${['I','II','III'][i]||''} qism</small></div><div class="sp"><h3>${esc(b.part)}</h3><div class="small mut">${esc(b.subtitle)}</div><div class="row small" style="margin:8px 0 6px"><b>${t.pct}%</b><span class="mut">o'zlashtirildi</span><span class="sp"></span><span class="coin" style="background:var(--bg);padding:3px 10px 3px 3px;color:var(--ink)"><i style="width:20px;height:20px;font-size:9px">MC</i>${fmtC(t.coins)}</span></div><div class="bar"><b style="width:${t.pct}%"></b></div></div></button>`});
-  const next=[["4","Be","IV qism"],["5","B","V qism"],["6","C","VI qism"]];
+  BOOKS.forEach((b,i)=>{const t=bookStats(b);h+=`<button class="book" data-book="${b.id}"><div class="cover" style="${COVC[+b.id.slice(1)-1]||''}"><small>${b.id.slice(1)}</small><b>${ELS[+b.id.slice(1)-1]||''}</b><small>${RN(b.id)} qism</small></div><div class="sp"><h3>${esc(b.part)}</h3><div class="small mut">${esc(b.subtitle)}</div><div class="row small" style="margin:8px 0 6px"><b>${t.pct}%</b><span class="mut">o'zlashtirildi</span><span class="sp"></span><span class="coin" style="background:var(--bg);padding:3px 10px 3px 3px;color:var(--ink)"><i style="width:20px;height:20px;font-size:9px">MC</i>${fmtC(t.coins)}</span></div><div class="bar"><b style="width:${t.pct}%"></b></div></div></button>`});
+  const nb=BOOKS.length?+BOOKS[BOOKS.length-1].id.slice(1):0;const next=[1,2,3].map(k=>nb+k).filter(z=>z<=10).map(z=>[String(z),ELS[z-1],ROMN[z-1]+" qism"]);
   next.forEach(([z,s,p])=>h+=`<div class="book locked"><div class="cover" style="background:#5B6684"><small>${z}</small><b>${s}</b><small>${p}</small></div><div class="sp"><h3>${p}</h3><div class="small mut">Tez orada qo'shiladi</div></div></div>`);
   shell(`Salom, ${esc(S.user.first)}!`,"Bugun nimani o'rganamiz?",h,{tab:"home"});
   document.querySelector('.top').insertAdjacentHTML('beforeend',`<div class="stat"><div><b>${fmtC(tot)}</b><span>MenCoin</span></div><div><b>${n?Math.round(100*sv/n):0}%</b><span>o'zlashtirish</span></div><div><b>${rk}</b><span>reytingda</span></div></div>`);
@@ -374,14 +376,14 @@ function startRun(mode){
 }
 function parseNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s/g,"").replace(/,/g,".").replace(/[×x·]/g,"*");
-  t=t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>"^"+[...m].map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join(""));
-  let m=t.match(/^([+-]?\d*\.?\d+)\*10\^?([+-]?\d+)$/);if(m)return parseFloat(m[1])*Math.pow(10,+m[2]);
+  t=t.replace(/⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>"^"+[...m].map(c=>c=="⁻"?"-":"⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join(""));
+  t=t.replace(/^10\^/,"1*10^").replace(/−/g,"-");let m=t.match(/^([+-]?\d*\.?\d+)\*10\^?([+-]?\d+)$/);if(m)return parseFloat(m[1])*Math.pow(10,+m[2]);
   m=t.match(/^([+-]?\d*\.?\d+)e([+-]?\d+)$/i);if(m)return parseFloat(m[1])*Math.pow(10,+m[2]);
   t=t.replace(/%$/,"");return /^[+-]?\d*\.?\d+$/.test(t)?parseFloat(t):NaN;
 }
 const EL={na:"Na",natriy:"Na",ne:"Ne",neon:"Ne",v:"V",vanadiy:"V",n:"N",azot:"N",s:"S",oltingugurt:"S",p:"P",fosfor:"P",si:"Si",kremniy:"Si",ca:"Ca",kalsiy:"Ca",as:"As",margimush:"As",mishyak:"As",cr:"Cr",xrom:"Cr",f:"F",ftor:"F",al:"Al",alyuminiy:"Al",h:"H",vodorod:"H",cl:"Cl",xlor:"Cl",br:"Br",brom:"Br",c:"C",uglerod:"C"};
 function comp(t){
-  t=String(t).replace(/[₀₁₂₃₄₅₆₇₈₉]/g,c=>"₀₁₂₃₄₅₆₇₈₉".indexOf(c)).replace(/\s+/g,"").replace(/\[/g,"(").replace(/\]/g,")");
+  t=String(t).replace(/J/g,"I").replace(/[₀₁₂₃₄₅₆₇₈₉]/g,c=>"₀₁₂₃₄₅₆₇₈₉".indexOf(c)).replace(/\s+/g,"").replace(/\[/g,"(").replace(/\]/g,")");
   if(!/^[A-Za-z0-9()]+$/.test(t))return null;
   const st=[{}];let i=0;
   while(i<t.length){const c=t[i];
@@ -401,7 +403,8 @@ function check(it){
   if(it.t=="fm"){const u=comp(RUN.vals[0]||"");return {ok:!!u&&u==comp(it.a)}}
   if(it.t=="nm") return {ok:nmOk(RUN.vals[0]||"",it.a)};
   if(it.t=="el"){const v=(RUN.vals[0]||"").trim().toLowerCase().replace(/[^a-z']/g,"");return {ok:(EL[v]||"")==it.a}}
-  const tol=it.tol??0.05;const per=it.f.map((f,k)=>Math.abs(parseNum(RUN.vals[k])-f[1])<=Math.max(tol,Math.abs(f[1])*0.002));
+  if(it.rt){const u=it.f.map((f,k)=>parseNum(RUN.vals[k]));const ok=u.every(x=>x>0)&&Math.abs(u[0]/u[1]-it.f[0][1]/it.f[1][1])<=0.02*it.f[0][1]/it.f[1][1];return {ok,per:it.f.map(()=>ok)}}
+  const tol=it.tol??0.05;const per=it.f.map((f,k)=>{const raw=RUN.vals[k]||"";if(it.pw&&!/\^|[⁰¹²³⁴⁵⁶⁷⁸⁹]|e/i.test(raw))return false;return Math.abs(parseNum(raw)-f[1])<=Math.max(tol,Math.abs(f[1])*0.002)});
   return {ok:per.every(Boolean),per};
 }
 function quiz(){
@@ -415,7 +418,7 @@ function quiz(){
   if(it.t=="mcq"){body+=`<div class="opts">${Object.entries(it.o).map(([k,v])=>{let c="";if(ck){if(k==it.a)c="ok";else if(k==RUN.sel)c="bad"}else if(k==RUN.sel)c="sel";return `<button class="opt ${c}" data-opt="${k}" ${ck?'disabled':''}><span class="L">${k}</span><span>${fm(v)}</span></button>`}).join('')}</div>`}
   else if(it.t=="fm"||it.t=="nm"){const r=ck?check(it):null,F=it.t=="fm";body+=`<div class="inp"><label>${F?"Formula":"Nomi"}<input id="v0" value="${esc(RUN.vals[0]||"")}" autocomplete="off" autocapitalize="${F?'off':'sentences'}" spellcheck="false" ${ck?'disabled':''} class="${ck?(r.ok?'ok':'bad'):''}" placeholder="${F?'masalan: Al2O3':'masalan: Temir(III) oksid'}">${ck&&!r.ok?`<em>To'g'ri: ${F?fm(it.a):esc(it.a)}</em>`:''}</label></div><div class="hint">${F?"Indekslarni oddiy raqam bilan yozing: Ca3(PO4)2. Harflarning katta-kichikligi muhim.":"Valentlikni rim raqami bilan qavsda yozing: Temir(III) oksid."}</div>`}
   else if(it.t=="el"){const r=ck?check(it):null;body+=`<div class="inp"><label>Element belgisi<input id="v0" value="${esc(RUN.vals[0]||"")}" autocomplete="off" autocapitalize="off" ${ck?'disabled':''} class="${ck?(r.ok?'ok':'bad'):''}" placeholder="masalan: Na">${ck&&!r.ok?`<em>To'g'ri: ${esc(it.a)}</em>`:''}</label></div>`}
-  else{const r=ck?check(it):null;body+=`<div class="inp">${it.f.map((f,k)=>`<label>${esc(f[0])}<input id="v${k}" inputmode="decimal" value="${esc(RUN.vals[k]||"")}" autocomplete="off" ${ck?'disabled':''} class="${ck?(r.per[k]?'ok':'bad'):''}">${ck&&!r.per[k]?`<em>To'g'ri: ${String(f[1]).replace('.',',')}</em>`:''}</label>`).join('')}</div><div class="hint">Kasr sonni vergul yoki nuqta bilan yozish mumkin. Katta sonlar: 6,02·10^23 yoki 6.02e23.</div>`}
+  else{const r=ck?check(it):null;body+=`<div class="inp">${it.f.map((f,k)=>`<label>${fm(f[0])}<input id="v${k}" inputmode="${it.pw||it.show?'text':'decimal'}" autocapitalize="off" spellcheck="false" value="${esc(RUN.vals[k]||"")}" autocomplete="off" ${ck?'disabled':''} class="${ck?(r.per[k]?'ok':'bad'):''}">${ck&&!r.per[k]?`<em>To'g'ri: ${it.show&&it.f.length==1?esc(it.show).replace(/\^(-?\d+)/,'<sup>$1</sup>'):String(f[1]).replace('.',',')}${it.rt&&k==1?' (yoki shunga proporsional)':''}</em>`:''}</label>`).join('')}</div><div class="hint">${it.rt?"Mol nisbatini butun sonlarda yozing, masalan 2 va 5 (2 : 5).":it.pw?"Darajada yozing: 2,5*10^4 yoki 2.5·10^4.":"Kasr sonni vergul yoki nuqta bilan yozish mumkin. Katta sonlar: 6,02*10^23 yoki 6.02e23."}</div>`}
   if(!ck) body+=`<div style="height:16px"></div><button class="btn" data-act="check" id="ckb">Tekshirish</button>`;
   else{const L=RUN.res[RUN.res.length-1];body+=`<div style="height:170px"></div><div class="fb ${L.ok?'ok':'bad'}"><h4>${L.ok?'To\'g\'ri! ✓':'Noto\'g\'ri'}</h4><p>${esc(L.msg)}</p><button class="btn" data-act="next"><span>${RUN.i+1<RUN.items.length?'Keyingi':'Natijani ko\'rish'}</span></button></div>`}
   const app=document.getElementById('app');
@@ -462,13 +465,13 @@ async function loadRank(){if(!API||!S.token||RK.loading)return;RK.loading=true;
   if(view.name=="rank")rank();else if(view.name=="home")home();else if(view.name=="gift")gifts()}
 function ranking(kind){
   if(API){const N=BOOKN(),tn=Object.values(N).reduce((a,b)=>a+b,0);
-    const meL={name:`${S.user.first} ${S.user.last}`,me:true,all:total(),week:weekCoins(),b1:bookStats(BOOKS[0]).coins,b2:BOOKS[1]?bookStats(BOOKS[1]).coins:0,b3:BOOKS[2]?bookStats(BOOKS[2]).coins:0,pct:(()=>{let n=0,s=0;BOOKS.forEach(b=>{const t=bookStats(b);n+=t.n;s+=t.solved});return n?Math.round(100*s/n):0})()};
-    const rows=(RK.rows||[]).filter(r=>!r.me).map(r=>{const bk=r.books||{};const sv=Object.values(bk).reduce((a,b)=>a+(b.solved||0),0);return {name:r.name,all:r.total,week:r.week,b1:(bk.b1||{}).coins||0,b2:(bk.b2||{}).coins||0,b3:(bk.b3||{}).coins||0,pct:tn?Math.round(100*sv/tn):0}});
+    const meL={name:`${S.user.first} ${S.user.last}`,me:true,all:total(),week:weekCoins(),...BC(b=>bookStats(b).coins),pct:(()=>{let n=0,s=0;BOOKS.forEach(b=>{const t=bookStats(b);n+=t.n;s+=t.solved});return n?Math.round(100*s/n):0})()};
+    const rows=(RK.rows||[]).filter(r=>!r.me).map(r=>{const bk=r.books||{};const sv=Object.values(bk).reduce((a,b)=>a+(b.solved||0),0);return {name:r.name,all:r.total,week:r.week,...BC(b=>(bk[b.id]||{}).coins||0),pct:tn?Math.round(100*sv/tn):0}});
     rows.push(meL);const k=kind=="all"?"all":kind=="week"?"week":kind;
     if(!RK.rows&&!RK.loading&&Date.now()-RK.at>30000)setTimeout(loadRank,0);
     return rows.sort((a,b)=>b[k]-a[k]).map(r=>Object.assign(r,{val:r[k]}));}
-  const me=S.user?{name:`${S.user.first} ${S.user.last}`,me:true,all:total(),week:weekCoins(),b1:bookStats(BOOKS[0]).coins,b2:BOOKS[1]?bookStats(BOOKS[1]).coins:0,b3:BOOKS[2]?bookStats(BOOKS[2]).coins:0,pct:(()=>{let n=0,s=0;BOOKS.forEach(b=>{const t=bookStats(b);n+=t.n;s+=t.solved});return n?Math.round(100*s/n):0})()}:null;
-  const rows=SAMPLE.map(r=>{const b3=Math.round(r[5]*0.7);return {name:`${r[0]} ${r[1]}`,all:r[2]+b3,week:r[3],b1:r[4],b2:r[5],b3,pct:Math.round(100*(r[2]+b3)/4700)}});
+  const me=S.user?{name:`${S.user.first} ${S.user.last}`,me:true,all:total(),week:weekCoins(),...BC(b=>bookStats(b).coins),pct:(()=>{let n=0,s=0;BOOKS.forEach(b=>{const t=bookStats(b);n+=t.n;s+=t.solved});return n?Math.round(100*s/n):0})()}:null;
+  const rows=SAMPLE.map(r=>{const b3=Math.round(r[5]*0.7);return {name:`${r[0]} ${r[1]}`,...BC(b=>0),all:r[2]+b3,week:r[3],b1:r[4],b2:r[5],b3,pct:Math.round(100*(r[2]+b3)/4700)}});
   if(me)rows.push(me);const k=kind=="all"?"all":kind=="week"?"week":kind;
   return rows.sort((a,b)=>b[k]-a[k]).map(r=>Object.assign(r,{val:r[k]}));
 }
@@ -476,7 +479,7 @@ let rkTab="all";
 function rank(){
   const rows=ranking(rkTab);const mi=rows.findIndex(r=>r.me);
   let h=`<button class="gift" data-tab="gift"><div style="font-size:30px">🏆</div><div><span class="soon">TEZ KUNDA</span><div style="font-weight:800">Reytingdagi eng faol o'quvchilar sovg'aga ega bo'lishadi</div></div></button>
-  <div class="tabs">${[["all","Umumiy"],["b1","I"],["b2","II"],["b3","III"],["week","Hafta"]].map(([k,l])=>`<button data-rk="${k}" class="${rkTab==k?'on':''}">${l}</button>`).join('')}</div>`;
+  <div class="tabs" style="overflow-x:auto">${[["all","Umumiy"],...BOOKS.map(b=>[b.id,RN(b.id)]),["week","Hafta"]].map(([k,l])=>`<button data-rk="${k}" class="${rkTab==k?'on':''}">${l}</button>`).join('')}</div>`;
   rows.forEach((r,i)=>h+=`<div class="lb ${r.me?'me':''}"><div class="pl ${i<3?'p'+(i+1):''}">${i+1}</div><div class="sp"><b>${esc(r.name)}${r.me?' (siz)':''}</b><div class="small mut">o'zlashtirish ${r.pct}%</div></div><span class="coin" style="background:var(--bg);color:var(--ink);padding:3px 10px 3px 3px"><i style="width:20px;height:20px;font-size:9px">MC</i>${fmtC(r.val)}</span></div>`);
   if(mi>0){const up=rows[Math.max(0,mi-1)];h+=`<div class="mebar">Siz ${mi+1}-o'rindasiz. ${mi>0?`${mi}-o'ringa chiqish uchun yana ${fmtC(up.val-rows[mi].val+0.1)} MenCoin kerak.`:''}</div>`}
   h+=API?`<p class="note">${RK.loading?"Yangilanmoqda…":RK.err?"Reytingni yuklab bo'lmadi: "+esc(RK.err):"Barcha o'quvchilar · "+(RK.count||rows.length)+" kishi"} · <a href="#" data-act="rkr">Yangilash</a></p>`:`<p class="note">Boshqa o'quvchilar — namuna ma'lumotlar. Haqiqiy ilovada barcha o'quvchilar ko'rinadi.</p>`;
@@ -503,7 +506,7 @@ function teachApi(){
   const rows=TE.rows.filter(r=>r.role=="student"&&(!TE.g||(r.group||"—")==TE.g));
   h+=`<div class="tabs" style="flex-wrap:wrap">${[["","Hammasi"]].concat(groups.map(g=>[g,g])).map(([k,l])=>`<button data-tg="${esc(k)}" class="${TE.g==k?'on':''}">${esc(l)}</button>`).join('')}</div>`;
   const pc=(r,id)=>{const b=(r.books||{})[id];return b?Math.round(100*b.solved/(N[id]||1)):0};
-  h+=`<div class="card scroll"><table><thead><tr><th>O'quvchi</th><th>Guruh</th><th class="n">MenCoin</th><th class="n">I</th><th class="n">II</th><th class="n">III</th><th class="n">M-1</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td class="small">${esc(r.group||"—")}</td><td class="n">${fmtC(r.total)}</td><td class="n">${pc(r,"b1")}%</td><td class="n">${pc(r,"b2")}%</td><td class="n">${pc(r,"b3")}%</td><td class="n" style="white-space:nowrap">${r.certs&&r.certs["M-1"]!=null?'✓ '+r.certs["M-1"]+'%':'—'}</td></tr>`).join('')||`<tr><td colspan="7" class="mut">Hali o'quvchi yo'q. O'quvchilar ilovada guruh kodini kiritgach shu yerda ko'rinadi.</td></tr>`}</tbody></table></div>
+  h+=`<div class="card scroll"><table><thead><tr><th>O'quvchi</th><th>Guruh</th><th class="n">MenCoin</th>${BOOKS.map(b=>`<th class="n">${RN(b.id)}</th>`).join('')}${PROG.map(p=>`<th class="n">${p.code}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td class="small">${esc(r.group||"—")}</td><td class="n">${fmtC(r.total)}</td>${BOOKS.map(b=>`<td class="n">${pc(r,b.id)}%</td>`).join('')}${PROG.map(p=>`<td class="n" style="white-space:nowrap">${r.certs&&r.certs[p.code]!=null?'✓ '+r.certs[p.code]+'%':'—'}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${3+BOOKS.length+PROG.length}" class="mut">Hali o'quvchi yo'q. O'quvchilar ilovada guruh kodini kiritgach shu yerda ko'rinadi.</td></tr>`}</tbody></table></div>
   <p class="note">Jami: ${rows.length} o'quvchi · <a href="#" data-act="ter">Yangilash</a></p>`;
   shell("Ustoz paneli","O'quvchilar natijalari",h,{tab:"teach"});
 }
@@ -511,9 +514,9 @@ function teach(){
   if(API)return teachApi();
   const rows=ranking("all");
   let h=`<div class="card small" style="background:#E3F2FD;color:#0B3B70;border:0">Ustoz paneli. Haqiqiy ilovada faqat ustoz akkauntiga ochiladi va guruh bo'yicha filtrlanadi. Siz bilan birga ko'rsatilgan boshqa o'quvchilar — namuna ma'lumotlar.</div>
-  <div class="card scroll"><table><thead><tr><th>O'quvchi</th><th class="n">MenCoin</th><th class="n">I qism</th><th class="n">II qism</th><th class="n">III qism</th><th class="n">M-1</th></tr></thead><tbody>${rows.map(r=>`<tr ${r.me?'style="background:light-dark(#FFF9E5,#2A2610)"':''}><td>${esc(r.name)}</td><td class="n">${fmtC(r.all)}</td><td class="n">${r.me?bookStats(BOOKS[0]).pct:Math.min(100,Math.round(100*r.b1/1150))}%</td><td class="n">${r.me?bookStats(BOOKS[1]).pct:Math.min(100,Math.round(100*r.b2/1450))}%</td><td class="n">${r.me?bookStats(BOOKS[2]).pct:Math.min(100,Math.round(100*r.b3/2300))}%</td><td class="n" style="white-space:nowrap">${r.me?(S.certs["M-1"]?'✓ '+S.certs["M-1"].pct+'%':progStats(PROG[0]).prog+'%'):(r.all>=2400?'✓ '+r.pct+'%':Math.round(100*r.all/2400)+'%')}</td></tr>`).join('')}</tbody></table></div>`;
+  <div class="card scroll"><table><thead><tr><th>O'quvchi</th><th class="n">MenCoin</th>${BOOKS.map(b=>`<th class="n">${RN(b.id)} qism</th>`).join('')}<th class="n">M-1</th></tr></thead><tbody>${rows.map(r=>`<tr ${r.me?'style="background:light-dark(#FFF9E5,#2A2610)"':''}><td>${esc(r.name)}</td><td class="n">${fmtC(r.all)}</td>${BOOKS.map(b=>`<td class="n">${r.me?bookStats(b).pct:Math.min(100,Math.round(100*(r[b.id]||0)/(({b1:1150,b2:1450,b3:2300})[b.id]||2000)))}%</td>`).join('')}<td class="n" style="white-space:nowrap">${r.me?(S.certs["M-1"]?'✓ '+S.certs["M-1"].pct+'%':progStats(PROG[0]).prog+'%'):(r.all>=2400?'✓ '+r.pct+'%':Math.round(100*r.all/2400)+'%')}</td></tr>`).join('')}</tbody></table></div>`;
   h+=`<h2 class="sec">${esc(S.user.first)} ${esc(S.user.last)} — bo'limlar bo'yicha</h2><div class="card scroll"><table><thead><tr><th>Bo'lim</th><th class="n">Ishlangan</th><th class="n">To'g'ri</th><th class="n">%</th></tr></thead><tbody>`;
-  BOOKS.forEach(b=>b.sections.forEach(s=>{const t=secStats(s);h+=`<tr><td>${({b1:"I",b2:"II",b3:"III"})[b.id]} · ${esc(s.title)}</td><td class="n">${t.att}/${t.n}</td><td class="n">${t.solved}</td><td class="n" style="color:${t.att&&t.pct<50?'var(--bad)':'inherit'}">${t.pct}%</td></tr>`}));
+  BOOKS.forEach(b=>b.sections.forEach(s=>{const t=secStats(s);h+=`<tr><td>${RN(b.id)} · ${esc(s.title)}</td><td class="n">${t.att}/${t.n}</td><td class="n">${t.solved}</td><td class="n" style="color:${t.att&&t.pct<50?'var(--bad)':'inherit'}">${t.pct}%</td></tr>`}));
   h+=`</tbody></table></div>`;
   shell("Ustoz paneli","O'quvchilar natijalari",h,{tab:"teach"});
 }
