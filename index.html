@@ -86,6 +86,23 @@ nav button svg{padding:3px 14px;box-sizing:content-box;border-radius:99px;transi
 nav button.on{opacity:1;font-weight:800}
 nav button.on svg{background:#FFD452;color:#13245A}
 nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:#FFC93C}
+.nycard{position:relative;overflow:hidden;border-radius:20px;padding:18px 18px 16px;margin-bottom:14px;color:#fff;background:linear-gradient(150deg,#0B3D2E,#14664A 55%,#0E4A6B);box-shadow:0 6px 18px rgba(10,60,40,.25)}
+.nycard h3{margin:4px 0 6px;font-size:21px;line-height:1.2}.nycard p{margin:0;font-size:14px;opacity:.92}
+.nycard .yr{display:inline-block;background:#FFD452;color:#3A2800;font-weight:800;font-size:12px;border-radius:99px;padding:3px 10px}
+.nycard .tree{position:absolute;right:10px;bottom:-4px;font-size:64px;opacity:.95;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.nycard .txt{padding-right:70px}
+.garland{position:absolute;left:0;right:0;bottom:-7px;height:14px;display:flex;justify-content:space-around;pointer-events:none}
+.garland i{width:9px;height:9px;border-radius:50%;animation:nyblink 1.6s infinite}
+.garland i:nth-child(4n+1){background:#FF4D4D}.garland i:nth-child(4n+2){background:#FFD452;animation-delay:.4s}.garland i:nth-child(4n+3){background:#4DD2FF;animation-delay:.8s}.garland i:nth-child(4n){background:#7CFF6B;animation-delay:1.2s}
+@keyframes nyblink{0%,100%{opacity:1;box-shadow:0 0 8px currentColor}50%{opacity:.35}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#snow i{position:absolute;top:-12px;color:#A9CBFF;text-shadow:0 0 2px #fff,0 0 4px rgba(80,130,220,.7);animation:nyfall linear infinite}
+@keyframes nyfall{to{transform:translateY(105vh) rotate(360deg)}}
+.nypop{position:fixed;inset:0;z-index:50;background:rgba(5,15,40,.72);display:flex;align-items:center;justify-content:center;padding:24px}
+.nypop .box{background:linear-gradient(160deg,#0B3D2E,#14664A);color:#fff;border-radius:24px;padding:26px 22px;text-align:center;max-width:340px;width:100%;animation:nyin .4s ease}
+.nypop .big{font-size:70px;line-height:1}.nypop h2{margin:10px 0 6px;font-size:26px}.nypop p{margin:0 0 18px;opacity:.92}
+@keyframes nyin{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#snow{display:none}.garland i{animation:none}}
 .note{font-size:12px;color:var(--mut);text-align:center;margin:8px 0}
 </style>
 <aside class="side"><div class="lg">Mk</div><h2>Mendeleyev kundaligi</h2><p>Kimyo ilovasi namunasi. Telefonda ochsangiz, butun ekranni egallaydi.</p><p>Muallif: Abdixashimov Bobomurod</p></aside>
@@ -333,10 +350,16 @@ function onboarding(){
 }
 
 // ---------- home ----------
+
+function isNY(){const d=new Date(),m=d.getMonth(),x=d.getDate();return (m==11&&x>=15)||(m==0&&x<=14)}
+function nyYear(){const d=new Date();return d.getMonth()==11?d.getFullYear()+1:d.getFullYear()}
+function nySnow(){if(!isNY()||document.getElementById('snow'))return;const s=document.createElement('div');s.id='snow';let h='';for(let i=0;i<26;i++){const sz=8+Math.random()*10;h+=`<i style="left:${Math.random()*100}%;font-size:${sz}px;opacity:${.5+Math.random()*.5};animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*14}s">${Math.random()<.5?'❄':'•'}</i>`}s.innerHTML=h;(document.getElementById('screen')||document.body).appendChild(s)}
+function nyCard(){if(!isNY())return '';const y=nyYear();const pre=new Date().getMonth()==11;return `<div class="nycard"><div class="txt"><span class="yr">${y}</span><h3>${pre?'Yangi yil yaqinlashmoqda!':'Yangi yil muborak!'}</h3><p>${pre?`${y}-yilni yangi bilimlar va ko'p MenCoin bilan kutib oling!`:`${y}-yil sizga omad, bilim va yuqori natijalar olib kelsin!`}</p></div><div class="tree">🎄</div><div class="garland">${'<i></i>'.repeat(12)}</div></div>`}
+function nyPop(){if(!isNY()||!S.user)return;const k='ny'+nyYear();if(S[k])return;S[k]=1;save();const d=document.createElement('div');d.className='nypop';d.innerHTML=`<div class="box"><div class="big">🎄</div><h2>${new Date().getMonth()==11?'Yangi yil yaqin!':'Yangi yil muborak!'}</h2><p>${esc(S.user.first)}, ${nyYear()}-yil sizga yangi bilimlar, ilhom va yuqori natijalar olib kelsin! ✨</p><button class="btn" id="nyok" style="background:#FFD452;color:#3A2800">Rahmat! 🎉</button></div>`;document.body.appendChild(d);d.querySelector('#nyok').onclick=()=>d.remove();d.onclick=e=>{if(e.target==d)d.remove()}}
 function home(){
   const tot=total();let n=0,sv=0;BOOKS.forEach(b=>{const t=bookStats(b);n+=t.n;sv+=t.solved});
   const rk=ranking("all").findIndex(r=>r.me)+1;
-  let h=`<button class="gift" data-tab="gift"><div style="font-size:34px">🎁</div><div><span class="soon">TEZ KUNDA</span><div style="font-weight:800">Yaqinda reytingdagi eng faol o'quvchilar sovg'aga ega bo'lishadi!</div><div class="small">MenCoin yig'ishda davom eting</div></div></button>`;
+  let h=nyCard()+`<button class="gift" data-tab="gift"><div style="font-size:34px">🎁</div><div><span class="soon">TEZ KUNDA</span><div style="font-weight:800">Yaqinda reytingdagi eng faol o'quvchilar sovg'aga ega bo'lishadi!</div><div class="small">MenCoin yig'ishda davom eting</div></div></button>`;
   PROG.forEach(p=>{const t=progStats(p),c=S.certs[p.code];h+=`<button class="mcard" data-act="cert" data-code="${p.code}"><div class="seal">${p.code}</div><div class="sp"><b>${c?`${p.code} sertifikati olindi ✓`:`${p.code} sertifikati`}</b><div class="small" style="opacity:.85;margin-bottom:6px">${c?`${c.pct}% · ${fmtC(c.coins)} MenCoin · ${fmtDT(c.at)}`:`${p.parts} tugatilganda beriladi · ${t.att}/${t.n} savol ishlandi`}</div>${c?'':`<div class="bar"><b style="width:${t.prog}%"></b></div>`}</div><span style="font-size:22px;opacity:.8">›</span></button>`});
   h+=`<h2 class="sec">Kitoblar</h2>`;
   BOOKS.forEach((b,i)=>{const t=bookStats(b);h+=`<button class="book" data-book="${b.id}"><div class="cover" style="${COVC[+b.id.slice(1)-1]||''}"><small>${b.id.slice(1)}</small><b>${ELS[+b.id.slice(1)-1]||''}</b><small>${RN(b.id)} qism</small></div><div class="sp"><h3>${esc(b.part)}</h3><div class="small mut">${esc(b.subtitle)}</div><div class="row small" style="margin:8px 0 6px"><b>${t.pct}%</b><span class="mut">o'zlashtirildi</span><span class="sp"></span><span class="coin" style="background:var(--bg);padding:3px 10px 3px 3px;color:var(--ink)"><i style="width:20px;height:20px;font-size:9px">MC</i>${fmtC(t.coins)}</span></div><div class="bar"><b style="width:${t.pct}%"></b></div></div></button>`});
@@ -598,7 +621,7 @@ function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 fetch("data/books.json").then(r=>r.json()).catch(()=>({books:["b1","b2","b3"]})).then(cfg=>{
   if(cfg.programs&&cfg.programs.length)PROG=cfg.programs;
   return Promise.all(cfg.books.map(id=>fetch("data/"+id+".json?v="+((cfg.ver||{})[id]||1)).then(r=>r.json())));
-}).then(bs=>{BOOKS=bs;render();if(API&&S.token&&S.user){call("/me").then(r=>{S.user=Object.assign(S.user,r.user);save();render()}).catch(()=>{});flush()}setTimeout(()=>{const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),400)}},250)}).catch(()=>{main().innerHTML='<div class="card">Ma\'lumotlarni yuklab bo\'lmadi. Sahifani yangilang.</div>'});
+}).then(bs=>{BOOKS=bs;render();nySnow();setTimeout(nyPop,700);if(API&&S.token&&S.user){call("/me").then(r=>{S.user=Object.assign(S.user,r.user);save();render()}).catch(()=>{});flush()}setTimeout(()=>{const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),400)}},250)}).catch(()=>{main().innerHTML='<div class="card">Ma\'lumotlarni yuklab bo\'lmadi. Sahifani yangilang.</div>'});
 }
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
