@@ -586,11 +586,12 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 (()=>{const c=document.getElementById('clk');const f=()=>{const d=new Date();c.textContent=`${d.getHours()}:${pad(d.getMinutes())}`};f();setInterval(f,30000)})();
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
-fetch("data/books.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>({books:["b1","b2","b3"]})).then(cfg=>{
+fetch("data/books.json").then(r=>r.json()).catch(()=>({books:["b1","b2","b3"]})).then(cfg=>{
   if(cfg.programs&&cfg.programs.length)PROG=cfg.programs;
-  return Promise.all(cfg.books.map(id=>fetch("data/"+id+".json",{cache:"no-cache"}).then(r=>r.json())));
-}).then(bs=>{BOOKS=bs;render();if(API&&S.token&&S.user){call("/me").then(r=>{S.user=Object.assign(S.user,r.user);save();render()}).catch(()=>{});flush()}setTimeout(()=>{const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),500)}},900)}).catch(()=>{main().innerHTML='<div class="card">Ma\'lumotlarni yuklab bo\'lmadi. Sahifani yangilang.</div>'});
+  return Promise.all(cfg.books.map(id=>fetch("data/"+id+".json?v="+((cfg.ver||{})[id]||1)).then(r=>r.json())));
+}).then(bs=>{BOOKS=bs;render();if(API&&S.token&&S.user){call("/me").then(r=>{S.user=Object.assign(S.user,r.user);save();render()}).catch(()=>{});flush()}setTimeout(()=>{const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),400)}},250)}).catch(()=>{main().innerHTML='<div class="card">Ma\'lumotlarni yuklab bo\'lmadi. Sahifani yangilang.</div>'});
 }
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
