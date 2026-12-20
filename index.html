@@ -103,6 +103,11 @@ nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;heig
 .nypop .big{font-size:70px;line-height:1}.nypop h2{margin:10px 0 6px;font-size:26px}.nypop p{margin:0 0 18px;opacity:.92}
 @keyframes nyin{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){#snow{display:none}.garland i{animation:none}}
+.lbst{width:38px;height:38px;flex:none;margin:-4px 2px -4px -2px}
+.stk{display:flex;gap:14px;align-items:center;border-radius:20px;padding:14px;margin-bottom:12px;background:linear-gradient(150deg,#13245A,#2B4AA0);color:#fff}
+.stk img{width:96px;height:96px;flex:none}.stk h3{margin:0 0 4px;font-size:18px}.stk p{margin:0 0 10px;font-size:13px;opacity:.9}
+.stk .btn{padding:10px 14px;font-size:14px;background:#2AABEE;color:#fff}
+.stkrow{display:flex;gap:4px;overflow-x:auto;padding:6px 2px}.stkrow img{width:52px;height:52px;flex:none}
 .note{font-size:12px;color:var(--mut);text-align:center;margin:8px 0}
 </style>
 <aside class="side"><div class="lg">Mk</div><h2>Mendeleyev kundaligi</h2><p>Kimyo ilovasi namunasi. Telefonda ochsangiz, butun ekranni egallaydi.</p><p>Muallif: Abdixashimov Bobomurod</p></aside>
@@ -504,12 +509,15 @@ function ranking(kind){
   if(me)rows.push(me);const k=kind=="all"?"all":kind=="week"?"week":kind;
   return rows.sort((a,b)=>b[k]-a[k]).map(r=>Object.assign(r,{val:r[k]}));
 }
-let rkTab="all";
+let rkTab="all";let STK={msg:'',busy:false};
 function rank(){
   const rows=ranking(rkTab);const mi=rows.findIndex(r=>r.me);
   let h=`<button class="gift" data-tab="gift"><div style="font-size:30px">🏆</div><div><span class="soon">TEZ KUNDA</span><div style="font-weight:800">Reytingdagi eng faol o'quvchilar sovg'aga ega bo'lishadi</div></div></button>
   <div class="tabs" style="overflow-x:auto">${[["all","Umumiy"],...BOOKS.map(b=>[b.id,RN(b.id)]),["week","Hafta"]].map(([k,l])=>`<button data-rk="${k}" class="${rkTab==k?'on':''}">${l}</button>`).join('')}</div>`;
-  rows.forEach((r,i)=>h+=`<div class="lb ${r.me?'me':''}"><div class="pl ${i<3?'p'+(i+1):''}">${i+1}</div><div class="sp"><b>${esc(r.name)}${r.me?' (siz)':''}</b><div class="small mut">o'zlashtirish ${r.pct}%</div></div><span class="coin" style="background:var(--bg);color:var(--ink);padding:3px 10px 3px 3px"><i style="width:20px;height:20px;font-size:9px">MC</i>${fmtC(r.val)}</span></div>`);
+  const myI=rkTab=="all"?mi:-1;
+  if(myI>=0&&myI<10&&rows[myI].val>0){h+=`<div class="stk"><img src="stickers/s${myI+1}.png" alt=""><div><h3>Siz TOP 10 dasiz! ${myI+1}-o'rin</h3><p>Bu stiker sizniki. Uni Telegram akkauntingizga yuboring va chatlarda ishlating.</p><button class="btn" data-act="stk">📲 Telegram'ga yuborish</button>${STK.msg?`<p style="margin:8px 0 0">${esc(STK.msg)}</p>`:''}</div></div>`}
+  else if(rkTab=="all"){h+=`<div class="card"><b>TOP 10 stikerlari</b><div class="small mut">Reytingda 1–10-o'rinni egallagan o'quvchi o'z stikerini oladi va uni Telegram'ga qo'sha oladi.</div><div class="stkrow">${[...Array(10)].map((_,k)=>`<img src="stickers/s${k+1}.png" alt="${k+1}-o'rin">`).join('')}</div></div>`}
+  rows.forEach((r,i)=>h+=`<div class="lb ${r.me?'me':''}"><div class="pl ${i<3?'p'+(i+1):''}">${i+1}</div>${rkTab=="all"&&i<10&&r.val>0?`<img class="lbst" src="stickers/s${i+1}.png" alt="">`:''}<div class="sp"><b>${esc(r.name)}${r.me?' (siz)':''}</b><div class="small mut">o'zlashtirish ${r.pct}%</div></div><span class="coin" style="background:var(--bg);color:var(--ink);padding:3px 10px 3px 3px"><i style="width:20px;height:20px;font-size:9px">MC</i>${fmtC(r.val)}</span></div>`);
   if(mi>0){const up=rows[Math.max(0,mi-1)];h+=`<div class="mebar">Siz ${mi+1}-o'rindasiz. ${mi>0?`${mi}-o'ringa chiqish uchun yana ${fmtC(up.val-rows[mi].val+0.1)} MenCoin kerak.`:''}</div>`}
   h+=API?`<p class="note">${RK.loading?"Yangilanmoqda…":RK.err?"Reytingni yuklab bo'lmadi: "+esc(RK.err):"Barcha o'quvchilar · "+(RK.count||rows.length)+" kishi"} · <a href="#" data-act="rkr">Yangilash</a></p>`:`<p class="note">Boshqa o'quvchilar — namuna ma'lumotlar. Haqiqiy ilovada barcha o'quvchilar ko'rinadi.</p>`;
   shell("Reyting","Eng ko'p MenCoin yig'ganlar",h,{tab:"rank"});
@@ -605,6 +613,8 @@ document.addEventListener('click',e=>{
   else if(a=="quit"){ask("Mashqni to'xtatasizmi? Ishlangan savollar saqlanadi.",()=>{view={name:"sec",sec:RUN.sec,book:findBookOf(RUN.sec)};secView()})}
   else if(a=="ter"){e.preventDefault();TE.rows=null;teach()}
   else if(a=="rkr"){e.preventDefault();loadRank();rank()}
+  else if(a=="stk"){if(STK.busy)return;if(!API){STK.msg="Namuna rejimi: haqiqiy ilovada bot stikerni Telegram'ingizga yuboradi.";rank();return}
+    STK.busy=true;STK.msg="Yuborilmoqda…";rank();call("/sticker",{method:"POST"}).then(r=>{STK.msg=r.error?"Stikerni Telegram'ga yuborish tez orada ishga tushadi.":r.ok?"✅ Stiker Telegram'ingizga yuborildi! Botdagi stikerni bosib «Sevimlilarga qo'shish» ni tanlang.":r.reason=="setup"?"Stikerlar hali tayyorlanmoqda. Birozdan so'ng qayta urinib ko'ring.":`Hozir siz ${r.rank||'—'}-o'rindasiz. Stiker TOP 10 uchun beriladi.`}).catch(()=>{STK.msg="Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."}).finally(()=>{STK.busy=false;if(view.name=="rank")rank()})}
   else if(a=="cert"){go({name:"cert",code:t.dataset.code||"M-1"})}
   else if(a=="demo-cert"){ask("Sinov uchun I–III qismlardagi barcha savollar ishlangan holatga keltiriladi (taxminan 85% to'g'ri). Davom etasizmi?",()=>{const now=Date.now();S.t0=now-(74*864e5+6*36e5);S.act=(38*60+20)*6e4;
       PROG[0].books.forEach(id=>{const b=BOOKS.find(x=>x.id==id);b.sections.forEach(s=>{S.ans[s.id]=S.ans[s.id]||{};s.items.forEach(it=>{if(S.ans[s.id][it.id])return;const ok=Math.random()<.85;S.ans[s.id][it.id]={first:ok,solved:ok,coins:ok?C[it.lv]:0,tries:1,log:ok?[[now,C[it.lv]]]:[]}});const st=secStats(s);if(S.bonus[s.id]==null){const q=st.firstOk/st.n;S.bonus[s.id]=q==1?20:q>=.8?10:0}})});
