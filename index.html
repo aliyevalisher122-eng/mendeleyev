@@ -519,6 +519,20 @@ function ranking(kind){
 let rkTab="all";let STK={msg:'',busy:false};
 const SX=()=>S.stkset=='g'?'g':'';
 const sxBtns=()=>`<div class="sxw"><button data-act="sxb" class="${SX()?'':'on'}">👦 O'g'il bolalar</button><button data-act="sxg" class="${SX()?'on':''}">👧 Qizlar</button></div>`;
+function stkDone(ok,msg){STK.busy=false;STK.msg=msg||(ok?"✅ Stiker Telegram'ga uzatildi. Chatni tanlab yuboring, so'ng stikerni bosib «Sevimlilarga qo'shish» ni tanlang.":"");if(view.name=="rank")rank()}
+window.stkDone=stkDone;
+async function stkShare(){
+  if(STK.busy)return;const rows=ranking("all"),mi=rows.findIndex(r=>r.me);if(mi<0||mi>9){STK.msg="Stiker TOP 10 uchun beriladi.";rank();return}
+  const name=`mendeleyev_top${mi+1}${SX()}.webp`,url=new URL(`stickers/w${SX()}${mi+1}.webp?v=1`,location.href).href;
+  STK.busy=true;STK.msg="Tayyorlanmoqda…";rank();
+  try{
+    if(window.MKA&&MKA.shareSticker){MKA.shareSticker(url,name);setTimeout(()=>{if(STK.busy)stkDone(true)},4000);return}
+    const blob=await (await fetch(url)).blob();const file=new File([blob],name,{type:"image/webp"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});stkDone(true)}catch(e){stkDone(false,e&&e.name=="AbortError"?"":"Ulashib bo'lmadi.")}return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+    stkDone(true,"📥 Stiker telefoningizga saqlandi ("+name+"). Telegram'da chatni oching, 📎 → Fayl orqali shu faylni yuboring — u stiker bo'lib chiqadi.");
+  }catch(e){stkDone(false,"Yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.")}
+}
 function rank(){
   const rows=ranking(rkTab);const mi=rows.findIndex(r=>r.me);
   let h=`<button class="gift" data-tab="gift"><div style="font-size:30px">🏆</div><div><span class="soon">TEZ KUNDA</span><div style="font-weight:800">Reytingdagi eng faol o'quvchilar sovg'aga ega bo'lishadi</div></div></button>
@@ -623,8 +637,7 @@ document.addEventListener('click',e=>{
   else if(a=="ter"){e.preventDefault();TE.rows=null;teach()}
   else if(a=="rkr"){e.preventDefault();loadRank();rank()}
   else if(a=="sxb"||a=="sxg"){S.stkset=a=="sxg"?"g":"b";save();STK.msg="";rank()}
-  else if(a=="stk"){if(STK.busy)return;if(!API){STK.msg="Namuna rejimi: haqiqiy ilovada bot stikerni Telegram'ingizga yuboradi.";rank();return}
-    STK.busy=true;STK.msg="Yuborilmoqda…";rank();call("/sticker",{method:"POST",body:{set:SX()?"g":"b"}}).then(r=>{STK.msg=r.error?"Stikerni Telegram'ga yuborish tez orada ishga tushadi.":r.ok?"✅ Stiker Telegram'ingizga yuborildi! Botdagi stikerni bosib «Sevimlilarga qo'shish» ni tanlang.":r.reason=="setup"?"Stikerlar hali tayyorlanmoqda. Birozdan so'ng qayta urinib ko'ring.":`Hozir siz ${r.rank||'—'}-o'rindasiz. Stiker TOP 10 uchun beriladi.`}).catch(()=>{STK.msg="Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."}).finally(()=>{STK.busy=false;if(view.name=="rank")rank()})}
+  else if(a=="stk"){stkShare()}
   else if(a=="cert"){go({name:"cert",code:t.dataset.code||"M-1"})}
   else if(a=="demo-cert"){ask("Sinov uchun I–III qismlardagi barcha savollar ishlangan holatga keltiriladi (taxminan 85% to'g'ri). Davom etasizmi?",()=>{const now=Date.now();S.t0=now-(74*864e5+6*36e5);S.act=(38*60+20)*6e4;
       PROG[0].books.forEach(id=>{const b=BOOKS.find(x=>x.id==id);b.sections.forEach(s=>{S.ans[s.id]=S.ans[s.id]||{};s.items.forEach(it=>{if(S.ans[s.id][it.id])return;const ok=Math.random()<.85;S.ans[s.id][it.id]={first:ok,solved:ok,coins:ok?C[it.lv]:0,tries:1,log:ok?[[now,C[it.lv]]]:[]}});const st=secStats(s);if(S.bonus[s.id]==null){const q=st.firstOk/st.n;S.bonus[s.id]=q==1?20:q>=.8?10:0}})});
