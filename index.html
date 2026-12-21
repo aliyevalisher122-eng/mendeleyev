@@ -45,7 +45,8 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 .mcard .seal{width:54px;height:54px;border-radius:50%;background:var(--gold);color:#3A2800;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none;box-shadow:0 0 0 4px rgba(255,212,82,.3)}
 .mcard .bar{background:rgba(255,255,255,.18)}.mcard .bar b{background:var(--gold)}
 .cert{position:relative;background:#FFFDF5;color:#1D2440;border-radius:16px;padding:22px 18px 18px;border:2px solid #C9A23A;box-shadow:inset 0 0 0 5px #FFFDF5,inset 0 0 0 7px #E5C873;text-align:center;overflow:hidden}
-.cert .wm{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;font-weight:800;color:rgba(200,40,40,.10);transform:rotate(-24deg);pointer-events:none;letter-spacing:6px}
+.cert .wm{position:absolute;inset:0;display:grid;place-items:center;font-size:58px;font-weight:900;color:rgba(214,32,32,.38);transform:rotate(-24deg);pointer-events:none;letter-spacing:3px;-webkit-text-stroke:2px rgba(214,32,32,.55);z-index:2}
+.cert .demob{position:relative;z-index:3;margin:-22px -18px 14px;background:#D62020;color:#fff;font-weight:900;font-size:15px;letter-spacing:2px;padding:9px 8px}
 .cert .k{font-size:12px;letter-spacing:3px;font-weight:800;color:#9A7A1E}
 .cert h2{margin:2px 0 0;font-size:30px;letter-spacing:4px;color:#13245A}
 .cert .code{display:inline-block;margin:8px 0 10px;background:#13245A;color:#FFD452;border-radius:99px;padding:4px 14px;font-weight:800}
@@ -571,13 +572,13 @@ function certView(){
   const d=c||{at:now,t0:now-(74*864e5+6*36e5),act:(38*60+20)*6e4,pct:87,coins:3412.6,no:`${p.code.replace('-','')}-${new Date().getFullYear()}-000123`,group:S.user.group||"MINOR-3"};
   let h="";
   if(demo)h+=`<div class="card small" style="background:#FFF5D1;color:#3A2800;border:0"><b>Hali olinmagan.</b> ${p.parts}dagi barcha savollarni ishlab chiqsangiz, sertifikat avtomatik beriladi. Hozir: <b>${t.att}/${t.n}</b> savol (${t.prog}%). Pastda — sertifikat ko'rinishi namunasi.</div>`;
-  h+=`<div class="cert">${demo?'<div class="wm">NAMUNA</div>':''}
+  h+=`<div class="cert">${demo?'<div class="demob">NAMUNA · SERTIFIKAT HALI OLINMAGAN</div><div class="wm">NAMUNA</div>':''}
    <div class="k">MENDELEYEV KUNDALIGI</div><h2>SERTIFIKAT</h2><div class="code">${p.code}</div>
    <div class="small mut" style="color:#6B6F85">Ushbu sertifikat</div>
    <div class="nm">${esc(S.user.first)} ${esc(S.user.last)}</div>
    <div class="dt">«Mendeleyev kundaligi» ${p.name} dasturini (${p.els}) muvaffaqiyatli yakunlaganligini tasdiqlaydi</div>
-   <div class="g3"><div><b>${d.pct}%</b><span>O'zlashtirish</span></div><div><b>${fmtC(d.coins)}</b><span>MenCoin</span></div><div><b style="font-size:15px">${fmtDur(d.t0,d.at)}</b><span>Ketgan vaqt</span></div></div>
-   <div class="dt">Boshlagan: <b>${fmtDT(d.t0,true)}</b><br>Yakunlagan: <b>${fmtDT(d.at,true)}</b><br>Faol o'qish vaqti: <b>${fmtAct(d.act)}</b>${d.group?`<br>Guruh: <b>${esc(d.group)}</b>`:''}</div>
+   <div class="g3"><div><b>${demo?"—":d.pct+"%"}</b><span>O'zlashtirish</span></div><div><b>${demo?"—":fmtC(d.coins)}</b><span>MenCoin</span></div><div><b style="font-size:15px">${demo?"—":fmtDur(d.t0,d.at)}</b><span>Ketgan vaqt</span></div></div>
+   <div class="dt">Boshlagan: <b>${demo?"—":fmtDT(d.t0,true)}</b><br>Yakunlagan: <b>${demo?"—":fmtDT(d.at,true)}</b><br>Faol o'qish vaqti: <b>${demo?"—":fmtAct(d.act)}</b>${d.group?`<br>Guruh: <b>${esc(d.group)}</b>`:''}</div>
    <div class="ft"><div>Muallif<div class="sg">Abdixashimov B.</div>Abdixashimov Bobomurod</div><div class="medal">${p.code}</div><div style="text-align:right">№ ${esc(d.no)}<br>${fmtDT(d.at)}</div></div>
   </div>
   <p class="note">${API?`Sertifikat haqiqiyligini botda tekshirish mumkin: /sertifikat ${esc(d.no)}`:"Haqiqiy ilovada sertifikatni PDF qilib yuklab olish, Telegram'da ulashish va raqami orqali haqiqiyligini tekshirish mumkin bo'ladi."}</p>`;
