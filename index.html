@@ -237,7 +237,7 @@ S.dirty=Object.assign({a:{},log:[],bon:{},certs:[]},S.dirty||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let BOOKS=[];let view={name:"home"};let RUN=null;
 
-const ROMN=["I","II","III","IV","V","VI","VII","VIII","IX","X"],ELS=["H","He","Li","Be","B","C","N","O","F","Ne"],COVC=["","background:#3B1D6E","background:#0E5E4E","background:#7A2E0E","background:#1F4E8C","background:#5A3E00","background:#0B5563","background:#6B1F4B","background:#2E5E1E","background:#41306B"];const RN=id=>ROMN[(+String(id).slice(1))-1]||id;
+const ROMN=["I","II","III","IV","V","VI","VII","VIII","IX","X"],ELS=["H","He","Li","Be","B","Ag","N","O","F","Ne"],COVC=["","background:#3B1D6E","background:#0E5E4E","background:#7A2E0E","background:#1F4E8C","background:#5A3E00","background:#0B5563","background:#6B1F4B","background:#2E5E1E","background:#41306B"];const RN=id=>ROMN[(+String(id).slice(1))-1]||id;
 const BC=f=>Object.fromEntries(BOOKS.map(b=>[b.id,f(b)]));
 let PROG=[{code:"M-1",books:["b1","b2","b3"],name:"1-bosqich",els:"H · He · Li",parts:"I, II va III qismlar"}];
 function progStats(p){let n=0,att=0,solved=0,coins=0,have=0;for(const b of BOOKS){if(!p.books.includes(b.id))continue;have++;for(const s of b.sections){const t=secStats(s);n+=t.n;att+=t.att;solved+=t.solved;coins+=t.coins}}
@@ -408,6 +408,11 @@ function startRun(mode){
   RUN={sec:sec.id,items:pool.slice(0,10),i:0,res:[],coins:0,checked:false,sel:null,vals:{}};
   go({name:"quiz",sec:sec.id});
 }
+const SUPD="⁰¹²³⁴⁵⁶⁷⁸⁹";const NOB={he:"1s2",ne:"1s22s22p6",ar:"1s22s22p63s23p6",kr:"1s22s22p63s23p64s23d104p6",xe:"1s22s22p63s23p64s23d104p65s24d105p6",rn:"1s22s22p63s23p64s23d104p65s24d105p66s24f145d106p6"};
+function ecP(s){let t=String(s||"").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>SUPD.indexOf(c)).toLowerCase().replace(/[\s.…,;]/g,"");t=t.replace(/\[(he|ne|ar|kr|xe|rn)\]/g,(m,g)=>NOB[g]);const re=/(\d[spdf])(\d{1,2}?)(?=\d[spdf]|$)/g;let m,o=[],j="";while((m=re.exec(t))){j+=m[0];if(+m[2]>0)o.push(m[1]+":"+(+m[2]))}return j==t&&o.length?o.sort().join("|"):null}
+const ecEq=(a,b)=>{const x=ecP(a);return !!x&&x==ecP(b)};
+const tN=v=>String(v||"").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>SUPD.indexOf(c)).replace(/[⁺]/g,"+").replace(/[⁻−–]/g,"-").replace(/\s/g,"").toLowerCase();
+const ecFmt=v=>esc(String(v)).replace(/([spdf])(\d+)/g,"$1<sup>$2</sup>");
 function parseNum(s){
   if(s==null)return NaN;let t=String(s).trim().replace(/\s/g,"").replace(/,/g,".").replace(/[×x·]/g,"*");
   t=t.replace(/⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>"^"+[...m].map(c=>c=="⁻"?"-":"⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join(""));
@@ -439,7 +444,7 @@ function check(it){
   if(it.t=="nm") return {ok:nmOk(RUN.vals[0]||"",it.a)};
   if(it.t=="el"){const v=(RUN.vals[0]||"").trim().toLowerCase().replace(/[^a-z']/g,"");return {ok:(EL[v]||"")==it.a}}
   if(it.rt){const u=it.f.map((f,k)=>parseNum(RUN.vals[k]));const ok=u.every(x=>x>0)&&Math.abs(u[0]/u[1]-it.f[0][1]/it.f[1][1])<=0.02*it.f[0][1]/it.f[1][1];return {ok,per:it.f.map(()=>ok)}}
-  const tol=it.tol??0.05;const per=it.f.map((f,k)=>{const raw=RUN.vals[k]||"";if(it.pw&&!/\^|[⁰¹²³⁴⁵⁶⁷⁸⁹]|e/i.test(raw))return false;return Math.abs(parseNum(raw)-f[1])<=Math.max(tol,Math.abs(f[1])*0.002)});
+  const tol=it.tol??0.05;const per=it.f.map((f,k)=>{const raw=RUN.vals[k]||"";if(f[2]=="ec")return ecEq(raw,f[1]);if(f[2]=="tx")return [].concat(f[1]).some(a=>tN(a)==tN(raw));if(it.pw&&!/\^|[⁰¹²³⁴⁵⁶⁷⁸⁹]|e/i.test(raw))return false;return Math.abs(parseNum(raw)-f[1])<=Math.max(tol,Math.abs(f[1])*0.002)});
   return {ok:per.every(Boolean),per};
 }
 function quiz(){
@@ -453,7 +458,7 @@ function quiz(){
   if(it.t=="mcq"){body+=`<div class="opts">${Object.entries(it.o).map(([k,v])=>{let c="";if(ck){if(k==it.a)c="ok";else if(k==RUN.sel)c="bad"}else if(k==RUN.sel)c="sel";return `<button class="opt ${c}" data-opt="${k}" ${ck?'disabled':''}><span class="L">${k}</span><span>${fm(v)}</span></button>`}).join('')}</div>`}
   else if(it.t=="fm"||it.t=="nm"){const r=ck?check(it):null,F=it.t=="fm";body+=`<div class="inp"><label>${F?"Formula":"Nomi"}<input id="v0" value="${esc(RUN.vals[0]||"")}" autocomplete="off" autocapitalize="${F?'off':'sentences'}" spellcheck="false" ${ck?'disabled':''} class="${ck?(r.ok?'ok':'bad'):''}" placeholder="${F?'masalan: Al2O3':'masalan: Temir(III) oksid'}">${ck&&!r.ok?`<em>To'g'ri: ${F?fm(it.a):esc(it.a)}</em>`:''}</label></div><div class="hint">${F?"Indekslarni oddiy raqam bilan yozing: Ca3(PO4)2. Katta yoki kichik harf bilan yozish mumkin.":"Valentlikni rim raqami bilan qavsda yozing: Temir(III) oksid."}</div>`}
   else if(it.t=="el"){const r=ck?check(it):null;body+=`<div class="inp"><label>Element belgisi<input id="v0" value="${esc(RUN.vals[0]||"")}" autocomplete="off" autocapitalize="off" ${ck?'disabled':''} class="${ck?(r.ok?'ok':'bad'):''}" placeholder="masalan: Na">${ck&&!r.ok?`<em>To'g'ri: ${esc(it.a)}</em>`:''}</label></div>`}
-  else{const r=ck?check(it):null;body+=`<div class="inp">${it.f.map((f,k)=>`<label>${fm(f[0])}<input id="v${k}" inputmode="${it.pw||it.show?'text':'decimal'}" autocapitalize="off" spellcheck="false" value="${esc(RUN.vals[k]||"")}" autocomplete="off" ${ck?'disabled':''} class="${ck?(r.per[k]?'ok':'bad'):''}">${ck&&!r.per[k]?`<em>To'g'ri: ${it.show&&it.f.length==1?esc(it.show).replace(/\^(-?\d+)/,'<sup>$1</sup>'):String(f[1]).replace('.',',')}${it.rt&&k==1?' (yoki shunga proporsional)':''}</em>`:''}</label>`).join('')}</div><div class="hint">${it.rt?"Mol nisbatini butun sonlarda yozing, masalan 2 va 5 (2 : 5).":it.pw?"Darajada yozing: 2,5*10^4 yoki 2.5·10^4.":"Kasr sonni vergul yoki nuqta bilan yozish mumkin. Katta sonlar: 6,02*10^23 yoki 6.02e23."}</div>`}
+  else{const r=ck?check(it):null;body+=`<div class="inp">${it.f.map((f,k)=>`<label>${fm(f[0])}<input id="v${k}" inputmode="${it.pw||it.show||f[2]?'text':'decimal'}" ${f[2]?`placeholder="${f[2]=='ec'?'1s2 2s2 2p6 ...':''}"`:''} autocapitalize="off" spellcheck="false" value="${esc(RUN.vals[k]||"")}" autocomplete="off" ${ck?'disabled':''} class="${ck?(r.per[k]?'ok':'bad'):''}">${ck&&!r.per[k]?`<em>To'g'ri: ${f[2]?ecFmt([].concat(f[1])[0]):it.show&&it.f.length==1?esc(it.show).replace(/\^(-?\d+)/,'<sup>$1</sup>'):String(f[1]).replace('.',',')}${it.rt&&k==1?' (yoki shunga proporsional)':''}</em>`:''}</label>`).join('')}</div><div class="hint">${it.f.some(f=>f[2]=="ec")?"Elektron konfiguratsiyani oddiy raqamlar bilan yozing: 1s2 2s2 2p6 3s1. Pog'onachalar tartibi muhim emas. Oksidlanish darajasini ishorasi bilan yozing: +6, -2.":it.f.some(f=>f[2]=="tx")?"Javobni masalan 3p4 ko'rinishida yozing.":it.rt?"Mol nisbatini butun sonlarda yozing, masalan 2 va 5 (2 : 5).":it.pw?"Darajada yozing: 2,5*10^4 yoki 2.5·10^4.":"Kasr sonni vergul yoki nuqta bilan yozish mumkin. Katta sonlar: 6,02*10^23 yoki 6.02e23."}</div>`}
   if(!ck) body+=`<div style="height:16px"></div><button class="btn" data-act="check" id="ckb">Tekshirish</button>`;
   else{const L=RUN.res[RUN.res.length-1];body+=`<div style="height:170px"></div><div class="fb ${L.ok?'ok':'bad'}"><h4>${L.ok?'To\'g\'ri! ✓':'Noto\'g\'ri'}</h4><p>${esc(L.msg)}</p><button class="btn" data-act="next"><span>${RUN.i+1<RUN.items.length?'Keyingi':'Natijani ko\'rish'}</span></button></div>`}
   const app=document.getElementById('app');
