@@ -215,7 +215,8 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
+<script>const APP_BUILD=2;
+
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
 const CHANNEL="https://t.me/mendelyevkundaligi";
@@ -446,12 +447,12 @@ function ecP(s){let t=String(s||"").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>
 const ecEq=(a,b)=>{const x=ecP(a);return !!x&&x==ecP(b)};
 const tN=v=>String(v||"").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>SUPD.indexOf(c)).replace(/[⁺]/g,"+").replace(/[⁻−–]/g,"-").replace(/\s/g,"").toLowerCase();
 const ecFmt=v=>esc(String(v)).replace(/([spdf])(\d+)/g,"$1<sup>$2</sup>");
-function numOk(raw,c,tol){const v=parseNum(raw);if(!isFinite(v))return false;if(Math.abs(v-c)<=Math.max(tol,Math.abs(c)*0.005))return true;
+function numOk(raw,c,tol){const v=parseNum(raw);if(!isFinite(v))return false;const sci=/\*|\^|e|10[-+⁻⁰¹²³⁴⁵⁶⁷⁸⁹]/i.test(String(raw).replace(/[×xXхХ·•∙⋅]/g,"*"));if(Math.abs(v-c)<=Math.max(Math.abs(c)<0.05?0:tol,Math.abs(c)*(sci?0.01:0.005)))return true;
   const m=String(raw).replace(/\s/g,"").match(/^-?\d+(?:[.,](\d+))?$/);if(!m)return false;const dd=m[1]?m[1].length:0;
   if(dd>=1){const p=10**dd;return Math.abs(Math.round(c*p)/p-v)<1e-9||Math.abs(Math.trunc(c*p)/p-v)<1e-9}
   return Math.abs(c)>=50&&Math.round(c)==v}
 function parseNum(s){
-  if(s==null)return NaN;let t=String(s).trim().replace(/\s/g,"").replace(/,/g,".").replace(/[×x·]/g,"*");
+  if(s==null)return NaN;let t=String(s).trim().replace(/\s/g,"").replace(/,/g,".").replace(/[×xXхХ·•∙⋅]/g,"*").replace(/\*\*/g,"*").replace(/[()]/g,"").replace(/[–−]/g,"-");
   t=t.replace(/⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>"^"+[...m].map(c=>c=="⁻"?"-":"⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join(""));
   t=t.replace(/^10\^/,"1*10^").replace(/−/g,"-");let m=t.match(/^([+-]?\d*\.?\d+)\*10\^?([+-]?\d+)$/);if(m)return parseFloat(m[1])*Math.pow(10,+m[2]);
   m=t.match(/^([+-]?\d*\.?\d+)e([+-]?\d+)$/i);if(m)return parseFloat(m[1])*Math.pow(10,+m[2]);
@@ -468,17 +469,28 @@ function comp(t){
     else{const m=t.slice(i).match(/^([A-Z][a-z]?)(\d*)/);if(!m)return null;i+=m[0].length;const top=st[st.length-1];top[m[1]]=(top[m[1]]||0)+(m[2]?+m[2]:1)}}
   if(st.length!=1)return null;return JSON.stringify(Object.keys(st[0]).sort().map(k=>[k,st[0][k]]));
 }
-function nmOk(u,a){
-  const strip=s=>s.toLowerCase().replace(/[ʻʼ‘’`'´]/g,"").replace(/\((?:i{1,3}|iv|vi{0,3}|ⅱi?)\)/g,"").replace(/[^a-z]/g,"");
-  const full=s=>s.toLowerCase().replace(/[ʻʼ‘’`'´]/g,"").replace(/ⅱ/g,"ii").replace(/[^a-z()]/g,"").replace(/[()]/g,"");
-  if(full(u)==full(a))return true;
-  if(/kislota/i.test(a)){const core=t=>full(t).replace(/kislotas?i?$/,"").replace(/kislota/g,"").replace(/^orto(?=fosfat)/,"").replace(/^bixromat/,"dixromat");if(core(u)&&core(u)==core(a))return true}
-  if(!/\((?:i|v|x)+\)/i.test(a)&&strip(u)==strip(a))return true;
+const CYR={"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"yo","ж":"j","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"x","ц":"s","ч":"ch","ш":"sh","ъ":"","ь":"","э":"e","ю":"yu","я":"ya","ў":"o","қ":"q","ғ":"g","ҳ":"h","і":"i"};
+const ROM={i:1,ii:2,iii:3,iv:4,v:5,vi:6,vii:7,viii:8};
+function nmCanon(t){
+  t=String(t||"").toLowerCase().replace(/[а-яёўқғҳі]/g,c=>CYR[c]??c).replace(/[ⅰⅱⅲⅳⅴⅵⅶ]/g,c=>["i","ii","iii","iv","v","vi","vii"]["ⅰⅱⅲⅳⅴⅵⅶ".indexOf(c)]).replace(/[ʻʼ‘’`'´"]/g,"");
+  t=t.replace(/[‐‑–—_.,]/g," ").replace(/-/g," ").replace(/\s+/g," ");
+  const val=x=>{x=x.replace(/\s/g,"");if(/^\d$/.test(x))return +x;x=x.replace(/[l1|]/g,"i");return ROM[x]||null};
+  t=t.replace(/\(\s*([ivxl1|\d]{1,4})\s*\)/g,(m,x)=>{const v=val(x);return v?` #${v} `:m});
+  t=t.replace(/(^|\s)([ivx]{1,4}|[il1|]{2,3}|\d)(?=\s|$)/g,(m,p1,x)=>{const v=val(x);return v?`${p1}#${v} `:m});
+  t=t.replace(/([a-z])(\d)(?=\s|$|[a-z])/g,"$1 #$2 ").replace(/valentli/g,"");
+  t=t.replace(/(^|\s)(bir|ikki|uch|tort|besh|olti|yetti)(?=\s|$)/g,(m,p1,w)=>`${p1}#${["bir","ikki","uch","tort","besh","olti","yetti"].indexOf(w)+1} `);
+  return t.replace(/[^a-z0-9#]/g,"")}
+function nmOk(u,a,alt){
+  const U=nmCanon(u);if(!U)return false;
+  for(const A0 of [a].concat(alt||[])){const A=nmCanon(A0);if(!A)continue;
+    if(U==A)return true;
+    if(!/#/.test(A)&&U.replace(/#\d/g,"")==A)return true;
+    if(/kislota/.test(A)){const core=t=>t.replace(/kislotas?i?/g,"").replace(/^orto(?=fosfat)/,"").replace(/^bixromat/,"dixromat");if(core(U)&&core(U)==core(A))return true}}
   return false}
 function check(it){
   if(it.t=="mcq") return {ok:RUN.sel==it.a};
   if(it.t=="fm"){const raw=RUN.vals[0]||"",u=comp(raw);const lo=t=>String(t).replace(/J/g,"I").replace(/j/g,"i").replace(/[₀₁₂₃₄₅₆₇₈₉]/g,c=>"₀₁₂₃₄₅₆₇₈₉".indexOf(c)).replace(/[\s\[\]()]/g,m=>m=="["?"(":m=="]"?")":m.trim()).toLowerCase();return {ok:(!!u&&u==comp(it.a))||lo(raw)==lo(it.a)}}
-  if(it.t=="nm") return {ok:nmOk(RUN.vals[0]||"",it.a)};
+  if(it.t=="nm") return {ok:nmOk(RUN.vals[0]||"",it.a,it.alt)};
   if(it.t=="el"){const v=(RUN.vals[0]||"").trim().toLowerCase().replace(/[^a-z']/g,"");return {ok:(EL[v]||"")==it.a}}
   if(it.rt){const u=it.f.map((f,k)=>parseNum(RUN.vals[k]));const ok=u.every(x=>x>0)&&Math.abs(u[0]/u[1]-it.f[0][1]/it.f[1][1])<=0.02*it.f[0][1]/it.f[1][1];return {ok,per:it.f.map(()=>ok)}}
   const tol=it.tol??0.05;const per=it.f.map((f,k)=>{const raw=RUN.vals[k]||"";if(f[2]=="ec")return ecEq(raw,f[1]);if(f[2]=="tx")return [].concat(f[1]).some(a=>tN(a)==tN(raw));if(it.pw&&!/\^|[⁰¹²³⁴⁵⁶⁷⁸⁹]|e/i.test(raw))return false;return numOk(raw,f[1],tol)});
@@ -493,7 +505,7 @@ function quiz(){
   <div class="qtext">${fm(it.q)}</div>`;
   const ck=RUN.checked;if(!ck&&!RUN.qStart)RUN.qStart=Date.now();
   if(it.t=="mcq"){body+=`<div class="opts">${Object.entries(it.o).map(([k,v])=>{let c="";if(ck){if(k==it.a)c="ok";else if(k==RUN.sel)c="bad"}else if(k==RUN.sel)c="sel";return `<button class="opt ${c}" data-opt="${k}" ${ck?'disabled':''}><span class="L">${k}</span><span>${fm(v)}</span></button>`}).join('')}</div>`}
-  else if(it.t=="fm"||it.t=="nm"){const r=ck?check(it):null,F=it.t=="fm";body+=`<div class="inp"><label>${F?"Formula":"Nomi"}<input id="v0" value="${esc(RUN.vals[0]||"")}" autocomplete="off" autocapitalize="${F?'off':'sentences'}" spellcheck="false" ${ck?'disabled':''} class="${ck?(r.ok?'ok':'bad'):''}" placeholder="${F?'masalan: Al2O3':'masalan: Temir(III) oksid'}">${ck&&!r.ok?`<em>To'g'ri: ${F?fm(it.a):esc(it.a)}</em>`:''}</label></div><div class="hint">${F?"Indekslarni oddiy raqam bilan yozing: Ca3(PO4)2. Katta yoki kichik harf bilan yozish mumkin.":"Valentlikni rim raqami bilan qavsda yozing: Temir(III) oksid."}</div>`}
+  else if(it.t=="fm"||it.t=="nm"){const r=ck?check(it):null,F=it.t=="fm";body+=`<div class="inp"><label>${F?"Formula":"Nomi"}<input id="v0" value="${esc(RUN.vals[0]||"")}" autocomplete="off" autocapitalize="${F?'off':'sentences'}" spellcheck="false" ${ck?'disabled':''} class="${ck?(r.ok?'ok':'bad'):''}" placeholder="${F?'masalan: Al2O3':'masalan: Temir(III) oksid'}">${ck&&!r.ok?`<em>To'g'ri: ${F?fm(it.a):esc(it.a)}</em>`:''}</label></div><div class="hint">${F?"Indekslarni oddiy raqam bilan yozing: Ca3(PO4)2. Katta yoki kichik harf bilan yozish mumkin.":"Valentlikni Temir(III) oksid, Temir III oksid yoki Temir 3 oksid ko'rinishida yozish mumkin."}</div>`}
   else if(it.t=="el"){const r=ck?check(it):null;body+=`<div class="inp"><label>Element belgisi<input id="v0" value="${esc(RUN.vals[0]||"")}" autocomplete="off" autocapitalize="off" ${ck?'disabled':''} class="${ck?(r.ok?'ok':'bad'):''}" placeholder="masalan: Na">${ck&&!r.ok?`<em>To'g'ri: ${esc(it.a)}</em>`:''}</label></div>`}
   else{const r=ck?check(it):null;const NG=sec.items.some(x=>x.t=="num"&&x.f.some(f=>!f[2]&&Number(f[1])<0));body+=`<div class="inp">${it.f.map((f,k)=>`<label>${fm(f[0])}<span class="nw">${NG&&!f[2]&&!ck?`<button type="button" class="pm" data-pm="${k}" aria-label="Ishorani almashtirish">±</button>`:''}<input id="v${k}" inputmode="${it.pw||it.show||f[2]?'text':'decimal'}" ${f[2]?`placeholder="${f[2]=='ec'?'1s2 2s2 2p6 ...':''}"`:''} autocapitalize="off" spellcheck="false" value="${esc(RUN.vals[k]||"")}" autocomplete="off" ${ck?'disabled':''} class="${ck?(r.per[k]?'ok':'bad'):''}"></span>${ck&&!r.per[k]?`<em>To'g'ri: ${f[2]?ecFmt([].concat(f[1])[0]):it.show&&it.f.length==1?esc(it.show).replace(/\^(-?\d+)/,'<sup>$1</sup>'):String(f[1]).replace('.',',')}${it.rt&&k==1?' (yoki shunga proporsional)':''}</em>`:''}</label>`).join('')}</div><div class="hint">${it.f.some(f=>f[2]=="ec")?"Elektron konfiguratsiyani oddiy raqamlar bilan yozing: 1s2 2s2 2p6 3s1. Pog'onachalar tartibi muhim emas. Oksidlanish darajasini ishorasi bilan yozing: +6, -2.":it.f.some(f=>f[2]=="tx")?"Javobni masalan 3p4 ko'rinishida yozing.":it.rt?"Mol nisbatini butun sonlarda yozing, masalan 2 va 5 (2 : 5).":it.pw?"Darajada yozing: 2,5*10^4 yoki 2.5·10^4.":"Kasr sonni vergul yoki nuqta bilan yozish mumkin. Katta sonlar: 6,02*10^23 yoki 6.02e23."}</div>`}
   if(!ck) body+=`<div style="height:16px"></div><button class="btn" data-act="check" id="ckb">Tekshirish</button>`;
@@ -889,7 +901,7 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 (()=>{const c=document.getElementById('clk');const f=()=>{const d=new Date();c.textContent=`${d.getHours()}:${pad(d.getMinutes())}`};f();setInterval(f,30000)})();
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
-fetch("data/books.json").then(r=>r.json()).catch(()=>({books:["b1","b2","b3"]})).then(cfg=>{
+fetch("data/books.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(c=>{try{if((c.app||0)>APP_BUILD&&new URLSearchParams(location.search).get("u")!=String(c.app))location.replace(location.pathname+"?u="+c.app)}catch(e){}return c}).catch(()=>({books:["b1","b2","b3"]})).then(cfg=>{
   
   return Promise.all(cfg.books.map(id=>fetch("data/"+id+".json?v="+((cfg.ver||{})[id]||1)).then(r=>r.json())));
 }).then(bs=>{BOOKS=bs;PROG=BOOKS.map(b=>{const i=+b.id.slice(1)-1;return {code:`M-${i+1}`,books:[b.id],name:`${ROMN[i]} qism`,els:ELS[i]||"",parts:`${ROMN[i]} qism`}});if(PVT){parentView();return}render();nySnow();setTimeout(nyPop,700);if(API&&S.token&&S.user){call("/me").then(r=>{S.user=Object.assign(S.user,r.user);save();render()}).catch(()=>{});flush()}setTimeout(()=>{const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),400)}},250)}).catch(()=>{main().innerHTML='<div class="card">Ma\'lumotlarni yuklab bo\'lmadi. Sahifani yangilang.</div>'});
