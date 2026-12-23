@@ -227,8 +227,8 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>const APP_BUILD=4;
-
+<script>var APP_BUILD=5;</script>
+<script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
 const CHANNEL="https://t.me/mendelyevkundaligi";
@@ -262,6 +262,8 @@ let S={user:null,ans:{},bonus:{},joinClicked:false,week:{},t0:null,act:0,certs:{
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 S.dirty=Object.assign({a:{},log:[],bon:{},certs:[]},S.dirty||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// Server bilan bog'lanmagan (sinov rejimida yaratilgan) akkaunt: qayta Telegram orqali kirish, javoblar keyin serverga yuboriladi
+if(API&&S.user&&!S.token&&!PVT&&!(location.search||"").includes("p=")){S.user=null;for(const sec in S.ans)for(const it in S.ans[sec])S.dirty.a[sec+"|"+it]=1;save()}
 let BOOKS=[];let view={name:"home"};let RUN=null;
 
 const ROMN=["I","II","III","IV","V","VI","VII","VIII","IX","X"],ELS=["H","He","Li","Be","B","Ag","N","O","F","Ne"],COVC=["","background:#3B1D6E","background:#0E5E4E","background:#7A2E0E","background:#1F4E8C","background:#5A3E00","background:#0B5563","background:#6B1F4B","background:#2E5E1E","background:#41306B"];const RN=id=>ROMN[(+String(id).slice(1))-1]||id;
