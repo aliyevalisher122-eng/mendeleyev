@@ -227,7 +227,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>const APP_BUILD=3;
+<script>const APP_BUILD=4;
 
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -244,7 +244,7 @@ async function call(path,{method="GET",body}={}){
 function openLink(u){try{if(window.MK_APP)location.href=u;else window.open(u,"_blank","noopener")}catch(e){location.href=u}}
 const $=s=>document.querySelector(s);
 const main=()=>document.getElementById('main');
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtC=n=>(Math.round(n*10)/10).toLocaleString('uz-UZ',{maximumFractionDigits:1}).replace('.',',');
 // formula rendering: subscripts after element symbols, charges after ^
 function fm(t){
@@ -484,7 +484,7 @@ function comp(t){
 const CYR={"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"yo","ж":"j","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"x","ц":"s","ч":"ch","ш":"sh","ъ":"","ь":"","э":"e","ю":"yu","я":"ya","ў":"o","қ":"q","ғ":"g","ҳ":"h","і":"i"};
 const ROM={i:1,ii:2,iii:3,iv:4,v:5,vi:6,vii:7,viii:8};
 function nmCanon(t){
-  t=String(t||"").toLowerCase().replace(/[а-яёўқғҳі]/g,c=>CYR[c]??c).replace(/[ⅰⅱⅲⅳⅴⅵⅶ]/g,c=>["i","ii","iii","iv","v","vi","vii"]["ⅰⅱⅲⅳⅴⅵⅶ".indexOf(c)]).replace(/[ʻʼ‘’`'´"]/g,"");
+  t=String(t||"").toLowerCase().replace(/[а-яёўқғҳі]/g,c=>(c in CYR?CYR[c]:c)).replace(/[ⅰⅱⅲⅳⅴⅵⅶ]/g,c=>["i","ii","iii","iv","v","vi","vii"]["ⅰⅱⅲⅳⅴⅵⅶ".indexOf(c)]).replace(/[ʻʼ‘’`'´"]/g,"");
   t=t.replace(/[‐‑–—_.,]/g," ").replace(/-/g," ").replace(/\s+/g," ");
   const val=x=>{x=x.replace(/\s/g,"");if(/^\d$/.test(x))return +x;x=x.replace(/[l1|]/g,"i");return ROM[x]||null};
   t=t.replace(/\(\s*([ivxl1|\d]{1,4})\s*\)/g,(m,x)=>{const v=val(x);return v?` #${v} `:m});
@@ -505,7 +505,7 @@ function check(it){
   if(it.t=="nm") return {ok:nmOk(RUN.vals[0]||"",it.a,it.alt)};
   if(it.t=="el"){const v=(RUN.vals[0]||"").trim().toLowerCase().replace(/[^a-z']/g,"");return {ok:(EL[v]||"")==it.a}}
   if(it.rt){const u=it.f.map((f,k)=>parseNum(RUN.vals[k]));const ok=u.every(x=>x>0)&&Math.abs(u[0]/u[1]-it.f[0][1]/it.f[1][1])<=0.02*it.f[0][1]/it.f[1][1];return {ok,per:it.f.map(()=>ok)}}
-  const tol=it.tol??0.05;const per=it.f.map((f,k)=>{const raw=RUN.vals[k]||"";if(f[2]=="ec")return ecEq(raw,f[1]);if(f[2]=="tx")return [].concat(f[1]).some(a=>tN(a)==tN(raw));if(it.pw&&!/\^|[⁰¹²³⁴⁵⁶⁷⁸⁹]|e/i.test(raw))return false;return numOk(raw,f[1],tol)});
+  const tol=(it.tol!=null?it.tol:0.05);const per=it.f.map((f,k)=>{const raw=RUN.vals[k]||"";if(f[2]=="ec")return ecEq(raw,f[1]);if(f[2]=="tx")return [].concat(f[1]).some(a=>tN(a)==tN(raw));if(it.pw&&!/\^|[⁰¹²³⁴⁵⁶⁷⁸⁹]|e/i.test(raw))return false;return numOk(raw,f[1],tol)});
   return {ok:per.every(Boolean),per};
 }
 function quiz(){
@@ -781,7 +781,7 @@ function battle(){
     return `<div class="card"><b>⚔️ ${dot(b.oppSeen)} ${esc(b.opp)}</b><div class="small mut">📚 ${bk(b.book)} · 🕗 ${ddmm(st)}, ${hhmm(st)}–${hhmm(en)}</div><div style="margin-top:8px">${right}</div></div>`}).join('');
   if(!inv.length&&!act.length)h+=`<div class="card mut">Rejadagi batl yo'q. «Yangi batlga chaqirish» tugmasini bosing.</div>`;
   if(old.length)h+=`<h2 class="sec">Tarix</h2><div class="card">`+old.map(b=>{const t={done:b.won?`<b style="color:var(--ok,#16A34A)">🏆 G'alaba +${fmtC(b.stake)}</b>`:`<b style="color:var(--bad)">Mag'lubiyat −${fmtC(b.stake)}</b>`,declined:"<span class='mut'>Rad etildi</span>",expired:"<span class='mut'>Qabul qilinmadi</span>",cancelled:"<span class='mut'>Bekor qilindi</span>"}[b.status]||b.status;
-    return `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="sp">${esc(b.opp)}<div class="small mut">${bk(b.book)} · ${ddmm(b.slot)} ${hhmm(b.slot)}${b.status=="done"?` · ${b.myScore??0}:${b.oppScore??0}`:''}</div></div><div class="small" style="text-align:right">${t}</div></div>`}).join('')+`</div>`;
+    return `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="sp">${esc(b.opp)}<div class="small mut">${bk(b.book)} · ${ddmm(b.slot)} ${hhmm(b.slot)}${b.status=="done"?` · ${b.myScore||0}:${b.oppScore||0}`:''}</div></div><div class="small" style="text-align:right">${t}</div></div>`}).join('')+`</div>`;
   h+=`<p class="note"><a href="#" data-act="bt-ref">↻ Yangilash</a></p>`;
   shell("Batl","Bilim bellashuvi",h,{tab:"bat"});
   const tick=()=>{let need=false;document.querySelectorAll('[data-cd]').forEach(el=>{const ms=+el.dataset.cd-bnow();if(ms<=0){need=true;return}const m=Math.floor(ms/60000),sx=Math.floor(ms%60000/1000),hh=Math.floor(m/60);el.textContent=hh?`${hh} soat ${m%60} daqiqa`:`${m}:${String(sx).padStart(2,"0")}`});if(need){clearInterval(batTick);loadBattles()}};
@@ -831,7 +831,7 @@ function stuView(){
   if(!STU){go({name:"teach"});return}
   if(STU.loading){shell("O'quvchi","Yuklanmoqda…",`<div class="card">Yuklanmoqda…</div>`,{back:true,tab:"teach"});return}
   if(STU.err){shell("O'quvchi","Xato",`<div class="card" style="color:var(--bad)">${esc(STU.err)}</div>`,{back:true,tab:"teach"});return}
-  const A={};STU.answers.forEach(a=>{(A[a.sec]??={})[a.item]=a});const B={};STU.bonuses.forEach(b=>B[b.sec]=Number(b.coins));
+  const A={};STU.answers.forEach(a=>{(A[a.sec]=A[a.sec]||{})[a.item]=a});const B={};STU.bonuses.forEach(b=>B[b.sec]=Number(b.coins));
   const books={};let secRows="";
   BOOKS.forEach(b=>{let n=0,sv=0,co=0;b.sections.forEach(s=>{const m=A[s.id]||{};let att=0,ok=0,c=0;s.items.forEach(it=>{const a=m[it.id];if(a){att++;if(a.solved)ok++;c+=Number(a.coins)}});c+=B[s.id]||0;n+=s.items.length;sv+=ok;co+=c;
      if(att)secRows+=`<tr><td>${RN(b.id)} · ${esc(s.title)}</td><td class="n">${att}/${s.items.length}</td><td class="n">${ok}</td><td class="n" style="color:${att&&ok/att<.5?'var(--bad)':'inherit'}">${Math.round(100*ok/s.items.length)}%</td></tr>`});books[b.id]={solved:sv,coins:co}});
