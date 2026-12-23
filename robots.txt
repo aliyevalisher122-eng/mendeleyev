@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aliyevalisher122-eng.github.io/mendeleyev/sitemap.xml
