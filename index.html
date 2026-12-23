@@ -137,6 +137,7 @@ nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;heig
 .garland i:nth-child(4n+1){background:#FF4D4D}.garland i:nth-child(4n+2){background:#FFD452;animation-delay:.4s}.garland i:nth-child(4n+3){background:#4DD2FF;animation-delay:.8s}.garland i:nth-child(4n){background:#7CFF6B;animation-delay:1.2s}
 @keyframes nyblink{0%,100%{opacity:1;box-shadow:0 0 8px currentColor}50%{opacity:.35}}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#snow i.fx{opacity:.5;text-shadow:none;filter:saturate(.85)}
 #snow i{position:absolute;top:-12px;color:#FF7EB6;text-shadow:0 0 2px #fff,0 0 6px rgba(255,105,180,.75);animation:nyfall linear infinite}
 @keyframes nyfall{to{transform:translateY(105vh) rotate(360deg)}}
 .nypop{position:fixed;inset:0;z-index:50;background:rgba(5,15,40,.72);display:flex;align-items:center;justify-content:center;padding:24px}
@@ -243,7 +244,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>var APP_BUILD=6;</script>
+<script>var APP_BUILD=7;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -421,7 +422,7 @@ function onboarding(){
 
 function isNY(){const d=new Date(),m=d.getMonth(),x=d.getDate();return (m==11&&x>=15)||(m==0&&x<=14)}
 function nyYear(){const d=new Date();return d.getMonth()==11?d.getFullYear()+1:d.getFullYear()}
-function nySnow(){if(!isNY()||document.getElementById('snow'))return;const s=document.createElement('div');s.id='snow';let h='';for(let i=0;i<26;i++){const sz=8+Math.random()*10;h+=`<i style="left:${Math.random()*100}%;font-size:${sz}px;opacity:${.5+Math.random()*.5};animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*14}s">${['♥','❤','♡','❄'][Math.floor(Math.random()*4)]}</i>`}s.innerHTML=h;(document.getElementById('screen')||document.body).appendChild(s)}
+function nySnow(){if(!isNY()||document.getElementById('snow'))return;const s=document.createElement('div');s.id='snow';let h='';for(let i=0;i<26;i++){const sz=8+Math.random()*10;h+=`<i style="left:${Math.random()*100}%;font-size:${sz}px;opacity:${.5+Math.random()*.5};animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*14}s">${['♥','❤','♡','❄'][Math.floor(Math.random()*4)]}</i>`}for(let i=0;i<2;i++)h+=`<i class="fx" style="left:${10+Math.random()*80}%;font-size:${12+Math.random()*3}px;animation-duration:${16+Math.random()*8}s;animation-delay:${-Math.random()*20}s">🦊</i>`;s.innerHTML=h;(document.getElementById('screen')||document.body).appendChild(s)}
 function nyCard(){if(!isNY())return '';const y=nyYear();const pre=new Date().getMonth()==11;return `<div class="nycard"><div class="txt"><span class="yr">${y}</span><h3>${pre?'Yangi yil yaqinlashmoqda!':'Yangi yil muborak!'}</h3><p>${pre?`${y}-yilni yangi bilimlar va ko'p MenCoin bilan kutib oling!`:`${y}-yil sizga omad, bilim va yuqori natijalar olib kelsin!`}</p></div><div class="tree">🎄</div><div class="garland">${'<i></i>'.repeat(12)}</div></div>`}
 function nyPop(){if(!isNY()||!S.user)return;const k='ny'+nyYear();if(S[k])return;S[k]=1;save();const d=document.createElement('div');d.className='nypop';d.innerHTML=`<div class="box"><div class="big">🎄</div><h2>${new Date().getMonth()==11?'Yangi yil yaqin!':'Yangi yil muborak!'}</h2><p>${esc(S.user.first)}, ${nyYear()}-yil sizga yangi bilimlar, ilhom va yuqori natijalar olib kelsin! ✨</p><button class="btn" id="nyok" style="background:#FFD452;color:#3A2800">Rahmat! 🎉</button></div>`;document.body.appendChild(d);d.querySelector('#nyok').onclick=()=>d.remove();d.onclick=e=>{if(e.target==d)d.remove()}}
 function home(){
