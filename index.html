@@ -45,6 +45,18 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 .mcard .seal{width:54px;height:54px;border-radius:50%;background:var(--gold);color:#3A2800;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none;box-shadow:0 0 0 4px rgba(255,212,82,.3)}
 .nw{display:flex;gap:6px;align-items:stretch}.nw input{flex:1;min-width:0}.pm{flex:none;width:44px;border:1.5px solid var(--line,#D6DDEA);border-radius:12px;background:var(--card,#fff);color:var(--ink);font-size:20px;font-weight:800}
 .lnk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.leader{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:20px;padding:12px 14px;margin-bottom:12px;background:linear-gradient(120deg,#FFE08A,#FFC53D 55%,#F5A623);color:#3A2800;font:inherit;box-shadow:0 8px 22px rgba(245,166,35,.28)}.leader img{width:64px;height:64px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}.leader .lt{font-size:12px;font-weight:800;letter-spacing:.3px;opacity:.8}.leader b{display:block;font-size:17px;line-height:1.2}.leader .lr{flex:none;text-align:center;background:rgba(255,255,255,.45);border-radius:14px;padding:6px 10px;min-width:52px}.leader .lr b{font-size:20px}.leader .lr small{display:block;font-size:10.5px;font-weight:700;opacity:.75}
+#ptfab{position:fixed;right:16px;bottom:146px;z-index:30;width:52px;height:52px;border-radius:16px;border:0;background:#fff;box-shadow:0 8px 20px rgba(19,36,90,.3);display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:7px}#ptfab span{border-radius:4px;font:800 10px/1 system-ui;color:#fff;display:flex;align-items:center;justify-content:center}#ptfab span:nth-child(1){background:#E0475B}#ptfab span:nth-child(2){background:#F2A93B}#ptfab span:nth-child(3){background:#3B82F6}#ptfab span:nth-child(4){background:#22A06B}
+#ptw{position:fixed;left:8px;right:8px;bottom:206px;z-index:31;max-width:640px;margin:0 auto;height:min(58vh,520px);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink);border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.3);border:1px solid var(--line);overflow:hidden}
+#ptw.big{left:0;right:0;top:0;bottom:0;height:auto;max-width:none;border-radius:0}
+.ptbody{position:relative;flex:1;overflow:auto;padding:8px;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.ptgrid{display:grid;grid-template-columns:repeat(18,var(--cs));grid-template-rows:repeat(7,var(--cs)) calc(var(--cs)*.35) repeat(2,var(--cs));gap:2px;width:max-content}
+.pe{width:var(--cs);height:var(--cs);border:0;border-radius:calc(var(--cs)*.14);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;line-height:1;color:#10203F;position:relative}
+.pe i{position:absolute;left:3px;top:2px;font-style:normal;font-size:calc(var(--cs)*.22);opacity:.75}.pe b{font-size:calc(var(--cs)*.4);margin-top:calc(var(--cs)*.12)}.pe small{font-size:calc(var(--cs)*.2);opacity:.8;margin-top:1px}
+.pe.on{outline:3px solid #13245A;outline-offset:1px;z-index:2}
+.b-s{background:#FFD3D8}.b-p{background:#FFE7B8}.b-d{background:#CFE0FF}.b-f{background:#CDEFDD}
+.pmark{display:flex;align-items:center;justify-content:center;font-size:calc(var(--cs)*.22);color:var(--mut);border:1px dashed var(--line);border-radius:6px}
+.ptleg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 10px;border-top:1px solid var(--line);font-size:11.5px}.ptleg span{padding:2px 7px;border-radius:6px;color:#10203F}.ptleg .mut{background:none;color:var(--mut)}
+.pin{position:absolute;width:230px;z-index:5;border-radius:14px;padding:10px 12px;box-shadow:0 12px 30px rgba(0,0,0,.28);color:#10203F;font-size:13px}.pin .big{font-size:30px;font-weight:800;min-width:44px;text-align:center}.pin table{width:100%;margin:6px 0 2px;border-collapse:collapse}.pin td{padding:2px 0;vertical-align:top}.pin td:first-child{opacity:.7;padding-right:8px;white-space:nowrap}.pin .ec{font-size:12.5px;margin-top:3px;word-break:break-word}.pin .mut{opacity:.7;color:inherit}.pin .px{border:0;background:rgba(0,0,0,.08);border-radius:8px;width:28px;height:28px;font:inherit;color:inherit}
 #calcfab{position:fixed;right:16px;bottom:86px;z-index:30;width:52px;height:52px;border-radius:50%;border:0;background:#13245A;color:#fff;font-size:24px;box-shadow:0 8px 20px rgba(19,36,90,.35)}
 #calcw{position:fixed;right:12px;bottom:146px;z-index:31;width:min(330px,calc(100vw - 24px));background:var(--card,#fff);color:var(--ink);border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.28);border:1px solid var(--line);overflow:hidden}
 .chead{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#13245A;color:#fff;cursor:move;touch-action:none;user-select:none}.chead button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:9px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700}.chead button.on{background:var(--gold);color:#3A2800}.cbody{padding:10px;max-height:60vh;overflow:auto}
@@ -215,7 +227,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>const APP_BUILD=2;
+<script>const APP_BUILD=3;
 
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -318,7 +330,7 @@ function shell(title,sub,inner,{back=false,tab="home",coins=true}={}){
 }
 function go(v){view=v;render()}
 function canTeach(){return !API||(S.user&&(S.user.role=="teacher"||S.user.role=="admin"))}
-function render(){setTimeout(calcBtn,0);
+function render(){setTimeout(calcBtn,0);setTimeout(ptBtn,0);
   if(!S.user){if(API&&S.token&&S.pending&&ob.step==0){ob.step=3;ob.first=S.pending.first||"";ob.last=S.pending.last||""}
     else if(API&&!S.token&&S.lc&&ob.step==0&&Date.now()-S.lc.at<30*6e4){ob.code=S.lc.code;ob.link=S.lc.link;ob.step="wait";startPoll()}
     return onboarding();}
@@ -638,7 +650,7 @@ const r3=x=>{if(!isFinite(x))return "—";const a=Math.abs(x);return a!==0&&(a<1
 let CALC={open:false,tab:"oddiy",expr:"",res:"",f:"",x:null,y:null,m:"",n:"",v:""};
 function calcBtn(){let b=document.getElementById("calcfab");const show=S.user&&["quiz","batplay"].includes(view.name);if(!show){if(b)b.remove();if(CALC.open)calcClose();return}if(!b){b=document.createElement("button");b.id="calcfab";b.setAttribute("aria-label","Kalkulyator");b.textContent="🧮";b.onclick=()=>CALC.open?calcClose():calcOpen();document.body.appendChild(b)}}
 function calcClose(){CALC.open=false;const w=document.getElementById("calcw");if(w)w.remove()}
-function calcOpen(){CALC.open=true;calcDraw()}
+function calcOpen(){CALC.open=true;if(PT.open)ptClose();calcDraw()}
 function calcDraw(){
   let w=document.getElementById("calcw");if(!w){w=document.createElement("div");w.id="calcw";document.body.appendChild(w);if(CALC.x!=null){w.style.left=CALC.x+"px";w.style.top=CALC.y+"px";w.style.right="auto";w.style.bottom="auto"}}
   let body="";
@@ -662,6 +674,74 @@ function calcKey(k){let e=CALC.expr;
   else if(k=="="){try{const js=e.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/,/g,".").replace(/√\(?([\d.]+)\)?/g,"Math.sqrt($1)").replace(/\^/g,"**").replace(/(\d+(?:\.\d+)?)%/g,"($1/100)");if(/[^0-9+\-*/().Mathsqr ]/.test(js.replace(/Math\.sqrt/g,"")))throw 0;const v=Function(`"use strict";return (${js})`)();CALC.res=r3(v);CALC.expr=e}catch(x){CALC.res="Xato"}}
   else if(k=="x²")CALC.expr=e+"^2";else CALC.expr=e+k;
   calcDraw()}
+// ---------- Davriy jadval (suzuvchi panel) ----------
+const PTS="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ");
+const PTN="Vodorod Geliy Litiy Berilliy Bor Uglerod Azot Kislorod Ftor Neon Natriy Magniy Alyuminiy Kremniy Fosfor Oltingugurt Xlor Argon Kaliy Kalsiy Skandiy Titan Vanadiy Xrom Marganes Temir Kobalt Nikel Mis Rux Galliy Germaniy Margimush Selen Brom Kripton Rubidiy Stronsiy Ittriy Sirkoniy Niobiy Molibden Texnesiy Ruteniy Rodiy Palladiy Kumush Kadmiy Indiy Qalay Surma Tellur Yod Ksenon Seziy Bariy Lantan Seriy Prazeodim Neodim Prometiy Samariy Yevropiy Gadoliniy Terbiy Disproziy Golmiy Erbiy Tuliy Itterbiy Lyutesiy Gafniy Tantal Volfram Reniy Osmiy Iridiy Platina Oltin Simob Talliy Qo'rg'oshin Vismut Poloniy Astat Radon Fransiy Radiy Aktiniy Toriy Protaktiniy Uran Neptuniy Plutoniy Ametsiy Kyuriy Berkliy Kaliforniy Eynshteyniy Fermiy Mendeleviy Nobeliy Lourensiy Rezerfordiy Dubniy Siborgiy Boriy Xassiy Meytneriy Darmshtadtiy Rentgeniy Kopernitsiy Nixoniy Fleroviy Moskoviy Livermoriy Tennessin Oganesson".split(" ");
+const PTM=[1.008,4.003,6.94,9.012,10.81,12.011,14.007,15.999,18.998,20.18,22.99,24.305,26.982,28.085,30.974,32.06,35.45,39.948,39.098,40.078,44.956,47.867,50.942,51.996,54.938,55.845,58.933,58.693,63.546,65.38,69.723,72.63,74.922,78.971,79.904,83.798,85.468,87.62,88.906,91.224,92.906,95.95,-98,101.07,102.91,106.42,107.87,112.41,114.82,118.71,121.76,127.6,126.9,131.29,132.91,137.33,138.91,140.12,140.91,144.24,-145,150.36,151.96,157.25,158.93,162.5,164.93,167.26,168.93,173.05,174.97,178.49,180.95,183.84,186.21,190.23,192.22,195.08,196.97,200.59,204.38,207.2,208.98,-209,-210,-222,-223,-226,-227,232.04,231.04,238.03,-237,-244,-243,-247,-247,-251,-252,-257,-258,-259,-266,-267,-268,-269,-270,-277,-278,-281,-282,-285,-286,-289,-290,-293,-294,-294];
+const PTV={H:"I",He:"0",Li:"I",Be:"II",B:"III",C:"II, IV",N:"I, II, III, IV, V",O:"II",F:"I",Ne:"0",Na:"I",Mg:"II",Al:"III",Si:"IV (II)",P:"III, V",S:"II, IV, VI",Cl:"I, III, V, VII",Ar:"0",K:"I",Ca:"II",Sc:"III",Ti:"II, III, IV",V:"II, III, IV, V",Cr:"II, III, VI",Mn:"II, III, IV, VI, VII",Fe:"II, III",Co:"II, III",Ni:"II, III",Cu:"I, II",Zn:"II",Ga:"III",Ge:"II, IV",As:"III, V",Se:"II, IV, VI",Br:"I, III, V, VII",Kr:"0 (II)",Rb:"I",Sr:"II",Y:"III",Zr:"IV",Nb:"III, V",Mo:"IV, VI",Tc:"VII",Ru:"III, IV, VIII",Rh:"III",Pd:"II, IV",Ag:"I",Cd:"II",In:"III",Sn:"II, IV",Sb:"III, V",Te:"II, IV, VI",I:"I, III, V, VII",Xe:"II, IV, VI, VIII",Cs:"I",Ba:"II",La:"III",Ce:"III, IV",Sm:"II, III",Eu:"II, III",Yb:"II, III",Hf:"IV",Ta:"V",W:"IV, VI",Re:"IV, VII",Os:"IV, VIII",Ir:"III, IV",Pt:"II, IV",Au:"I, III",Hg:"I, II",Tl:"I, III",Pb:"II, IV",Bi:"III, V",Po:"II, IV",At:"I",Rn:"0",Fr:"I",Ra:"II",Ac:"III",Th:"IV",Pa:"V",U:"IV, VI",Np:"V",Pu:"IV",Am:"III"};
+const PTX={24:{"3d":5,"4s":1},29:{"3d":10,"4s":1},41:{"4d":4,"5s":1},42:{"4d":5,"5s":1},44:{"4d":7,"5s":1},45:{"4d":8,"5s":1},46:{"4d":10,"5s":0},47:{"4d":10,"5s":1},57:{"4f":0,"5d":1},58:{"4f":1,"5d":1},64:{"4f":7,"5d":1},78:{"5d":9,"6s":1},79:{"5d":10,"6s":1},89:{"5f":0,"6d":1},90:{"5f":0,"6d":2},91:{"5f":2,"6d":1},92:{"5f":3,"6d":1},93:{"5f":4,"6d":1},96:{"5f":7,"6d":1},103:{"6d":0,"7p":1}};
+const PTO=["1s","2s","2p","3s","3p","4s","3d","4p","5s","4d","5p","6s","4f","5d","6p","7s","5f","6d","7p"],PTC={s:2,p:6,d:10,f:14};
+function ptConf(z){let r=z;const o={};for(const k of PTO){if(r<=0)break;const c=Math.min(PTC[k[1]],r);o[k]=c;r-=c}
+  if(PTX[z]){Object.assign(o,PTX[z]);let t=0;for(const k in o)t+=o[k];/*balans*/}return o}
+const SUPR=n=>String(n).split("").map(d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("");
+function ptConfStr(z,short){const o=ptConf(z);const ks=PTO.filter(k=>o[k]);let pre="",skip=new Set();
+  if(short){const ng=[86,54,36,18,10,2].find(n=>n<z);if(ng){const on=ptConf(ng);pre=`[${PTS[ng-1]}] `;for(const k in on)if(on[k]&&o[k]>=on[k]&&!(k in(PTX[z]||{})&&o[k]!=on[k]))skip.add(k)}}
+  return pre+ks.filter(k=>!skip.has(k)).map(k=>k+SUPR(o[k])).join(" ")}
+function ptShells(z){const o=ptConf(z),s=[];for(const k in o){const n=+k[0];s[n-1]=(s[n-1]||0)+o[k]}return s.filter(x=>x!=null).join(", ")}
+function ptPos(z){if(z>=57&&z<=71)return[9,z-57+3];if(z>=89&&z<=103)return[10,z-89+3];
+  const P=[[1,2],[3,10],[11,18],[19,36],[37,54],[55,86],[87,118]];let p=P.findIndex(([a,b])=>z>=a&&z<=b)+1;const st=P[p-1][0];let i=z-st;let g;
+  if(p==1)g=z==1?1:18;else if(p<=3)g=i<2?i+1:i+10+ (0);else if(p<=5)g=i+1;else{if(i<2)g=i+1;else if(i<17)g=3;else g=i-14+1}
+  if(p==2||p==3)g=i<2?i+1:i+11;return[p,g]}
+function ptBlock(z){const [p,g]=ptPos(z);if(p>=9)return"f";if(g<=2||z==2)return"s";if(g>=13)return"p";return"d"}
+const ROMG=["","IA","IIA","IIIB","IVB","VB","VIB","VIIB","VIIIB","VIIIB","VIIIB","IB","IIB","IIIA","IVA","VA","VIA","VIIA","VIIIA"];
+const ptAr=z=>{const m=Math.abs(PTM[z-1]);return PTS[z-1]=="Cl"?35.5:PTS[z-1]=="Rb"?85.5:Math.round(m)};
+let PT={open:false,cs:34,sel:0,x:null,y:null,big:false};
+function ptBtn(){let b=document.getElementById("ptfab");const show=S.user&&["quiz","batplay"].includes(view.name);if(!show){if(b)b.remove();if(PT.open)ptClose();return}
+  if(!b){b=document.createElement("button");b.id="ptfab";b.setAttribute("aria-label","Davriy jadval");b.innerHTML='<span>H</span><span>He</span><span>Li</span><span>Be</span>';b.onclick=()=>PT.open?ptClose():ptOpen();document.body.appendChild(b)}}
+function ptClose(){PT.open=false;const w=document.getElementById("ptw");if(w)w.remove()}
+function ptOpen(){PT.open=true;ptDraw()}
+function ptCell(z){const s=PTS[z-1];return `<button class="pe b-${ptBlock(z)}${PT.sel==z?' on':''}" data-pz="${z}"><i>${z}</i><b>${s}</b><small>${ptAr(z)}</small></button>`}
+function ptDraw(){
+  let w=document.getElementById("ptw");if(!w){w=document.createElement("div");w.id="ptw";document.body.appendChild(w);if(CALC.open)calcClose()}
+  w.classList.toggle("big",PT.big);if(PT.x!=null&&!PT.big){Object.assign(w.style,{left:PT.x+"px",top:PT.y+"px",right:"auto",bottom:"auto"})}else{w.style.left=w.style.top=w.style.right=w.style.bottom=""}
+  let g="";for(let z=1;z<=118;z++){const [p,c]=ptPos(z);g+=`<div style="grid-row:${p>=9?p+1:p};grid-column:${c}">${ptCell(z)}</div>`}
+  g+=`<div class="pmark" style="grid-row:6;grid-column:3">57–71</div><div class="pmark" style="grid-row:7;grid-column:3">89–103</div>`;
+  for(let c=1;c<=18;c++)g+=`<div class="pgh" style="grid-row:0;grid-column:${c}"></div>`;
+  w.innerHTML=`<div class="chead" id="pthead"><span>⠿</span><b style="font-size:14px">Davriy jadval</b><span class="sp"></span><button data-pt="-" aria-label="Kichiklashtirish">−</button><button data-pt="+" aria-label="Kattalashtirish">+</button><button data-pt="big" aria-label="To'liq ekran">${PT.big?'⤡':'⤢'}</button><button data-pt="x" aria-label="Yopish">✕</button></div>
+  <div class="ptbody" id="ptbody"><div class="ptgrid" style="--cs:${PT.cs}px">${g}</div><div id="ptpop"></div></div>
+  <div class="ptleg"><span class="b-s">s-blok</span><span class="b-p">p-blok</span><span class="b-d">d-blok</span><span class="b-f">f-blok</span><span class="mut">Elementni bosing</span></div>`;
+  const body=w.querySelector("#ptbody");
+  w.querySelector('[data-pt="-"]').onclick=()=>ptZoom(-4);w.querySelector('[data-pt="+"]').onclick=()=>ptZoom(4);
+  w.querySelector('[data-pt="big"]').onclick=()=>{PT.big=!PT.big;ptDraw()};w.querySelector('[data-pt="x"]').onclick=ptClose;
+  body.onclick=e=>{const c=e.target.closest("[data-pz]");if(c){PT.sel=+c.dataset.pz;body.querySelectorAll(".pe.on").forEach(x=>x.classList.remove("on"));c.classList.add("on");ptPop(c)}else if(!e.target.closest("#ptpop .pin")){PT.sel=0;body.querySelectorAll(".pe.on").forEach(x=>x.classList.remove("on"));body.querySelector("#ptpop").innerHTML=""}};
+  // chimchilab kattalashtirish
+  const pts=new Map();let d0=0,cs0=0;
+  body.addEventListener("pointerdown",e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==2){const [a,b]=[...pts.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);cs0=PT.cs}});
+  body.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==2&&d0){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);ptSet(cs0*d/d0)}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)d0=0};body.addEventListener("pointerup",up);body.addEventListener("pointercancel",up);
+  body.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();ptZoom(e.deltaY<0?3:-3)}},{passive:false});
+  const hd=w.querySelector("#pthead");let drag=null;hd.onpointerdown=e=>{if(e.target.closest("button")||PT.big)return;const r=w.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top};hd.setPointerCapture(e.pointerId)};
+  hd.onpointermove=e=>{if(!drag)return;const x=Math.max(0,Math.min(innerWidth-80,e.clientX-drag.dx)),y=Math.max(0,Math.min(innerHeight-50,e.clientY-drag.dy));Object.assign(w.style,{left:x+"px",top:y+"px",right:"auto",bottom:"auto"});PT.x=x;PT.y=y};hd.onpointerup=()=>drag=null;
+  if(PT.sel){const c=body.querySelector(`[data-pz="${PT.sel}"]`);if(c)ptPop(c)}
+}
+function ptSet(v){PT.cs=Math.max(22,Math.min(72,Math.round(v)));const g=document.querySelector("#ptw .ptgrid");if(g)g.style.setProperty("--cs",PT.cs+"px");const c=PT.sel&&document.querySelector(`#ptw [data-pz="${PT.sel}"]`);if(c)ptPop(c)}
+function ptZoom(d){ptSet(PT.cs+d)}
+function ptPop(c){const body=document.getElementById("ptbody"),pop=document.getElementById("ptpop");const z=+c.dataset.pz,s=PTS[z-1],m=PTM[z-1],[p,g]=ptPos(z);
+  const grp=p>=9?"IIIB (3)":`${ROMG[g]} (${g})`,per=p>=9?(p==9?6:7):p;const ar=ptAr(z),ex=Math.abs(m);
+  pop.innerHTML=`<div class="pin b-${ptBlock(z)}"><div class="row" style="gap:10px;align-items:center"><div class="big">${s}</div><div class="sp"><b>${PTN[z-1]}</b><div class="small">Tartib raqami: <b>${z}</b></div></div><button class="px" aria-label="Yopish">✕</button></div>
+  <table><tr><td>Atom massasi</td><td><b>${m<0?`[${ex}]`:String(ex).replace(".",",")}</b>${m>0&&ar!=ex?` <span class="mut">(masalada ${String(ar).replace(".",",")})</span>`:''}</td></tr>
+  <tr><td>Valentlik</td><td><b>${PTV[s]||"III"}</b></td></tr>
+  <tr><td>Davr / guruh</td><td>${per}-davr, ${grp}</td></tr>
+  <tr><td>p / e / n</td><td>${z} / ${z} / ${m<0?"—":Math.round(ex)-z}</td></tr>
+  <tr><td>Qavatlar</td><td>${ptShells(z)}</td></tr></table>
+  <div class="ec">${ptConfStr(z,false)}</div>${z>10?`<div class="ec mut">${ptConfStr(z,true)}</div>`:''}</div>`;
+  pop.querySelector(".px").onclick=e=>{e.stopPropagation();pop.innerHTML="";PT.sel=0;c.classList.remove("on")};
+  const card=pop.firstElementChild,W=card.offsetWidth,H=card.offsetHeight,bw=body.clientWidth,bh=body.clientHeight;
+  let x=c.offsetLeft+c.offsetWidth+6,y=c.offsetTop-10;
+  if(x+W>body.scrollLeft+bw-4)x=c.offsetLeft-W-6;if(x<body.scrollLeft+4)x=Math.max(body.scrollLeft+4,Math.min(c.offsetLeft,body.scrollLeft+bw-W-4));
+  if(x<body.scrollLeft+4||c.offsetLeft-W-6<body.scrollLeft&&c.offsetLeft+c.offsetWidth+6+W>body.scrollLeft+bw){y=c.offsetTop+c.offsetHeight+6;if(y+H>body.scrollTop+bh)y=c.offsetTop-H-6}
+  y=Math.max(body.scrollTop+4,Math.min(y,body.scrollTop+Math.max(bh,body.scrollHeight)-H-4));
+  card.style.left=x+"px";card.style.top=y+"px"}
 // ---------- Batl ----------
 let BT={rows:null,loading:false,tab:"my",form:null,players:null,rank:null,msg:"",off:0};
 const hhmm=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
