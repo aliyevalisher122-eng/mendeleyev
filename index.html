@@ -274,7 +274,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>var APP_BUILD=19;</script>
+<script>var APP_BUILD=20;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -955,7 +955,7 @@ try{const rf=new URLSearchParams(location.search).get("ref");if(rf&&/^\d+$/.test
 // ---------- Kitob ko'rinishi: haqiqiy kitob betlari, savollar ustida belgilar ----------
 const BKL={};let RD={zoom:1};
 async function loadBookLoc(bid){if(BKL[bid])return BKL[bid];const b=BOOKS.find(x=>x.id==bid);const r=await fetch(`pages/${bid}/loc.json?v=${b&&b.pg||0}.${(window.__cfg&&window.__cfg.locv)||1}`);BKL[bid]=await r.json();
-  const byPage={};for(const k in BKL[bid].loc){const v=BKL[bid].loc[k];(byPage[v[0]]=byPage[v[0]]||[]).push([k,v])}BKL[bid].byPage=byPage;return BKL[bid]}
+  const byPage={};for(const k in BKL[bid].loc){const v=BKL[bid].loc[k];(byPage[v[0]]=byPage[v[0]]||[]).push([k,v])}for(const e of (BKL[bid].extra||[])){(byPage[e[1]]=byPage[e[1]]||[]).push([e[0],e.slice(1)])}BKL[bid].byPage=byPage;return BKL[bid]}
 function rdState(k){const [sid,iid]=k.split("|");const r=(S.ans[sid]||{})[iid];return !r?"":r.solved?"ok":"bad"}
 function openReader(bid,page){S.bp=S.bp||{};const p=page||S.bp[bid]||1;go({name:"read",book:bid,page:p})}
 async function readerView(){
