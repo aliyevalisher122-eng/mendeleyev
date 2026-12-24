@@ -99,8 +99,11 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 .rdbot input{flex:1;accent-color:#FFD25A}.rdpn{font-size:13px;min-width:62px;text-align:center}
 .rdpage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;transition:transform .15s,opacity .15s}.rdpage.outl{transform:translateX(-40%);opacity:0}.rdpage.outr{transform:translateX(40%);opacity:0}.rdpage.inr{animation:rdin1 .22s}.rdpage.inl{animation:rdin2 .22s}@keyframes rdin1{from{transform:translateX(30%);opacity:0}}@keyframes rdin2{from{transform:translateX(-30%);opacity:0}}
 .rdin{position:relative;margin:0 auto;max-width:none}.rdin img{display:block;width:100%;height:auto;background:#fff;user-select:none;-webkit-user-select:none}
-.mk{position:absolute;width:22px;height:22px;border-radius:50%;border:2.5px dashed #F5A623;background:rgba(255,210,90,.25);color:#fff;font:800 13px/1 system-ui;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.mk.ok{border:0;background:#16A34A}.mk.bad{border:0;background:#E5484D}
+.mk{position:absolute;width:32px;height:32px;border-radius:50%;border:3px solid #fff;background:#FFC21A;color:#3A2800;font:900 16px/1 system-ui;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 0 0 3px rgba(255,170,0,.55),0 3px 8px rgba(0,0,0,.35);animation:mkp 1.6s ease-in-out infinite;z-index:1}
+@keyframes mkp{0%,100%{box-shadow:0 0 0 3px rgba(255,170,0,.55),0 3px 8px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 9px rgba(255,170,0,.15),0 3px 8px rgba(0,0,0,.35)}}
+.mk.ok{background:#16A34A;color:#fff;animation:none;box-shadow:0 0 0 3px rgba(22,163,74,.35),0 2px 6px rgba(0,0,0,.3)}.mk.bad{background:#E5251F;color:#fff;animation:mkr 1.2s ease-in-out infinite;box-shadow:0 0 0 3px rgba(229,37,31,.45)}
+@keyframes mkr{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.rdhint{position:absolute;left:12px;right:12px;top:70px;z-index:3;background:#fff;color:#1B2440;border-radius:18px;padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.45);font-size:14px;line-height:1.45}.rdhint .row{gap:10px;align-items:center;margin:6px 0}.rdhint .mk{position:static;animation:none;flex:none}
 .rdloose{position:absolute;left:50%;transform:translateX(-50%);bottom:70px;border:0;border-radius:20px;background:#FFD25A;color:#3A2800;font:inherit;font-weight:800;padding:9px 16px;box-shadow:0 6px 16px rgba(0,0,0,.35);z-index:2}
 .rdsheet{text-align:left;background:var(--card);color:var(--ink);max-height:78vh;display:flex;flex-direction:column;width:min(520px,94vw)}.rdlist{overflow:auto;margin-top:8px}.rdx{border:0;background:var(--bg);border-radius:10px;width:34px;height:34px;font:inherit}
 .rdrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 4px;font:inherit;color:inherit}.rdrow small{display:block;color:var(--mut);font-size:11.5px}
@@ -271,7 +274,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>var APP_BUILD=13;</script>
+<script>var APP_BUILD=14;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -962,10 +965,11 @@ async function readerView(){
   const N=b.pg,p=Math.max(1,Math.min(N,view.page||1));view.page=p;S.bp=S.bp||{};S.bp[bid]=p;S.bmax=S.bmax||{};S.bmax[bid]=Math.max(S.bmax[bid]||0,p);save();
   const here=(L.byPage[p]||[]);const pos=here.filter(([k,v])=>v.length>1),loose=here.filter(([k,v])=>v.length==1);
   const tot=Object.keys(L.loc).length,done=Object.keys(L.loc).filter(k=>rdState(k)=="ok").length;
-  const marks=pos.map(([k,v])=>{const st=rdState(k);const it=batItem(k);return `<button class="mk ${st}" data-y="q" data-k="${k}" style="left:calc(${(v[1]*100).toFixed(2)}% - 30px);top:calc(${((v[2]+v[3]/2)*100).toFixed(2)}% - 11px)" aria-label="Savol ${it?it.n:''}">${st=="ok"?"✓":st=="bad"?"✗":""}</button>`}).join('');
+  const marks=pos.map(([k,v])=>{const st=rdState(k);const it=batItem(k);return `<button class="mk ${st}" data-y="q" data-k="${k}" style="left:max(2px,calc(${(v[1]*100).toFixed(2)}% - 40px));top:calc(${((v[2]+v[3]/2)*100).toFixed(2)}% - 16px)" aria-label="Savol ${it?it.n:''}">${st=="ok"?"✓":st=="bad"?"↻":"✎"}</button>`}).join('');
   app.innerHTML=`<div class="rd"><div class="rdtop"><button class="rdb" data-y="close" aria-label="Yopish">‹</button><div class="sp" style="min-width:0"><b>${esc(b.part)}</b><div class="small" style="opacity:.75">✓ ${done} / ${tot} savol</div></div><button class="rdb" data-y="zm" aria-label="Kattalashtirish">${RD.zoom>1?"⊖":"⊕"}</button><button class="rdb" data-y="toc" aria-label="Mundarija">☰</button></div>
    <div class="rdpage" id="rdpage"><div class="rdin" style="width:${RD.zoom*100}%"><img id="rdimg" src="pages/${bid}/${p}.webp?v=${b.pg}" alt="${p}-bet" draggable="false">${marks}</div></div>
-   ${loose.length?`<button class="rdloose" data-y="loose">📝 Bu betda yana ${loose.length} ta savol</button>`:''}
+   ${!S.fl.rdh?`<div class="rdhint"><b style="font-size:16px">📖 Kitobda qanday ishlanadi?</b><div class="row"><i class="mk">✎</i><span><b>Sariq</b> — hali ishlanmagan savol. Bosing — savol ochiladi.</span></div><div class="row"><i class="mk ok">✓</i><span><b>Yashil</b> — to'g'ri ishlangan.</span></div><div class="row"><i class="mk bad">↻</i><span><b>Qizil</b> — xato. Bosib, qayta ishlang.</span></div><div class="small" style="color:#5B6684">Betlarni barmoq bilan chapga-o'ngga suring.</div><button class="btn gold" data-y="hint" style="margin-top:10px">Tushunarli</button></div>`:''}
+   ${loose.length?`<button class="rdloose" data-y="loose">✎ Bu betdagi yana ${loose.length} ta savolni ishlash</button>`:''}
    <div class="rdbot"><button class="rdb" data-y="prev" ${p<=1?'disabled':''}>‹</button><input type="range" id="rdsl" min="1" max="${N}" value="${p}"><span class="rdpn"><b>${p}</b>/${N}</span><button class="rdb" data-y="next" ${p>=N?'disabled':''}>›</button></div></div>`;
   [p+1,p-1,p+2].forEach(n=>{if(n>=1&&n<=N){const i=new Image();i.src=`pages/${bid}/${n}.webp?v=${b.pg}`}});
   const sl=document.getElementById('rdsl');sl.oninput=()=>{document.querySelector('.rdpn b').textContent=sl.value};sl.onchange=()=>{view.page=+sl.value;readerView()};
@@ -981,13 +985,14 @@ function rdToc(){const b=BOOKS.find(x=>x.id==view.book),L=BKL[view.book];if(!L)r
   const rows=b.sections.map(s=>{const sp=L.secs[s.id];if(!sp)return '';const st=secStats(s);return `<button class="rdrow" data-y="goto" data-p="${sp[0]}"><span class="sp">${esc(s.title)}<small>${st.pct}% · ${st.att}/${st.n}</small></span><b>${sp[0]}-bet</b></button>`}).join('');
   rdSheet("Mundarija",`<button class="rdrow" data-y="goto" data-p="1"><span class="sp">Muqova</span><b>1-bet</b></button>${S.bmax&&S.bmax[view.book]?`<button class="rdrow" data-y="goto" data-p="${S.bmax[view.book]}"><span class="sp">📍 Eng uzoq kelgan joyingiz</span><b>${S.bmax[view.book]}-bet</b></button>`:''}${rows}`)}
 function rdLoose(){const L=BKL[view.book];const here=(L.byPage[view.page]||[]).filter(([k,v])=>v.length==1);
-  rdSheet(`${view.page}-betdagi savollar`,here.map(([k])=>{const it=batItem(k),st=rdState(k);return it?`<button class="rdrow" data-y="q" data-k="${k}"><i class="mk ${st}" style="position:static;flex:none">${st=="ok"?"✓":st=="bad"?"✗":""}</i><span class="sp">№${it.n}. ${esc(String(it.q).replace(/<[^>]+>/g,'').slice(0,90))}</span></button>`:''}).join(''))}
+  rdSheet(`${view.page}-betdagi savollar`,here.map(([k])=>{const it=batItem(k),st=rdState(k);return it?`<button class="rdrow" data-y="q" data-k="${k}"><i class="mk ${st}" style="position:static;flex:none">${st=="ok"?"✓":st=="bad"?"↻":"✎"}</i><span class="sp">№${it.n}. ${esc(String(it.q).replace(/<[^>]+>/g,'').slice(0,90))}</span></button>`:''}).join(''))}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-y]');if(!t||t.disabled)return;const y=t.dataset.y;
   if(y=="close"){go({name:"book",book:view.book})}
   else if(y=="next")rdFlip(1);else if(y=="prev")rdFlip(-1);
   else if(y=="q")rdOpenQ(t.dataset.k);
   else if(y=="toc")rdToc();else if(y=="loose")rdLoose();
   else if(y=="goto"){view.page=+t.dataset.p;readerView()}
+  else if(y=="hint"){S.fl.rdh=1;save();const h=document.querySelector(".rdhint");if(h)h.remove()}
   else if(y=="zm"){RD.zoom=RD.zoom>1?1:2;readerView()}
   else if(y=="open"){openReader(t.dataset.b,t.dataset.p?+t.dataset.p:0)}
 });
