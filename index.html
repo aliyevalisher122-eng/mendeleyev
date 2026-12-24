@@ -282,7 +282,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>var APP_BUILD=25;</script>
+<script>var APP_BUILD=26;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1512,7 +1512,12 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 (()=>{const c=document.getElementById('clk');const f=()=>{const d=new Date();c.textContent=`${d.getHours()}:${pad(d.getMinutes())}`};f();setInterval(f,30000)})();
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
-fetch("data/books.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(c=>{try{if((c.app||0)>APP_BUILD&&new URLSearchParams(location.search).get("u")!=String(c.app))location.replace(location.pathname+"?u="+c.app)}catch(e){}return c}).catch(()=>({books:["b1","b2","b3"]})).then(cfg=>{
+// Kitoblar ro'yxati: internet sekin bo'lsa yoki eskirgan nusxa kelsa ham «Kitobni ochish» va hamma kitoblar joyida qoladi
+const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2}, "app": 26, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289}, "locv": 8};
+function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
+  if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
+  let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
+fetch("data/books.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(c=>{try{if((c.app||0)>APP_BUILD&&new URLSearchParams(location.search).get("u")!=String(c.app))location.replace(location.pathname+"?u="+c.app)}catch(e){}return c}).catch(()=>null).then(cfg=>{cfg=cfgPick(cfg);
   window.__cfg=cfg;
   return Promise.all(cfg.books.map(id=>fetch("data/"+id+".json?v="+((cfg.ver||{})[id]||1)).then(r=>r.json())));
 }).then(bs=>{BOOKS=bs;BOOKS.forEach(b=>{b.pg=(((window.__cfg||{}).pages)||{})[b.id]||0});navSync();PROG=BOOKS.map(b=>{const i=+b.id.slice(1)-1;return {code:`M-${i+1}`,books:[b.id],name:`${ROMN[i]} qism`,els:ELS[i]||"",parts:`${ROMN[i]} qism`}});if(PVT){parentView();return}render();nySnow();setTimeout(nyPop,700);if(API&&S.token&&S.user){call("/me").then(r=>{S.user=Object.assign(S.user,r.user);save();render()}).catch(()=>{});flush()}setTimeout(()=>{const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),400)}},250)}).catch(()=>{main().innerHTML='<div class="card">Ma\'lumotlarni yuklab bo\'lmadi. Sahifani yangilang.</div>'});
