@@ -274,7 +274,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>var APP_BUILD=14;</script>
+<script>var APP_BUILD=15;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -475,7 +475,7 @@ function home(){
 // ---------- book ----------
 function bookView(){
   const b=BOOKS.find(x=>x.id==view.book),t=bookStats(b);
-  let h=b.pg?`<button class="rdopen" data-y="open" data-b="${b.id}"><span style="font-size:34px">📖</span><div class="sp"><b>Kitobni ochish</b><div class="small">${S.bp&&S.bp[b.id]?`${S.bp[b.id]}-betda to'xtagansiz · eng uzoq: ${S.bmax[b.id]}-bet`:`${b.pg} bet — kitobni varoqlab, savollarni shu yerda yeching`}</div><div class="bar" style="margin-top:8px;background:rgba(255,255,255,.25)"><b style="width:${Math.round(100*((S.bmax||{})[b.id]||0)/b.pg)}%;background:#FFD25A"></b></div></div><span style="font-size:22px">›</span></button>`:'';
+  let h=b.pg?`<button class="rdopen" data-y="open" data-b="${b.id}"><span style="font-size:34px">📖</span><div class="sp"><b>Kitobni ochish</b><div class="small">${S.bp&&S.bp[b.id]?`${S.bp[b.id]}-betda to'xtagansiz · eng uzoq: ${(S.bmax||{})[b.id]||S.bp[b.id]}-bet`:`${b.pg} bet — kitobni varoqlab, savollarni shu yerda yeching`}</div><div class="bar" style="margin-top:8px;background:rgba(255,255,255,.25)"><b style="width:${Math.round(100*((S.bmax||{})[b.id]||0)/b.pg)}%;background:#FFD25A"></b></div></div><span style="font-size:22px">›</span></button>`:'';
   h+=`<div class="card"><div class="row"><div class="sp"><b>Kitob bo'yicha natija</b><div class="small mut">${t.solved} / ${t.n} savol to'g'ri ishlangan</div></div><b style="font-size:24px">${t.pct}%</b></div><div class="bar" style="margin:10px 0"><b style="width:${t.pct}%"></b></div><div class="row small"><span class="mut">Shu kitobda yig'ilgan</span><span class="sp"></span><span class="coin" style="background:var(--bg);color:var(--ink);padding:3px 10px 3px 3px"><i style="width:20px;height:20px;font-size:9px">MC</i>${fmtC(t.coins)} / ${t.max}</span></div></div>`;
   b.sections.forEach((s,i)=>{const st=secStats(s);const col=st.pct>=80?'var(--ok)':st.pct>0?'var(--gold)':'var(--line)';
     h+=`<button class="secrow" data-sec="${s.id}"><div class="ring" style="background:conic-gradient(${col} ${st.pct*3.6}deg,var(--line) 0)"><div class="ring" style="width:38px;height:38px;background:var(--card)">${st.pct}%</div></div><div class="sp"><div class="small mut">${s.kind=="test"?"Test":"Mashq"} · ${st.n} ta</div><b>${esc(s.title)}</b></div><span class="small mut">${fmtC(st.coins)} MC</span></button>`});
@@ -565,7 +565,7 @@ function quiz(){
   const sec=findSec(RUN.secs?RUN.secs[RUN.i]:RUN.sec),it=RUN.items[RUN.i];
   const prog=Math.round(100*RUN.i/RUN.items.length);
   let body=`<div class="qtop"><button class="back" data-act="quit" style="color:var(--mut)" aria-label="Chiqish">✕</button><div class="bar"><b style="width:${prog}%;background:var(--gold)"></b></div><span class="small mut">${RUN.i+1}/${RUN.items.length}</span></div>
-  <div class="row"><span class="tag lv-${it.lv}">${it.lv=="oson"?"Oson":it.lv=="qiyin"?"Qiyin":"O'rta"} · ${C[it.lv]} MC</span><span class="small mut">${sec.kind=="test"?"Test":"Mashq"} №${it.n}</span></div>
+  <div class="row"><span class="tag lv-${it.lv}">${it.lv=="oson"?"Oson":it.lv=="qiyin"?"Qiyin":"O'rta"} · ${C[it.lv]} MC</span><span class="small mut">${RUN.mode=="book"?`📖 ${RUN.page}-bet · `:""}${sec.kind=="test"?"Test":"Mashq"} №${it.n}</span></div>
   <div class="qtext">${fm(it.q)}</div>`;
   const ck=RUN.checked;if(!ck&&!RUN.qStart)RUN.qStart=Date.now();
   if(it.t=="mcq"){body+=`<div class="opts">${Object.entries(it.o).map(([k,v])=>{let c="";if(ck){if(k==it.a)c="ok";else if(k==RUN.sel)c="bad"}else if(k==RUN.sel)c="sel";return `<button class="opt ${c}" data-opt="${k}" ${ck?'disabled':''}><span class="L">${k}</span><span>${fm(v)}</span></button>`}).join('')}</div>`}
@@ -573,7 +573,7 @@ function quiz(){
   else if(it.t=="el"){const r=ck?check(it):null;body+=`<div class="inp"><label>Element belgisi<input id="v0" value="${esc(RUN.vals[0]||"")}" autocomplete="off" autocapitalize="off" ${ck?'disabled':''} class="${ck?(r.ok?'ok':'bad'):''}" placeholder="masalan: Na">${ck&&!r.ok?`<em>To'g'ri: ${esc(it.a)}</em>`:''}</label></div>`}
   else{const r=ck?check(it):null;const NG=sec.items.some(x=>x.t=="num"&&x.f.some(f=>!f[2]&&Number(f[1])<0));body+=`<div class="inp">${it.f.map((f,k)=>`<label>${fm(f[0])}<span class="nw">${NG&&!f[2]&&!ck?`<button type="button" class="pm" data-pm="${k}" aria-label="Ishorani almashtirish">±</button>`:''}<input id="v${k}" inputmode="${it.pw||it.show||f[2]?'text':'decimal'}" ${f[2]?`placeholder="${f[2]=='ec'?'1s2 2s2 2p6 ...':''}"`:''} autocapitalize="off" spellcheck="false" value="${esc(RUN.vals[k]||"")}" autocomplete="off" ${ck?'disabled':''} class="${ck?(r.per[k]?'ok':'bad'):''}"></span>${ck&&!r.per[k]?`<em>To'g'ri: ${f[2]?ecFmt([].concat(f[1])[0]):it.show&&it.f.length==1?esc(it.show).replace(/\^(-?\d+)/,'<sup>$1</sup>'):String(f[1]).replace('.',',')}${it.rt&&k==1?' (yoki shunga proporsional)':''}</em>`:''}</label>`).join('')}</div><div class="hint">${it.f.some(f=>f[2]=="ec")?"Elektron konfiguratsiyani oddiy raqamlar bilan yozing: 1s2 2s2 2p6 3s1. Pog'onachalar tartibi muhim emas. Oksidlanish darajasini ishorasi bilan yozing: +6, -2.":it.f.some(f=>f[2]=="tx")?"Javobni masalan 3p4 ko'rinishida yozing.":it.rt?"Mol nisbatini butun sonlarda yozing, masalan 2 va 5 (2 : 5).":it.pw?"Darajada yozing: 2,5*10^4 yoki 2.5·10^4.":"Kasr sonni vergul yoki nuqta bilan yozish mumkin. Katta sonlar: 6,02*10^23 yoki 6.02e23."}</div>`}
   if(!ck) body+=`<div style="height:16px"></div><button class="btn" data-act="check" id="ckb">Tekshirish</button>`;
-  else{const L=RUN.res[RUN.res.length-1];body+=`<div style="height:170px"></div><div class="fb ${L.ok?'ok':'bad'}"><h4>${L.ok?'To\'g\'ri! ✓':'Noto\'g\'ri'}</h4><p>${esc(L.msg)}</p><button class="btn" data-act="next"><span>${RUN.mode=="book"?'📖 Kitobga qaytish':RUN.i+1<RUN.items.length?'Keyingi':'Natijani ko\'rish'}</span></button></div>`}
+  else{const L=RUN.res[RUN.res.length-1];body+=`<div style="height:170px"></div><div class="fb ${L.ok?'ok':'bad'}"><h4>${L.ok?'To\'g\'ri! ✓':'Noto\'g\'ri'}</h4><p>${esc(L.msg)}</p>${RUN.mode=="book"?`<div class="row" style="gap:8px"><button class="btn ghost" data-act="next" style="flex:1;background:#fff">📖 Kitobga</button><button class="btn gold" data-y="bnext" style="flex:1.4">Keyingi savol ›</button></div>`:''}<button class="btn" data-act="next" ${RUN.mode=="book"?'style="display:none"':''}><span>${RUN.mode=="book"?'📖 Kitobga qaytish':RUN.i+1<RUN.items.length?'Keyingi':'Natijani ko\'rish'}</span></button></div>`}
   const app=document.getElementById('app');
   app.innerHTML=`<main id="main" style="padding-bottom:24px">${body}</main>`;
   if(!ck){const upd=()=>{const b=$('#ckb');if(!b)return;let ready=it.t=="mcq"?!!RUN.sel:(it.t=="el"||it.t=="fm"||it.t=="nm")?!!(RUN.vals[0]||"").trim():it.f.every((f,k)=>(RUN.vals[k]||"").trim());b.disabled=!ready};
@@ -980,6 +980,10 @@ async function readerView(){
 }
 function rdFlip(d){const b=BOOKS.find(x=>x.id==view.book);const n=view.page+d;if(n<1||n>b.pg)return;const pg=document.getElementById('rdpage');if(pg){pg.classList.add(d>0?'outl':'outr');setTimeout(()=>{view.page=n;readerView().then(()=>{const q=document.getElementById('rdpage');if(q){q.classList.add(d>0?'inr':'inl');setTimeout(()=>q.classList.remove('inr','inl'),220)}})},150)}else{view.page=n;readerView()}}
 function rdOpenQ(k){const [sid]=k.split("|");const it=batItem(k);if(!it)return;RUN={mode:"book",book:view.book,page:view.page,sec:"book",secs:[sid],items:[it],i:0,res:[],coins:0,checked:false,sel:null,vals:{}};go({name:"quiz",sec:"book"})}
+function rdOrder(bid){const L=BKL[bid];if(!L)return [];if(!L.order)L.order=Object.keys(L.loc).sort((a,b)=>{const x=L.loc[a],y=L.loc[b];return x[0]-y[0]||((x.length>1?x[2]:2)-(y.length>1?y[2]:2))||((x[1]||0)>.5)-((y[1]||0)>.5)});return L.order}
+function rdNext(){const bid=RUN.book,ord=rdOrder(bid),cur=RUN.secs[0]+"|"+RUN.items[0].id;let i=ord.indexOf(cur);
+  for(let j=i+1;j<ord.length;j++){const k=ord[j];if(rdState(k)!="ok"&&batItem(k)){const [sid]=k.split("|");const pg=BKL[bid].loc[k][0];RUN={mode:"book",book:bid,page:pg,sec:"book",secs:[sid],items:[batItem(k)],i:0,res:[],coins:0,checked:false,sel:null,vals:{}};S.bp=S.bp||{};S.bp[bid]=pg;S.bmax=S.bmax||{};S.bmax[bid]=Math.max(S.bmax[bid]||0,pg);save();go({name:"quiz",sec:"book"});return}}
+  toastX("<b>🎉 Kitobning oxirigacha yetdingiz!</b><span>Bu kitobdagi qolgan savollar ishlangan</span>");go({name:"read",book:bid,page:RUN.page})}
 function rdSheet(title,html){const d=document.createElement('div');d.className='nypop';d.innerHTML=`<div class="box rdsheet"><div class="row"><b class="sp" style="font-size:17px">${title}</b><button class="rdx" aria-label="Yopish">✕</button></div><div class="rdlist">${html}</div></div>`;document.body.appendChild(d);d.onclick=e=>{if(e.target==d||e.target.closest('.rdx'))d.remove();const t=e.target.closest('[data-y]');if(t)d.remove()};}
 function rdToc(){const b=BOOKS.find(x=>x.id==view.book),L=BKL[view.book];if(!L)return;
   const rows=b.sections.map(s=>{const sp=L.secs[s.id];if(!sp)return '';const st=secStats(s);return `<button class="rdrow" data-y="goto" data-p="${sp[0]}"><span class="sp">${esc(s.title)}<small>${st.pct}% · ${st.att}/${st.n}</small></span><b>${sp[0]}-bet</b></button>`}).join('');
@@ -990,6 +994,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-y]');if(!t
   if(y=="close"){go({name:"book",book:view.book})}
   else if(y=="next")rdFlip(1);else if(y=="prev")rdFlip(-1);
   else if(y=="q")rdOpenQ(t.dataset.k);
+  else if(y=="bnext")rdNext();
   else if(y=="toc")rdToc();else if(y=="loose")rdLoose();
   else if(y=="goto"){view.page=+t.dataset.p;readerView()}
   else if(y=="hint"){S.fl.rdh=1;save();const h=document.querySelector(".rdhint");if(h)h.remove()}
