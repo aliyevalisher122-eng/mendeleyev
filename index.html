@@ -98,7 +98,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 .rdb{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:12px;min-width:40px;height:40px;font:inherit;font-size:20px;font-weight:800}.rdb:disabled{opacity:.3}
 .rdbot input{flex:1;accent-color:#FFD25A}.rdpn{font-size:13px;min-width:62px;text-align:center}
 .rdpage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;transition:transform .15s,opacity .15s}.rdpage.outl{transform:translateX(-40%);opacity:0}.rdpage.outr{transform:translateX(40%);opacity:0}.rdpage.inr{animation:rdin1 .22s}.rdpage.inl{animation:rdin2 .22s}@keyframes rdin1{from{transform:translateX(30%);opacity:0}}@keyframes rdin2{from{transform:translateX(-30%);opacity:0}}
-.rdin{position:relative;margin:0 auto;max-width:none}.rdin img{display:block;width:100%;height:auto;background:#fff;user-select:none;-webkit-user-select:none}
+.rdin{position:relative;margin:0 auto;max-width:none;padding-left:36px;box-sizing:border-box;background:#fff}.rdin img{display:block;width:100%;height:auto;background:#fff;user-select:none;-webkit-user-select:none}
 .mk{position:absolute;width:32px;height:32px;border-radius:50%;border:3px solid #fff;background:#FFC21A;color:#3A2800;font:900 16px/1 system-ui;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 0 0 3px rgba(255,170,0,.55),0 3px 8px rgba(0,0,0,.35);animation:mkp 1.6s ease-in-out infinite;z-index:1}
 @keyframes mkp{0%,100%{box-shadow:0 0 0 3px rgba(255,170,0,.55),0 3px 8px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 9px rgba(255,170,0,.15),0 3px 8px rgba(0,0,0,.35)}}
 .mk.ok{background:#16A34A;color:#fff;animation:none;box-shadow:0 0 0 3px rgba(22,163,74,.35),0 2px 6px rgba(0,0,0,.3)}.mk.bad{background:#E5251F;color:#fff;animation:mkr 1.2s ease-in-out infinite;box-shadow:0 0 0 3px rgba(229,37,31,.45)}
@@ -274,7 +274,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>var APP_BUILD=20;</script>
+<script>var APP_BUILD=21;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -965,7 +965,7 @@ async function readerView(){
   const N=b.pg,p=Math.max(1,Math.min(N,view.page||1));view.page=p;S.bp=S.bp||{};S.bp[bid]=p;S.bmax=S.bmax||{};S.bmax[bid]=Math.max(S.bmax[bid]||0,p);save();
   const here=(L.byPage[p]||[]);const pos=here.filter(([k,v])=>v.length>1),loose=here.filter(([k,v])=>v.length==1);
   const tot=Object.keys(L.loc).length,done=Object.keys(L.loc).filter(k=>rdState(k)=="ok").length;
-  const marks=pos.map(([k,v])=>{const st=rdState(k);const it=batItem(k);return `<button class="mk ${st}" data-y="q" data-k="${k}" style="left:max(2px,calc(${(v[1]*100).toFixed(2)}% - 40px));top:calc(${((v[2]+v[3]/2)*100).toFixed(2)}% - 16px)" aria-label="Savol ${it?it.n:''}">${st=="ok"?"✓":st=="bad"?"↻":"✎"}</button>`}).join('');
+  const marks=pos.map(([k,v])=>{const st=rdState(k);const it=batItem(k);return `<button class="mk ${st}" data-y="q" data-k="${k}" style="left:max(0px,calc(${v[1].toFixed(4)} * (100% - 36px) - 4px));top:calc(${((v[2]+v[3]/2)*100).toFixed(2)}% - 16px)" aria-label="Savol ${it?it.n:''}">${st=="ok"?"✓":st=="bad"?"↻":"✎"}</button>`}).join('');
   app.innerHTML=`<div class="rd"><div class="rdtop"><button class="rdb" data-y="close" aria-label="Yopish">‹</button><div class="sp" style="min-width:0"><b>${esc(b.part)}</b><div class="small" style="opacity:.75">✓ ${done} / ${tot} savol</div></div><button class="rdb" data-y="zm" aria-label="Kattalashtirish">${RD.zoom>1?"⊖":"⊕"}</button><button class="rdb" data-y="toc" aria-label="Mundarija">☰</button></div>
    <div class="rdpage" id="rdpage"><div class="rdin" style="width:${RD.zoom*100}%"><img id="rdimg" src="pages/${bid}/${p}.webp?v=${b.pg}" alt="${p}-bet" draggable="false">${marks}</div></div>
    ${!S.fl.rdh?`<div class="rdhint"><b style="font-size:16px">📖 Kitobda qanday ishlanadi?</b><div class="row"><i class="mk">✎</i><span><b>Sariq</b> — hali ishlanmagan savol. Bosing — savol ochiladi.</span></div><div class="row"><i class="mk ok">✓</i><span><b>Yashil</b> — to'g'ri ishlangan.</span></div><div class="row"><i class="mk bad">↻</i><span><b>Qizil</b> — xato. Bosib, qayta ishlang.</span></div><div class="small" style="color:#5B6684">Betlarni barmoq bilan chapga-o'ngga suring.</div><button class="btn gold" data-y="hint" style="margin-top:10px">Tushunarli</button></div>`:''}
