@@ -800,7 +800,7 @@ function teachApi(){
   h+=`<div class="tabs" style="flex-wrap:wrap">${[["","Hammasi"]].concat(groups.map(g=>[g,g])).map(([k,l])=>`<button data-tg="${esc(k)}" class="${TE.g==k?'on':''}">${esc(l)}</button>`).join('')}</div>`;
   const ADM=S.user.role=="admin";
   const pc=(r,id)=>{const b=(r.books||{})[id];return b?Math.round(100*b.solved/(N[id]||1)):0};
-  const onl=rows.filter(r=>isOn(r.seen)).length;rows.sort((a,b)=>(isOn(b.seen)-isOn(a.seen))||b.total-a.total);
+  const onl=rows.filter(r=>isOn(r.seen)).length;rows.sort((a,b)=>(isOn(b.seen)-isOn(a.seen))||(isOn(a.seen)?0:(b.seen||0)-(a.seen||0))||b.total-a.total);
   if(S.user.role=="admin")h+=`<div class="card row"><span>${dot(Date.now())} Hozir onlayn: <b>${onl}</b> ta o'quvchi</span><span class="sp"></span><span class="small mut">Ismni bosing — o'quvchi kartasi ochiladi</span></div>`;
   h+=`<button class="btn" data-act="ustat" style="margin-bottom:8px">📊 Foydalanish statistikasi · ${TE.g?esc(TE.g):"hamma guruh"}</button>`;
   if(rows.length)h+=`<button class="btn" data-act="errst" style="margin-bottom:12px">🔍 Xatolar tahlili · ${TE.g?esc(TE.g):"hamma guruh"}</button>`;
