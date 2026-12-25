@@ -282,7 +282,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>var APP_BUILD=26;</script>
+<script>var APP_BUILD=27;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -321,7 +321,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 if(API&&S.user&&!S.token&&!PVT&&!(location.search||"").includes("p=")){S.user=null;for(const sec in S.ans)for(const it in S.ans[sec])S.dirty.a[sec+"|"+it]=1;save()}
 let BOOKS=[];let view={name:"home"};let RUN=null;
 
-const ROMN=["I","II","III","IV","V","VI","VII","VIII","IX","X"],ELS=["H","He","Li","Be","B","Ag","N","O","F","Ne"],COVC=["","background:#3B1D6E","background:#0E5E4E","background:#7A2E0E","background:#1F4E8C","background:#5A3E00","background:#0B5563","background:#6B1F4B","background:#2E5E1E","background:#41306B"];const RN=id=>ROMN[(+String(id).slice(1))-1]||id;
+const ROMN=["I","II","III","IV","V","VI","VII","VIII","IX","X"],ELS=["H","He","Li","Be","B","Ag","Au","U","F","Ne"],COVC=["","background:#3B1D6E","background:#0E5E4E","background:#7A2E0E","background:#1F4E8C","background:#5A3E00","background:#0B5563","background:#6B1F4B","background:#2E5E1E","background:#41306B"];const RN=id=>ROMN[(+String(id).slice(1))-1]||id;
 const BC=f=>Object.fromEntries(BOOKS.map(b=>[b.id,f(b)]));
 let PROG=[{code:"M-1",books:["b1","b2","b3"],name:"1-bosqich",els:"H · He · Li",parts:"I, II va III qismlar"}];
 function progStats(p){let n=0,att=0,solved=0,coins=0,have=0;for(const b of BOOKS){if(!p.books.includes(b.id))continue;have++;for(const s of b.sections){const t=secStats(s);n+=t.n;att+=t.att;solved+=t.solved;coins+=t.coins}}
@@ -1513,7 +1513,7 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
 // Kitoblar ro'yxati: internet sekin bo'lsa yoki eskirgan nusxa kelsa ham «Kitobni ochish» va hamma kitoblar joyida qoladi
-const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2}, "app": 26, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289}, "locv": 8};
+const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7"], "name": "3-bosqich", "els": "Au", "parts": "VII qism"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 1}, "app": 27, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361}, "locv": 9};
 function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
   if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
   let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
