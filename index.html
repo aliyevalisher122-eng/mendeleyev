@@ -541,9 +541,9 @@ function vidCh(sec){return ((window.__cfg||{}).vch||{})[vidMsg(sec)]||null}
 const mmss=s=>`${pad(Math.floor(s/60))}:${pad(s%60)}`;
 function vidGo(sec,t){const id=secVid(sec);if(id)vidOpen(id,sec.title,t);else if(sec.video)openLink(sec.video+(t?`?t=${t}`:""))}
 function vidAt(it){const sid=RUN.secs?RUN.secs[RUN.i]:RUN.sec,sec=findSec(sid);if(!sec)return "";const m=(window.__cfg||{}).vsec||{},t=m[sid+"|"+it.id]!=null?m[sid+"|"+it.id]:m[sid];if(t==null)return "";
-  return `<button class="aib" data-vgo="${sid}" data-vs="${t}">🎬 Shu joyini videodan ko'rish · ${mmss(t)}</button>`}
+  return `<button class="aib" data-vgo="${sid}" data-vs="${t}">🎬 Videodan ko'rish: ${mmss(t)}${(n=>n?`<small style="display:block;font-weight:600;opacity:.75;margin-top:2px">${esc(n)}</small>`:"")(((vidCh(sec)||[]).find(c=>c[0]==t)||[])[1])}${secVid(sec)?"":`<small style="display:block;font-weight:600;opacity:.75;margin-top:2px">Telegram'da video tagidagi <b>${mmss(t)}</b> ni bosing</small>`}</button>`}
 function vidSheet(sec){const c=vidCh(sec);if(!c){vidGo(sec,0);return}
-  rdSheet("▶ Video dars",`<button class="rdrow" data-vgo="${sec.id}" data-vs="0"><span class="sp"><b>Boshidan ko'rish</b></span></button>`+c.map(([t,n])=>`<button class="rdrow" data-vgo="${sec.id}" data-vs="${t}"><span class="sp">${esc(n)}</span><b>${mmss(t)}</b></button>`).join(""))}
+  rdSheet("▶ Video dars",(secVid(sec)?"":`<p style="font-size:14px;margin:6px 0 4px;text-align:left">Mavzuni tanlang. Telegram'da video tagidagi o'sha <b>vaqtni bosing</b>, video shu joydan boshlanadi.</p>`)+`<button class="rdrow" data-vgo="${sec.id}" data-vs="0"><span class="sp"><b>Boshidan ko'rish</b></span></button>`+c.map(([t,n])=>`<button class="rdrow" data-vgo="${sec.id}" data-vs="${t}"><span class="sp">${esc(n)}</span><b>${mmss(t)}</b></button>`).join(""))}
 function pageVids(bid,p){const b=BOOKS.find(x=>x.id==bid),L=BKL[bid];if(!b||!L)return [];const seen={};return b.sections.filter(s=>{const r=(L.secs||{})[s.id],v=secVid(s)||s.video;if(!v||!r||p<r[0]||p>r[1]||seen[v])return false;return seen[v]=1})}
 function vidClose(){const w=document.getElementById("vidw");if(w)w.remove()}
 function vidOpen(id,title,t){vidClose();if(!navigator.onLine){toastX("<b>Internet yo'q</b><span>Video ko'rish uchun internet kerak</span>");return}
