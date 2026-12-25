@@ -226,7 +226,8 @@ nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;heig
 .splash.ny{background:radial-gradient(90% 55% at 50% 38%,#2A4596 0%,#152660 55%,#0B1536 100%);overflow:hidden}
 .splash.ny>*{position:relative;z-index:1}
 .splash .lgw{position:relative}
-.nyhat{position:absolute;pointer-events:none}.splash .nyhat{width:84px;left:-24px;top:-44px;transform:rotate(-14deg)}.ob-logo span.lgw{position:relative}.ob-logo .nyhat{width:40px;left:-12px;top:-21px;transform:rotate(-14deg)}
+.nycap{position:absolute;pointer-events:none;width:104%;left:-2%;top:-5.2%;height:auto;display:block;overflow:visible}.ob-logo span.lgw{position:relative}
+.splash.ny .lg{box-sizing:border-box;width:132px;height:132px;border-radius:36px;font-size:58px;padding-top:.42em}.ob-logo .lgw{padding-top:.5em;box-sizing:border-box}
 .nyw{position:absolute!important;left:0;right:0;top:0;width:100%;height:92px;z-index:1;pointer-events:none}
 .nyw .bl{animation:nybl 1.8s ease-in-out infinite}.nyw .bl:nth-child(3n){animation-delay:.6s}.nyw .bl:nth-child(3n+1){animation-delay:1.2s}@keyframes nybl{50%{opacity:.35}}
 .splash .nyh{position:absolute!important;left:0;right:0;bottom:0;width:100%;height:34%;z-index:0}
@@ -253,7 +254,9 @@ nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;heig
 var d0=new Date(),m=d0.getMonth(),dd=d0.getDate(),on=(m==11&&dd>=15)||(m==0&&dd<=14);
 if(!on||/[?&]p=/.test(location.search))return;
 var pre=m==11,yr=d0.getFullYear()+(pre?1:0),left=pre?32-dd:0;
-var HAT='<svg class="nyhat" viewBox="0 0 84 60" aria-hidden="true"><path d="M12 46C14 20 34 4 54 8c14 3 20 14 22 26-8-8-14-9-17-6l8 18z" fill="#E0322B"/><path d="M59 28c3-3 9-2 17 6-2-9-6-17-13-22 1 6 0 11-4 16z" fill="#B5211C"/><rect x="5" y="42" width="68" height="15" rx="7.5" fill="#fff"/><circle cx="76" cy="37" r="7.5" fill="#fff"/></svg>';
+var HAT='<svg class="nycap" viewBox="150 104 724 284" aria-hidden="true"><defs><linearGradient id="nycg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#D9E8FA"/></linearGradient></defs><path d="M160 288C160 206 230 142 316 139C360 123 430 124 504 132C570 116 640 122 712 139C800 142 864 206 864 288C862 325 850 345 828 345C790 345 806 299 776 299C742 299 756 355 716 355C676 355 690 290 650 290C612 290 622 330 590 330C552 330 566 284 527 284C480 284 500 364 452 364C408 364 424 292 388 292C352 292 362 338 326 338C286 338 302 297 270 297C232 297 250 354 209 354C176 354 162 322 160 288Z" transform="translate(0 13)" fill="#8A6A14" opacity=".35"/><path d="M160 288C160 206 230 142 316 139C360 123 430 124 504 132C570 116 640 122 712 139C800 142 864 206 864 288C862 325 850 345 828 345C790 345 806 299 776 299C742 299 756 355 716 355C676 355 690 290 650 290C612 290 622 330 590 330C552 330 566 284 527 284C480 284 500 364 452 364C408 364 424 292 388 292C352 292 362 338 326 338C286 338 302 297 270 297C232 297 250 354 209 354C176 354 162 322 160 288Z" fill="url(#nycg)"/></svg>';
+// bayram kunlari ilova belgisi ham qorli bo'ladi, keyin o'zi eskisiga qaytadi
+[['link[rel=manifest]','manifest-ny.json'],['link[rel=apple-touch-icon]','icons/ny-180.png'],['link[rel=icon]','icons/ny-192.png']].forEach(function(x){var l=document.querySelector(x[0]);if(l)l.href=x[1]});
 function wire(){var C=["#FF5A4F","#FFD452","#4DD2FF","#7CFF6B","#FF8AE2"],n=Math.max(4,Math.round(innerWidth/84)),W=n*80,h='',path='M0 8';for(var i=0;i<n;i++){var x0=i*W/n,x1=(i+1)*W/n,xm=(x0+x1)/2;path+=' Q'+xm+' 62 '+x1+' 8';for(var k=0;k<4;k++){var t=(k+.5)/4,x=x0+(x1-x0)*t,y=8+2*t*(1-t)*54,c=C[(i*4+k)%5];h+='<g class="bl"><circle cx="'+x+'" cy="'+(y+9)+'" r="9" fill="'+c+'" opacity=".22"/><rect x="'+(x-1.8)+'" y="'+(y-1)+'" width="3.6" height="4" fill="#0B1536"/><ellipse cx="'+x+'" cy="'+(y+8)+'" rx="3.8" ry="5.4" fill="'+c+'"/></g>'}}
  return '<svg class="nyw" viewBox="0 0 '+W+' 60" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><path d="'+path+'" fill="none" stroke="#0B1536" stroke-width="1.6"/>'+h+'</svg>'}
 function fir(x,y,k,c){return '<g transform="translate('+x+' '+y+') scale('+k+')"><rect x="-3" y="-8" width="6" height="12" fill="#3B2415"/><path d="M0-78L17-50H9L24-28H13L30-6H-30L-13-28H-24L-9-50H-17Z" fill="'+c+'"/><path d="M0-78L9-63Q0-58-9-63ZM-17-50L-9-50Q0-44 9-50L17-50 13-56Q0-50-13-56ZM-24-28H24L19-35Q0-27-19-35Z" fill="#fff" opacity=".88"/></g>'}
@@ -444,7 +447,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kwrap,.kcv{min-height:100vh}.kcb,.krd,.kask{padding-left:var(--gut);padding-right:var(--gut)}.kban{max-width:760px}
 }
 </style>
-<script>var APP_BUILD=46;</script>
+<script>var APP_BUILD=47;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1883,7 +1886,7 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
 // Kitoblar ro'yxati: internet sekin bo'lsa yoki eskirgan nusxa kelsa ham «Kitobni ochish» va hamma kitoblar joyida qoladi
-const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 46, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "all"};
+const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 47, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "all"};
 function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
   if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
   let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
