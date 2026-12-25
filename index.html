@@ -49,6 +49,19 @@ body.calm #snow{display:none}
 .ktag{font-size:14px;color:var(--mut);margin:12px 0 10px;text-align:center}
 .krow{display:flex;align-items:center;gap:14px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:inherit;text-align:left;padding:14px 4px;min-height:64px}
 .krow>i{width:44px;height:48px;border-radius:6px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 19px Manrope,sans-serif;flex:none}.krow>span{flex:1}.krow b{display:block}.krow small{color:var(--mut);font-size:14px}.krow>em{font-style:normal;color:var(--mut);font-size:22px}
+.ksc{display:block;width:100%;height:min(41vw,172px);background:#13235B;overflow:hidden}.kbar+.ksc{position:sticky;top:64px;z-index:1;flex:none}
+.khome .ksc{border-radius:3px 16px 0 0;height:min(40vw,168px)}.khome .kpg{border-radius:0 0 16px 3px}
+.ksc .h{opacity:0}.ksc .s{transition:none}.ksc .sil{fill:#0A1440;stroke:#0A1440}
+.ksc .pop{animation:kpop .8s .25s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:50% 90%}@keyframes kpop{from{transform:scale(0) rotate(-14deg)}}
+.ksc .fl{animation:kfl 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes kfl{0%{transform:scale(1,1)}40%{transform:scale(.88,1.1) skewX(3deg)}100%{transform:scale(1.06,.92) skewX(-3deg)}}
+.ksc .gl{animation:kgl 1.7s ease-in-out infinite alternate}@keyframes kgl{from{opacity:.16}to{opacity:.3}}
+.ksc .sn{animation:ksn 5s linear infinite}@keyframes ksn{from{transform:translateY(-22px)}to{transform:translateY(22px)}}
+.ksc .dr{transform-box:fill-box;transform-origin:0 50%;transition:transform 1.1s .2s ease-in-out}.ksc .dr.op{transform:scaleX(.22) skewY(-7deg)}.ksc .dr.go{animation:kdr 1.1s .2s ease-in-out both}@keyframes kdr{from{transform:none}to{transform:scaleX(.22) skewY(-7deg)}}
+.ksc .ld{transform-box:fill-box;transform-origin:0 100%}.ksc .ld.op{transform:rotate(-38deg)}.ksc .ld.go{animation:kld .9s .2s ease-out both}@keyframes kld{from{transform:none}to{transform:rotate(-38deg)}}
+.ksc .rs{animation:krs .9s .8s ease-out both}@keyframes krs{from{transform:translateY(24px);opacity:0}}
+.ksc .wb{animation:kwb 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes kwb{50%{transform:translateY(-2px)}}
+@media (max-height:540px){.kbar+.ksc{display:none}}
+@media (prefers-reduced-motion:reduce){.ksc *{animation:none!important;transition:none!important}}
 .kwrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .kbar{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px;position:sticky;top:0;z-index:2}.kbar button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:26px}.kbar b{flex:1}
 .kdots{display:flex;gap:6px}.kdots i{width:11px;height:11px;border-radius:50%;border:2px solid #fff}.kdots i.f{background:#F5B301;border-color:#F5B301}
@@ -314,7 +327,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>var APP_BUILD=32;</script>
+<script>var APP_BUILD=33;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -584,15 +597,46 @@ const kdTx=s=>({Ulerod:"Uglerod",Selin:"Selen",Krimniy:"Kremniy"})[s]||s;
 function kdAns(q){const it=batItem(q[0]);return it.t=="mcq"?kdTx(it.o[it.a]):it.f.map(f=>f[1]).join(", ")}
 let kdT={bad:false,nw:-1};
 function kdText(p,k,now){return p.x.map(t=>`<p>${t.replace(/\{(\d)\}/g,(m,i)=>{i=+i;return `<span class="kbl ${i<k?"on":i==k&&now?"now":""} ${i==kdT.nw?"new":""}"><span>${i<k?esc(kdAns(p.q[i])):"......"}</span></span>`})}</p>`)}
+// Sahna: i-javob topilganda rasmdagi narsa ham paydo bo'ladi (nw — hozirgina topilgani, jonlanadi)
+function kdScene(p,k,nw){
+  const on=i=>i<k,c=(i,a="pop")=>on(i)?(i==nw?a:""):"";
+  const sv=(x,l)=>`<svg class="ksc" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${l}"><defs><radialGradient id="kgr"><stop offset="0" stop-color="#F5B301" stop-opacity=".55"/><stop offset=".45" stop-color="#F5B301" stop-opacity=".18"/><stop offset="1" stop-color="#F5B301" stop-opacity="0"/></radialGradient></defs>${x}</svg>`;
+  const flame=(x,y)=>`<circle cx="${x}" cy="${y-6}" r="82" fill="url(#kgr)"/><path class="fl" d="M${x} ${y-20}c9 10 9 20 0 22c-9-2-9-12 0-22z" fill="#F5B301"/><path class="fl" d="M${x} ${y-9}c4 5 4 9 0 10c-4-1-4-5 0-10z" fill="#FFF3C4"/>`;
+  if(p==0)return sv(`<g><rect x="206" y="14" width="74" height="78" rx="4" fill="#0A1440"/><circle cx="256" cy="36" r="10" fill="#EAF0FF"/><g class="sn" fill="#fff" opacity=".75"><circle cx="220" cy="30" r="1.6"/><circle cx="236" cy="52" r="1.6"/><circle cx="268" cy="62" r="1.6"/><circle cx="226" cy="74" r="1.6"/><circle cx="252" cy="78" r="1.6"/></g><path d="M206 14h74v78h-74zM243 14v78M206 53h74" fill="none" stroke="#5B4BA0" stroke-width="5"/><rect x="198" y="92" width="90" height="6" fill="#5B4BA0"/></g>
+   <rect y="122" width="360" height="38" fill="#7A4420"/><rect y="122" width="360" height="5" fill="#A8622F"/>
+   <rect x="40" y="92" width="18" height="31" rx="2" fill="#EAF0FF"/><path d="M30 123h38l-5 7H35z" fill="#C98B1B"/>${flame(49,92)}
+   <g><path d="M300 134l44-3 5 15-46 4z" fill="none" stroke="#E9C9A6" stroke-width="1.5" stroke-dasharray="4 4"/></g>
+   <g class="${on(0)?c(0):"sil"}"><ellipse cx="96" cy="137" rx="13" ry="7.5" ${on(0)?'fill="#DCE4F5" stroke="#8D9BC0" stroke-width="1.5"':''}/><path d="M108 136l42-5 1 4-42 6z" ${on(0)?'fill="#C2CDE6"':''}/>${on(0)?'<path d="M89 135q6-4 12-2" stroke="#fff" stroke-width="2" fill="none"/>':''}</g>
+   <g class="${on(1)?c(1):"sil"}"><circle cx="178" cy="138" r="10" fill="none" stroke="${on(1)?"#8E98AE":"#0A1440"}" stroke-width="5"/><path d="M188 136h36v5h-5v7h-5v-7h-5v5h-5v-5h-16z" ${on(1)?'fill="#8E98AE"':''}/></g>
+   <g class="${on(2)?c(2):"sil"}"><path d="M240 148q8-6 16-16q6-7 12 0q8 11 20 16z" ${on(2)?'fill="#FFD93B"':''}/>${on(2)?'<path d="M254 145q6-3 9-9M268 144l4-4" stroke="#D9A900" stroke-width="2" fill="none"/>':''}</g>
+   ${on(3)?`<g class="${c(3)}"><rect x="164" y="98" width="30" height="24" rx="3" fill="#F5B301"/><text x="179" y="116" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="16" fill="#3A2800">Li</text><path d="M179 122v10" stroke="#F5B301" stroke-width="2"/></g>`:""}`,"Bo'sh stol, sham va derazada qor");
+  if(p==1)return sv(`<rect width="360" height="160" fill="#26305F"/><g stroke="#1B2450" stroke-width="2" fill="none"><path d="M0 32h360M0 64h360M0 96h360M0 128h360M40 0v32M120 0v32M200 0v32M280 0v32M80 32v32M160 32v32M240 32v32M320 32v32M40 64v32M200 64v32M280 64v32M80 96v32M240 96v32M320 96v32"/></g><rect y="140" width="360" height="20" fill="#141C42"/>
+   <path d="M60 140V46q0-26 38-26t38 26v94z" fill="${on(0)?"#FFE08A":"#0A1440"}"/>${on(0)?'<path class="gl" d="M60 140h76l46 20H40z" fill="#FFE08A" opacity=".3"/>':''}
+   <g class="dr ${on(0)?(nw==0?"go":"op"):""}"><path d="M60 140V46q0-26 38-26t38 26v94z" fill="#8A4B1F" stroke="#5E3010" stroke-width="3"/><path d="M85 22v118M111 22v118" stroke="#5E3010" stroke-width="2"/><rect x="82" y="38" width="32" height="24" rx="3" fill="#F5B301"/><text x="98" y="56" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="16" fill="#3A2800">Li</text><rect x="72" y="80" width="52" height="22" rx="4" fill="#C2CDE6"/>${["e","p","n"].map((t,i)=>`<rect x="${75+i*16}" y="83" width="14" height="16" rx="2" fill="#13235B"/><text x="${82+i*16}" y="95.5" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="11" fill="#FFD452">${on(0)?[3,3,4][i]:t}</text>`).join("")}</g>
+   ${flame(180,66)}<path d="M176 68h8l-2 26h-4z" fill="#A8622F"/>
+   <g><path d="M232 104h84v38h-84z" fill="#7A4420" stroke="#4A260C" stroke-width="3"/><path d="M246 104v38M302 104v38" stroke="#C98B1B" stroke-width="5"/>
+   ${on(1)?`<g class="${nw==1?"rs":""}"><path d="M250 104V74q24-9 48 0v30z" fill="#F7E7C3"/><path d="M256 92l12-8 10 7 14-9" stroke="#C8281E" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/><path d="M288 78l6 6m0-6l-6 6" stroke="#C8281E" stroke-width="2.5"/></g><path d="M232 104h84v14h-84z" fill="#7A4420"/>`:""}
+   <g class="ld ${on(1)?(nw==1?"go":"op"):""}"><path d="M229 104q0-24 20-24h50q20 0 20 24z" fill="#94552A" stroke="#4A260C" stroke-width="3"/></g>
+   <rect x="262" y="100" width="24" height="24" rx="3" fill="#F5B301"/><text x="274" y="118" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="16" fill="#3A2800">C</text></g>`,"Yerto'la, litiy belgili eshik va sandiq");
+  if(p==2){const sg=(i,x,y,t)=>`<g class="${c(i)}"><rect x="${x-17}" y="${y}" width="34" height="24" rx="4" fill="${on(i)?"#F5B301":"#0A1440"}"/><text x="${x}" y="${y+17.5}" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="16" fill="${on(i)?"#3A2800":"#7F8BB8"}">${on(i)?t:"?"}</text></g>`;
+   return sv(`<rect width="360" height="160" fill="#2C376B"/><rect y="134" width="360" height="26" fill="#1A2350"/><rect y="130" width="360" height="5" fill="#46528A"/>
+   <path d="M28 134V66q0-26 30-26t30 26v68z" fill="#0A1440"/><path d="M40 134l12-52h12l12 52z" fill="#1F2A5C"/>${sg(0,58,15,6)}
+   <g fill="#5B67A0"><rect x="118" y="120" width="84" height="14"/><rect x="132" y="106" width="70" height="14"/><rect x="146" y="92" width="56" height="14"/><rect x="160" y="78" width="42" height="14"/><rect x="174" y="64" width="28" height="14"/></g><path d="M118 100L176 42" stroke="#C98B1B" stroke-width="4" stroke-linecap="round"/>${sg(1,150,24,8)}
+   <rect x="244" y="42" width="84" height="92" fill="${on(2)?"#FFE08A":"#0A1440"}"/><path class="gl" d="M244 134h84l22 26H214z" fill="#FFE08A" opacity=".25"/>
+   ${on(2)?`<g class="${nw==2?"rs":""}"><rect x="262" y="104" width="58" height="6" fill="#7A4420"/><path d="M268 110v24M314 110v24" stroke="#7A4420" stroke-width="5"/><g class="wb"><rect x="276" y="84" width="32" height="20" rx="2" fill="#1D2F86"/><rect x="279" y="87" width="26" height="14" fill="#F2F7FF"/><path d="M292 87v14" stroke="#1D2F86" stroke-width="1.5"/></g></g>`:""}
+   <g class="dr ${on(2)?(nw==2?"go":"op"):""}"><rect x="244" y="42" width="84" height="92" fill="#8A4B1F" stroke="#5E3010" stroke-width="3"/><path d="M254 52h64v28h-64zM254 88h64v36h-64z" fill="none" stroke="#5E3010" stroke-width="2.5"/><circle cx="318" cy="86" r="4" fill="#F5B301"/></g>${sg(2,296,24,26)}`,"Yo'lak, zina va yorug' eshik")}
+  return sv(`<rect y="122" width="360" height="38" fill="#7A4420"/><rect y="122" width="360" height="5" fill="#A8622F"/><rect x="44" y="92" width="18" height="31" rx="2" fill="#EAF0FF"/><path d="M34 123h38l-5 7H39z" fill="#C98B1B"/>${flame(53,92)}
+   <path d="M120 128l66-10 66 10v18l-66-8-66 8z" fill="#1D2F86"/><path d="M126 124q32-14 60-4v18q-30-9-60 3z" fill="#F2F7FF"/><path d="M186 120l10-3-3 5 7 3-5 5 6 4-6 4v2l-9-2z" fill="#DCE7F8"/><path d="M136 126q22-8 42-3M136 133q22-8 42-3" stroke="#9FB2DD" stroke-width="2" fill="none"/>
+   <g class="wb"><path d="M262 58l40-10 8 34-14 0-4 7-8-6-10 5z" fill="#F2F7FF" transform="rotate(8 285 66)"/><text x="285" y="78" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="24" fill="#C8281E">?</text></g>`,"Varag'i yirtilgan kundalik")}
 function kdHome(){try{markActive();streakCheck();achCheck()}catch(e){}
   const s=kdS(),p=KD[s.p],w=kdWait()||!p;kdT.nw=-1;const T=p?kdText(p,s.k,false):[];
   const lb=S.lastb||Object.keys(S.bp||{})[0]||"b1",b=BOOKS.find(x=>x.id==lb)||BOOKS[0],pg=(S.bp||{})[b.id];
-  const h=`<button class="khome" data-kd="open" ${w?"disabled":""}><div class="kpg"><h2>${p?p.t:"Yirtilgan varaq"}</h2><div class="dt">1-bob, ${s.p+1}-sahifa</div>${w?`<p>${KD[Math.max(0,s.p-1)].e}</p>`:T[0]+T[1]}</div></button>
+  const h=`<button class="khome" data-kd="open" ${w?"disabled":""}>${kdScene(w?9:s.p,s.k,-1)}<div class="kpg"><h2>${p?p.t:"Yirtilgan varaq"}</h2><div class="dt">1-bob, ${s.p+1}-sahifa</div>${w?`<p>${KD[Math.max(0,s.p-1)].e}</p>`:T[1]}</div></button>
   ${w?`<div class="ktag">${p?"Keyingi sahifa ertaga ochiladi":"Keyingi sahifalar tayyorlanmoqda"}</div>${kdAdm()?`<button class="kgo" data-kd="re">Boshidan o'qish</button>`:""}`:`<button class="kgo" data-kd="open">${s.k?"Davom ettirish":"Sahifani ochish"}</button><div class="ktag">Bugungi sahifa: ${p.q.length} ta shifr</div>`}
   <div style="margin-top:12px"><button class="krow" data-kd="book" data-b="${b.id}"><i>${ELS[+b.id.slice(1)-1]}</i><span><b>Kitobni ${pg?"davom ettirish":"ochish"}</b><small>${RN(b.id)} qism${pg?`, ${pg}-betda to'xtagansiz`:""}</small></span><em>›</em></button>
   <button class="krow" data-kd="books"><i>${BOOKS.length}</i><span><b>Hamma kitoblar</b><small>I qismdan ${RN(BOOKS[BOOKS.length-1].id)} qismgacha</small></span><em>›</em></button>
   <button class="krow" data-kd="hub"><i>+</i><span><b>O'yinlar va musobaqa</b><small>Kun savoli, turnir, liga, sertifikatlar</small></span><em>›</em></button></div>`;
-  shell(`Salom, ${esc(S.user.first)}!`,w?"Bugungi sahifa o'qildi":"Bugungi sahifangiz tayyor",h,{tab:"home"})}
+  shell(`Salom, ${esc(S.user.first)}!`,w?"Bugungi sahifa o'qildi":"Bugungi sahifangiz tayyor",h,{tab:"home"});requestAnimationFrame(()=>scrollTo(0,0))}
 function kdRun(){const s=kdS(),q=KD[s.p].q[s.k],[sid]=q[0].split("|");RUN={mode:"kd",sec:"kd",secs:[sid],items:[batItem(q[0])],i:0,res:[],coins:0,checked:false,sel:null,vals:{},qStart:Date.now(),kq:q[0]}}
 function kdPage(){const s=kdS(),p=KD[s.p];if(!kdOn()||!p||kdWait()&&s.k==0){go({name:"home"});return}
   const q=p.q[s.k];let ask;
@@ -601,10 +645,10 @@ function kdPage(){const s=kdS(),p=KD[s.p];if(!kdOn()||!p||kdWait()&&s.k==0){go({
     const it=RUN.items[0],bad=kdT.bad;
     ask=(bad?vidAt(it):"")+`<h3>${q[1]}</h3>`+(it.t=="mcq"?`<div class="kop">${[...q[2]].map(l=>`<button data-kd="opt" data-l="${l}" class="${bad&&RUN.sel==l?"no":""}">${esc(kdTx(it.o[l]))}</button>`).join("")}</div>`
       :`<div class="knm">${["elektron","proton","neytron"].map((n,i)=>`<label>${n}<input id="kn${i}" inputmode="numeric" maxlength="3" autocomplete="off" class="${bad?(kdT.per[i]?"ok":"no"):""}" value="${esc(RUN.vals[i]||"")}"></label>`).join("")}</div><button class="kgo" data-kd="nums">Qulfni ochish</button>`)}
-  document.getElementById("app").innerHTML=`<div class="kwrap"><div class="kbar"><button data-kd="home" aria-label="Orqaga">‹</button><b>Yo'qolgan kundalik</b><span class="kdots" aria-label="${s.k} / ${p.q.length}">${p.q.map((_,i)=>`<i class="${i<s.k?"f":""}"></i>`).join("")}</span></div><div class="krd"><div class="kpg"><h2>${p.t}</h2><div class="dt">1-bob, ${s.p+1}-sahifa</div>${kdText(p,s.k,true).join("")}</div></div><div class="kask">${ask}</div></div>`;
+  document.getElementById("app").innerHTML=`<div class="kwrap"><div class="kbar"><button data-kd="home" aria-label="Orqaga">‹</button><b>Yo'qolgan kundalik</b><span class="kdots" aria-label="${s.k} / ${p.q.length}">${p.q.map((_,i)=>`<i class="${i<s.k?"f":""}"></i>`).join("")}</span></div>${kdScene(s.p,s.k,kdT.nw)}<div class="krd"><div class="kpg"><h2>${p.t}</h2><div class="dt">1-bob, ${s.p+1}-sahifa</div>${kdText(p,s.k,true).join("")}</div></div><div class="kask">${ask}</div></div>`;
   // ochilayotgan so'z pastki oyna ostida qolib ketmasin
   const f=document.querySelector(".kbl.now")||document.querySelector(".kbl.new"),sc=document.getElementById("screen"),box=sc&&sc.scrollHeight>sc.clientHeight&&getComputedStyle(sc).overflowY=="auto"?sc:null;
-  if(f){const top=document.querySelector(".kbar").getBoundingClientRect().bottom,bot=document.querySelector(".kask").getBoundingClientRect().top,y=f.getBoundingClientRect();(box||window).scrollBy(0,(y.top+y.bottom)/2-(top+bot)/2)}
+  if(f){const sB=document.querySelector(".ksc").getBoundingClientRect(),top=document.querySelector(".kbar").getBoundingClientRect().bottom+sB.height,bot=document.querySelector(".kask").getBoundingClientRect().top,y=f.getBoundingClientRect();(box||window).scrollBy(0,(y.top+y.bottom)/2-(top+bot)/2)}
   kdT.nw=-1}
 function kdDone(r){const s=kdS();if(r.ok){kdT.nw=s.k;kdT.bad=false;s.k++;if(s.k>=KD[s.p].q.length)s.d=tDay();RUN=null;save()}else{kdT.bad=true;kdT.per=r.per||[];RUN.checked=false;RUN.qStart=Date.now()}kdPage()}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-kd]");if(!t||t.disabled)return;const a=t.dataset.kd,s=kdS();
@@ -1624,7 +1668,7 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
 // Kitoblar ro'yxati: internet sekin bo'lsa yoki eskirgan nusxa kelsa ham «Kitobni ochish» va hamma kitoblar joyida qoladi
-const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 32, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "admin"};
+const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 33, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "admin"};
 function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
   if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
   let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
