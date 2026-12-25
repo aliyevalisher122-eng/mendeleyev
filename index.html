@@ -283,7 +283,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>var APP_BUILD=30;</script>
+<script>var APP_BUILD=31;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -297,7 +297,7 @@ async function call(path,{method="GET",body}={}){
   if(!r.ok){const e=new Error(j.message||"Server xatosi ("+r.status+")");e.status=r.status;throw e}
   return j;
 }
-function openLink(u){try{if(window.MK_APP)location.href=u;else window.open(u,"_blank","noopener")}catch(e){location.href=u}}
+function openLink(u){try{if(window.MK_APP)location.href=u;else{const w=window.open(u,"_blank");if(w)try{w.opener=null}catch(e){}else location.href=u}}catch(e){location.href=u}}
 const $=s=>document.querySelector(s);
 const main=()=>document.getElementById('main');
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -539,11 +539,15 @@ function secVid(sec){const c=window.__cfg||{};const m=/\/(\d+)\/?$/.exec(sec.vid
 function vidMsg(sec){const m=/\/(\d+)\/?$/.exec(sec.video||"");return m&&m[1]}
 function vidCh(sec){return ((window.__cfg||{}).vch||{})[vidMsg(sec)]||null}
 const mmss=s=>`${pad(Math.floor(s/60))}:${pad(s%60)}`;
-function vidGo(sec,t){const id=secVid(sec);if(id)vidOpen(id,sec.title,t);else if(sec.video)openLink(sec.video+(t?`?t=${t}`:""))}
+function vidGo(sec,t){const id=secVid(sec);if(id)vidOpen(id,sec.title,t);else if(sec.video){if(API&&S.token&&vidCh(sec))vidTg(sec,t||0);else openLink(sec.video)}}
+// Bot videoni o'quvchining o'ziga kerakli soniyadan boshlab yuboradi; bo'lmasa guruhdagi video ochiladi
+let vidBusy=0;
+async function vidTg(sec,t){if(vidBusy)return;vidBusy=1;toastX("<b>🎬 Video tayyorlanyapti…</b><span>Telegram ochiladi, videoni bosing</span>");
+  try{const r=await call("/video",{method:"POST",body:{msg:+vidMsg(sec),t}});openLink(r.link)}catch(e){openLink(sec.video)}finally{vidBusy=0}}
 function vidAt(it){const sid=RUN.secs?RUN.secs[RUN.i]:RUN.sec,sec=findSec(sid);if(!sec)return "";const m=(window.__cfg||{}).vsec||{},t=m[sid+"|"+it.id]!=null?m[sid+"|"+it.id]:m[sid];if(t==null)return "";
-  return `<button class="aib" data-vgo="${sid}" data-vs="${t}">🎬 Videodan ko'rish: ${mmss(t)}${(n=>n?`<small style="display:block;font-weight:600;opacity:.75;margin-top:2px">${esc(n)}</small>`:"")(((vidCh(sec)||[]).find(c=>c[0]==t)||[])[1])}${secVid(sec)?"":`<small style="display:block;font-weight:600;opacity:.75;margin-top:2px">Telegram'da video tagidagi <b>${mmss(t)}</b> ni bosing</small>`}</button>`}
+  return `<button class="aib" data-vgo="${sid}" data-vs="${t}">🎬 Videodan ko'rish: ${mmss(t)}${(n=>n?`<small style="display:block;font-weight:600;opacity:.75;margin-top:2px">${esc(n)}</small>`:"")(((vidCh(sec)||[]).find(c=>c[0]==t)||[])[1])}</button>`}
 function vidSheet(sec){const c=vidCh(sec);if(!c){vidGo(sec,0);return}
-  rdSheet("▶ Video dars",(secVid(sec)?"":`<p style="font-size:14px;margin:6px 0 4px;text-align:left">Mavzuni tanlang. Telegram'da video tagidagi o'sha <b>vaqtni bosing</b>, video shu joydan boshlanadi.</p>`)+`<button class="rdrow" data-vgo="${sec.id}" data-vs="0"><span class="sp"><b>Boshidan ko'rish</b></span></button>`+c.map(([t,n])=>`<button class="rdrow" data-vgo="${sec.id}" data-vs="${t}"><span class="sp">${esc(n)}</span><b>${mmss(t)}</b></button>`).join(""))}
+  rdSheet("▶ Video dars",(secVid(sec)?"":`<p style="font-size:14px;margin:6px 0 4px;text-align:left">Mavzuni tanlang, video shu joydan boshlanadi.</p>`)+`<button class="rdrow" data-vgo="${sec.id}" data-vs="0"><span class="sp"><b>Boshidan ko'rish</b></span></button>`+c.map(([t,n])=>`<button class="rdrow" data-vgo="${sec.id}" data-vs="${t}"><span class="sp">${esc(n)}</span><b>${mmss(t)}</b></button>`).join(""))}
 function pageVids(bid,p){const b=BOOKS.find(x=>x.id==bid),L=BKL[bid];if(!b||!L)return [];const seen={};return b.sections.filter(s=>{const r=(L.secs||{})[s.id],v=secVid(s)||s.video;if(!v||!r||p<r[0]||p>r[1]||seen[v])return false;return seen[v]=1})}
 function vidClose(){const w=document.getElementById("vidw");if(w)w.remove()}
 function vidOpen(id,title,t){vidClose();if(!navigator.onLine){toastX("<b>Internet yo'q</b><span>Video ko'rish uchun internet kerak</span>");return}
@@ -1536,7 +1540,7 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
 // Kitoblar ro'yxati: internet sekin bo'lsa yoki eskirgan nusxa kelsa ham «Kitobni ochish» va hamma kitoblar joyida qoladi
-const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 30, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}};
+const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 31, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}};
 function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
   if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
   let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
