@@ -543,7 +543,7 @@ function vidGo(sec,t){const id=secVid(sec);if(id)vidOpen(id,sec.title,t);else if
 // Bot videoni o'quvchining o'ziga kerakli soniyadan boshlab yuboradi; bo'lmasa guruhdagi video ochiladi
 let vidBusy=0;
 async function vidTg(sec,t){if(vidBusy)return;vidBusy=1;toastX("<b>🎬 Video tayyorlanyapti…</b><span>Telegram ochiladi, videoni bosing</span>");
-  try{const r=await call("/video",{method:"POST",body:{msg:+vidMsg(sec),t}});openLink(r.link)}catch(e){openLink(sec.video)}finally{vidBusy=0}}
+  try{const q=await fetch(API.replace(/\/api$/,"/video"),{method:"POST",headers:{"content-type":"application/json","x-session":S.token},body:JSON.stringify({msg:+vidMsg(sec),t})});if(!q.ok)throw 0;const r=await q.json();openLink(r.link)}catch(e){openLink(sec.video)}finally{vidBusy=0}}
 function vidAt(it){const sid=RUN.secs?RUN.secs[RUN.i]:RUN.sec,sec=findSec(sid);if(!sec)return "";const m=(window.__cfg||{}).vsec||{},t=m[sid+"|"+it.id]!=null?m[sid+"|"+it.id]:m[sid];if(t==null)return "";
   return `<button class="aib" data-vgo="${sid}" data-vs="${t}">🎬 Videodan ko'rish: ${mmss(t)}${(n=>n?`<small style="display:block;font-weight:600;opacity:.75;margin-top:2px">${esc(n)}</small>`:"")(((vidCh(sec)||[]).find(c=>c[0]==t)||[])[1])}</button>`}
 function vidSheet(sec){const c=vidCh(sec);if(!c){vidGo(sec,0);return}
