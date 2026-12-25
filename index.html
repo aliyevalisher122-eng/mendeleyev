@@ -221,19 +221,23 @@ nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;heig
 .garland i{width:9px;height:9px;border-radius:50%;animation:nyblink 1.6s infinite}
 .garland i:nth-child(4n+1){background:#FF4D4D}.garland i:nth-child(4n+2){background:#FFD452;animation-delay:.4s}.garland i:nth-child(4n+3){background:#4DD2FF;animation-delay:.8s}.garland i:nth-child(4n){background:#7CFF6B;animation-delay:1.2s}
 @keyframes nyblink{0%,100%{opacity:1;box-shadow:0 0 8px currentColor}50%{opacity:.35}}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
-#snow i.fx{opacity:.5;text-shadow:none;filter:saturate(.85);animation-name:nyfox}
-@keyframes nyfox{0%{transform:translateY(0) scale(.35)}22%{transform:translateY(105vh) rotate(200deg) scale(.35)}22.01%,100%{transform:translateY(110vh) scale(.35);opacity:0}}
-#snow i{position:absolute;top:-12px;animation:nyfall linear infinite;font-style:normal}
-#snow b{display:block;border-radius:50%;background:#fff;box-shadow:0 0 0 .6px rgba(96,130,196,.5),0 0 5px 1px rgba(120,158,230,.45);animation:nytit ease-in-out infinite alternate}
-#snow svg{display:block;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 .8px rgba(60,96,170,.95)) drop-shadow(0 0 2px rgba(96,136,214,.5));animation:nytit ease-in-out infinite alternate}
-@keyframes nytit{0%{transform:translate(-1.5px,0) rotate(-14deg) scale(.88);opacity:.6}35%{transform:translate(1.5px,.8px) rotate(8deg) scale(1.05);opacity:1}65%{transform:translate(-1px,-.8px) rotate(-6deg) scale(.95);opacity:.8}100%{transform:translate(1.5px,0) rotate(14deg) scale(1.1);opacity:1}}
-@keyframes nyfall{25%{transform:translate(10px,26vh)}50%{transform:translate(-6px,52vh)}75%{transform:translate(12px,79vh)}to{transform:translate(0,105vh)}}
+#snow{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#snow.sfront{z-index:51}
+.splash.ny{background:radial-gradient(90% 55% at 50% 38%,#2A4596 0%,#152660 55%,#0B1536 100%);overflow:hidden}
+.splash.ny>*{position:relative;z-index:1}
+.splash .lgw{position:relative}
+.nyhat{position:absolute;pointer-events:none}.splash .nyhat{width:84px;left:-24px;top:-44px;transform:rotate(-14deg)}.ob-logo span.lgw{position:relative}.ob-logo .nyhat{width:40px;left:-12px;top:-21px;transform:rotate(-14deg)}
+.nyw{position:absolute!important;left:0;right:0;top:0;width:100%;height:92px;z-index:1;pointer-events:none}
+.nyw .bl{animation:nybl 1.8s ease-in-out infinite}.nyw .bl:nth-child(3n){animation-delay:.6s}.nyw .bl:nth-child(3n+1){animation-delay:1.2s}@keyframes nybl{50%{opacity:.35}}
+.splash .nyh{position:absolute!important;left:0;right:0;bottom:0;width:100%;height:34%;z-index:0}
+@media (min-width:760px){.splash .nyh{height:26%}}
+.nyt{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:14px;text-align:center}.nyt b{font-size:19px;color:#FFD452}.nyt span{font-size:15px;opacity:.95}
+.hero.ny{padding-top:84px}.nyob{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 14px;margin-top:14px;font-size:15px;line-height:1.3}.nyob b{color:#FFD452}.nyob i{flex:none;font-style:normal;font-size:26px}
 .nypop{position:fixed;inset:0;z-index:50;background:rgba(5,15,40,.72);display:flex;align-items:center;justify-content:center;padding:24px}
 .nypop .box{background:linear-gradient(160deg,#0B3D2E,#14664A);color:#fff;border-radius:24px;padding:26px 22px;text-align:center;max-width:340px;width:100%;animation:nyin .4s ease}
 .nypop .big{font-size:70px;line-height:1}.nypop h2{margin:10px 0 6px;font-size:26px}.nypop p{margin:0 0 18px;opacity:.92}
 @keyframes nyin{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){#snow{display:none}.garland i{animation:none}}
+@media (prefers-reduced-motion:reduce){#snow{display:none}.garland i,.nyw .bl{animation:none}}
 .lbst{width:38px;height:38px;flex:none;margin:-4px 2px -4px -2px}
 .stk{display:flex;gap:14px;align-items:center;border-radius:20px;padding:14px;margin-bottom:12px;background:linear-gradient(150deg,#13245A,#2B4AA0);color:#fff}
 .stk img{width:96px;height:96px;flex:none}.stk h3{margin:0 0 4px;font-size:18px}.stk p{margin:0 0 10px;font-size:13px;opacity:.9}
@@ -243,6 +247,73 @@ nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;heig
 .note{font-size:12px;color:var(--mut);text-align:center;margin:8px 0}
 </style>
 <div class="phone"><div class="screen" id="screen"><div id="app"><div class="top"><h1>Mendeleyev kundaligi</h1><div class="sub">Yuklanmoqda…</div></div><main id="main"></main></div></div><div class="splash" id="splash"><div class="lg">Mk</div><b>Mendeleyev kundaligi</b><small>Kimyoni o'yin orqali o'rganing</small></div></div>
+<script>
+/* ---- Yangi yil: kirish oynasi bezagi va qor (telefon qiyshaygan tomonga oqadi) ---- */
+(function(){
+var d0=new Date(),m=d0.getMonth(),dd=d0.getDate(),on=(m==11&&dd>=15)||(m==0&&dd<=14);
+if(!on||/[?&]p=/.test(location.search))return;
+var pre=m==11,yr=d0.getFullYear()+(pre?1:0),left=pre?32-dd:0;
+var HAT='<svg class="nyhat" viewBox="0 0 84 60" aria-hidden="true"><path d="M12 46C14 20 34 4 54 8c14 3 20 14 22 26-8-8-14-9-17-6l8 18z" fill="#E0322B"/><path d="M59 28c3-3 9-2 17 6-2-9-6-17-13-22 1 6 0 11-4 16z" fill="#B5211C"/><rect x="5" y="42" width="68" height="15" rx="7.5" fill="#fff"/><circle cx="76" cy="37" r="7.5" fill="#fff"/></svg>';
+function wire(){var C=["#FF5A4F","#FFD452","#4DD2FF","#7CFF6B","#FF8AE2"],n=Math.max(4,Math.round(innerWidth/84)),W=n*80,h='',path='M0 8';for(var i=0;i<n;i++){var x0=i*W/n,x1=(i+1)*W/n,xm=(x0+x1)/2;path+=' Q'+xm+' 62 '+x1+' 8';for(var k=0;k<4;k++){var t=(k+.5)/4,x=x0+(x1-x0)*t,y=8+2*t*(1-t)*54,c=C[(i*4+k)%5];h+='<g class="bl"><circle cx="'+x+'" cy="'+(y+9)+'" r="9" fill="'+c+'" opacity=".22"/><rect x="'+(x-1.8)+'" y="'+(y-1)+'" width="3.6" height="4" fill="#0B1536"/><ellipse cx="'+x+'" cy="'+(y+8)+'" rx="3.8" ry="5.4" fill="'+c+'"/></g>'}}
+ return '<svg class="nyw" viewBox="0 0 '+W+' 60" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><path d="'+path+'" fill="none" stroke="#0B1536" stroke-width="1.6"/>'+h+'</svg>'}
+function fir(x,y,k,c){return '<g transform="translate('+x+' '+y+') scale('+k+')"><rect x="-3" y="-8" width="6" height="12" fill="#3B2415"/><path d="M0-78L17-50H9L24-28H13L30-6H-30L-13-28H-24L-9-50H-17Z" fill="'+c+'"/><path d="M0-78L9-63Q0-58-9-63ZM-17-50L-9-50Q0-44 9-50L17-50 13-56Q0-50-13-56ZM-24-28H24L19-35Q0-27-19-35Z" fill="#fff" opacity=".88"/></g>'}
+function hills(){var t='<path d="M0 150Q90 90 200 140T400 120V260H0Z" fill="#4A64B4"/>'+fir(48,150,.9,'#1D5B4A')+fir(330,146,1.05,'#1D5B4A')+fir(376,150,.75,'#24705B')+'<path d="M0 185Q110 140 220 178T400 165V260H0Z" fill="#A9BDEB"/>'+fir(100,186,1.15,'#14664A')+fir(292,188,.8,'#14664A')+'<path d="M0 222Q120 184 240 212T400 200V260H0Z" fill="#F4F8FF"/>',k=Math.max(1,Math.ceil(innerWidth/(innerHeight*(innerWidth<760?.34:.26)*400/260)-.15)),h='';for(var i=0;i<k;i++)h+='<g transform="'+(i%2?'translate('+(i+1)*400+' 0) scale(-1 1)':'translate('+i*400+' 0)')+'">'+t+'</g>';return '<svg class="nyh" viewBox="0 0 '+k*400+' 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+h+'</svg>'}
+var TX=pre?'<b>'+yr+'-yil yaqinlashmoqda!</b><span>Yangi yilga '+left+' kun qoldi 🎄</span>':'<b>Yangi '+yr+'-yil muborak! 🎄</b><span>Omad va yangi bilimlar tilaymiz</span>';
+var sp=document.getElementById('splash'),lg=sp&&sp.querySelector('.lg');
+if(sp){sp.classList.add('ny');var w=document.createElement('div');w.className='lgw';lg.parentNode.insertBefore(w,lg);w.appendChild(lg);w.insertAdjacentHTML('beforeend',HAT);sp.insertAdjacentHTML('afterbegin',wire()+hills());sp.insertAdjacentHTML('beforeend','<div class="nyt">'+TX+'</div>')}
+window.NY={t0:Date.now(),hat:HAT,
+ ob:function(){var h=document.querySelector('.hero');if(!h||h.querySelector('.nyw'))return;h.classList.add('ny');h.insertAdjacentHTML('afterbegin',wire());var l=h.querySelector('.ob-logo');if(l){l.firstElementChild.classList.add('lgw');l.firstElementChild.insertAdjacentHTML('beforeend',HAT);l.insertAdjacentHTML('afterend','<div class="nyob"><i>🎁</i><div>'+(pre?'<b>'+yr+'-yilga '+left+' kun qoldi!</b> Yangi yilni yangi bilimlar bilan kutib oling.':'<b>Yangi '+yr+'-yil muborak!</b> Yilni yangi bilimlar bilan boshlang.')+'</div></div>')}}};
+
+/* ---- qor ---- */
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var cv=document.createElement('canvas');cv.id='snow';cv.setAttribute('aria-hidden','true');if(sp)cv.className='sfront';document.querySelector('.phone').appendChild(cv);
+var g=cv.getContext('2d'),W=0,H=0,D=1,F=[],SP=[];
+// Haqiqiy qor parchasi: olti nurli, har biri boshqacha shoxlangan
+function crystal(v){var c=document.createElement('canvas'),z=96;c.width=c.height=z;var x=c.getContext('2d');x.translate(z/2,z/2);x.lineCap='round';x.lineJoin='round';
+ var B=[[[.45,.3],[.7,.2]],[[.3,.16],[.5,.27],[.74,.17]],[[.58,.34]],[[.36,.2],[.62,.3],[.82,.12]]][v];
+ function arms(){for(var i=0;i<6;i++){x.save();x.rotate(i*Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-40);B.forEach(function(b){var y=-40*b[0],l=40*b[1];x.moveTo(-l*.87,y-l*.5);x.lineTo(0,y);x.lineTo(l*.87,y-l*.5)});x.stroke();x.restore()}
+  if(v%2){x.beginPath();for(var j=0;j<6;j++){var a=j*Math.PI/3+Math.PI/6;x[j?'lineTo':'moveTo'](Math.cos(a)*11,Math.sin(a)*11)}x.closePath();x.stroke()}}
+ x.strokeStyle='rgba(70,108,190,.55)';x.lineWidth=7;arms();x.strokeStyle='#fff';x.lineWidth=3.6;arms();return c}
+function ball(){var c=document.createElement('canvas');c.width=c.height=48;var x=c.getContext('2d'),q=x.createRadialGradient(24,24,2,24,24,22);q.addColorStop(0,'#fff');q.addColorStop(.42,'rgba(255,255,255,.95)');q.addColorStop(.6,'rgba(150,180,235,.5)');q.addColorStop(1,'rgba(120,155,225,0)');x.fillStyle=q;x.fillRect(0,0,48,48);return c}
+for(var i=0;i<4;i++)SP.push(crystal(i));SP.push(ball());
+function mk(any){var z=Math.pow(Math.random(),1.6),cr=Math.random()<.45;return {x:Math.random()*W,y:any?Math.random()*H:-20,z:z,s:cr?9+z*15:4+z*7,k:cr?Math.floor(Math.random()*4):4,a:Math.random()*6.3,va:(Math.random()-.5)*1.4,p:Math.random()*6.3,f:.5+Math.random()*.9,vx:0,vy:0,o:.55+z*.45}}
+function size(){D=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight;cv.width=W*D;cv.height=H*D;var n=Math.round(Math.max(38,Math.min(110,W*H/6500)));while(F.length<n)F.push(mk(1));F.length=n}
+size();addEventListener('resize',size);
+// Og'irlik yo'nalishi: (gx,gy) ekran bo'yicha; sensor bo'lmasa — oddiy pastga
+var tx=0,ty=1,gx=0,gy=1,jx=0,jy=0,pt=null;
+function tilt(e){if(e.beta==null||e.gamma==null)return;var b=e.beta*Math.PI/180,c=e.gamma*Math.PI/180,x=Math.cos(b)*Math.sin(c),y=Math.sin(b),o=(screen.orientation&&screen.orientation.angle)||window.orientation||0,q;o=(o+360)%360;
+ if(o==90){q=x;x=y;y=-q}else if(o==270){q=x;x=-y;y=q}else if(o==180){x=-x;y=-y}
+ x*=1.5;var f=Math.max(0,.45-Math.sqrt(x*x+y*y));y+=f;/* stolda yotsa ham sekin yog'adi */
+ var l=Math.sqrt(x*x+y*y)||1,k=Math.min(1.25,Math.max(.45,l))/l;tx=x*k;ty=y*k}
+addEventListener('deviceorientation',tilt);
+// Silkitilsa — qor to'zg'iydi
+addEventListener('devicemotion',function(e){var a=e.acceleration;if(!a||a.x==null)return;if(Math.abs(a.x)+Math.abs(a.y)>9){jx=Math.max(-420,Math.min(420,jx-a.x*14));jy=Math.max(-420,Math.min(420,jy+a.y*14))}});
+// Barmoq tekkan joydan qor qochadi
+addEventListener('pointermove',function(e){pt={x:e.clientX,y:e.clientY,t:Date.now()}},{passive:true});addEventListener('pointerdown',function(e){pt={x:e.clientX,y:e.clientY,t:Date.now()}},{passive:true});
+// iPhone'da sensorga ruxsat faqat bosish orqali so'raladi
+var DO=window.DeviceOrientationEvent;NY.ask=DO&&typeof DO.requestPermission=='function'?function(){DO.requestPermission().then(function(r){if(r=='granted'){NY.ask=null;if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)DeviceMotionEvent.requestPermission().catch(function(){});var b=document.querySelector('.nyask');if(b)b.remove()}}).catch(function(){})}:null;
+document.addEventListener('click',function(e){if(NY.ask&&e.target.closest&&e.target.closest('.nyask'))NY.ask()});
+var fox={t:20+Math.random()*30,x:0,y:-99};
+var last=0,T=0;function step(now){requestAnimationFrame(step);if(document.hidden)return;var dt=(now-last)/1000;if(dt<.022)return;last=now;if(dt>.1)dt=.033;
+ var up=document.getElementById('splash');if(!up&&cv.className)cv.className='';
+ if(document.body.classList.contains('calm')||document.querySelector('.rd')){g.clearRect(0,0,cv.width,cv.height);return}
+ T+=dt;var e=1-Math.exp(-dt*4);gx+=(tx-gx)*e;gy+=(ty-gy)*e;jx*=Math.exp(-dt*1.6);jy*=Math.exp(-dt*1.6);
+ var wind=Math.sin(T*.23)*10+Math.sin(T*.61+1)*7,qz=!!document.querySelector('.opts,.inp,.kdm'),P=pt&&Date.now()-pt.t<350?pt:null;
+ g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+ for(var i=0;i<F.length;i++){var f=F[i],sp=26+f.z*62,sw=Math.sin(T*f.f+f.p)*(9+f.z*13);
+  // tebranish tushish yo'nalishiga ko'ndalang
+  var ax=gx*sp-gy*sw+wind*(.4+f.z)+jx*(.4+f.z*.6),ay=gy*sp+gx*sw+jy*(.4+f.z*.6),q=1-Math.exp(-dt*(3.2-f.z*1.4));
+  if(P){var X=f.x-P.x,Y=f.y-P.y,R=X*X+Y*Y;if(R<8100&&R>1){R=Math.sqrt(R);var u=(90-R)*5;ax+=X/R*u;ay+=Y/R*u}}
+  f.vx+=(ax-f.vx)*q;f.vy+=(ay-f.vy)*q;f.x+=f.vx*dt;f.y+=f.vy*dt;f.a+=(f.va+f.vx*.012)*dt;
+  var M=26;if(f.x<-M){f.x=W+M-2;f.y=Math.random()*H}else if(f.x>W+M){f.x=2-M;f.y=Math.random()*H}
+  if(f.y>H+M){f.y=2-M;f.x=Math.random()*W}else if(f.y<-M){f.y=H+M-2;f.x=Math.random()*W}
+  if(qz&&i%3)continue;/* savol ustida qor kam — o'qishga xalaqit bermasin */
+  g.save();g.globalAlpha=f.o*(qz?.55:1);g.translate(f.x,f.y);g.rotate(f.a);if(f.k<4)g.scale(1,.72+.28*Math.abs(Math.cos(T*f.f*.8+f.p)));g.drawImage(SP[f.k],-f.s/2,-f.s/2,f.s,f.s);g.restore()}
+ fox.t-=dt;if(fox.t<0){fox.t=60;fox.x=W*(.1+Math.random()*.8);fox.y=-10}if(fox.y>-50&&fox.y<H+20){fox.y+=60*dt;g.globalAlpha=.55;g.font='9px sans-serif';g.fillText('🦊',fox.x,fox.y);g.globalAlpha=1}
+}
+requestAnimationFrame(step);
+})();
+</script>
 
 <style>
 /* onboarding */
@@ -372,7 +443,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kwrap,.kcv{min-height:100vh}.kcb,.krd,.kask{padding-left:var(--gut);padding-right:var(--gut)}.kban{max-width:760px}
 }
 </style>
-<script>var APP_BUILD=43;</script>
+<script>var APP_BUILD=44;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -577,7 +648,7 @@ function onboarding(){
     <label class="field"><span>Familiya</span><input id="ob-last" autocomplete="family-name" value="${esc(ob.last)}"></label>
     ${API?`<label class="field"><span>Guruh kodi (ustozingiz beradi, bo'lmasa bo'sh qoldiring)</span><input id="ob-group" autocapitalize="characters" placeholder="masalan: MINOR-3" value="${esc(ob.group||"")}"></label>`:''}
     <button class="btn gold" type="submit" style="margin-top:8px">Boshlash</button></form>`;
-  app.innerHTML=`<div class="hero">${body}</div>`;
+  app.innerHTML=`<div class="hero">${body}</div>`;if(window.NY)NY.ob();
   const f=document.getElementById('obf');
   if(f) f.addEventListener('submit',e=>{e.preventDefault();const a=$('#ob-first').value.trim(),b=$('#ob-last').value.trim();
     if(a.length<2){ob.first=a;ob.last=b;ob.err="Ismingizni kiriting.";return onboarding()}
@@ -593,8 +664,9 @@ function onboarding(){
 
 function isNY(){const d=new Date(),m=d.getMonth(),x=d.getDate();return (m==11&&x>=15)||(m==0&&x<=14)}
 function nyYear(){const d=new Date();return d.getMonth()==11?d.getFullYear()+1:d.getFullYear()}
-function nySnow(){if(!isNY()||document.getElementById('snow'))return;const s=document.createElement('div');s.id='snow';let h='';for(let i=0;i<46;i++){const cr=i%4==0,sz=cr?9+Math.random()*4:2.5+Math.random()*3,tt=`animation-duration:${(.35+Math.random()*.5).toFixed(2)}s;animation-delay:${(-Math.random()).toFixed(2)}s`;h+=`<i style="left:${Math.random()*100}%;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*18}s">${cr?`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" style="${tt}"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 3.5l3 3 3-3M9 20.5l3-3 3 3"/></svg>`:`<b style="width:${sz}px;height:${sz}px;${tt}"></b>`}</i>`}h+=`<i class="fx" style="left:${10+Math.random()*80}%;font-size:8px;animation-duration:60s;animation-delay:${-Math.random()*60}s">🦊</i>`;s.innerHTML=h;(document.getElementById('screen')||document.body).appendChild(s)}
-function nyCard(){if(!isNY())return '';const y=nyYear();const pre=new Date().getMonth()==11;return `<div class="nycard"><div class="txt"><span class="yr">${y}</span><h3>${pre?'Yangi yil yaqinlashmoqda!':'Yangi yil muborak!'}</h3><p>${pre?`${y}-yilni yangi bilimlar va ko'p MenCoin bilan kutib oling!`:`${y}-yil sizga omad, bilim va yuqori natijalar olib kelsin!`}</p></div><div class="tree">🎄</div><div class="garland">${'<i></i>'.repeat(12)}</div></div>`}
+// bayram kunlari kirish oynasi kamida 1,9 soniya turadi
+const nyHold=()=>window.NY?Math.max(0,1900-(Date.now()-NY.t0)):0;
+function nyCard(){if(!isNY())return '';const y=nyYear();const pre=new Date().getMonth()==11;return `<div class="nycard"><div class="txt"><span class="yr">${y}</span><h3>${pre?'Yangi yil yaqinlashmoqda!':'Yangi yil muborak!'}</h3><p>${pre?`${y}-yilni yangi bilimlar va ko'p MenCoin bilan kutib oling!`:`${y}-yil sizga omad, bilim va yuqori natijalar olib kelsin!`}</p></div>${window.NY&&NY.ask?`<button class="nyask" style="margin-top:10px;border:0;border-radius:12px;background:#FFD452;color:#3A2800;font:inherit;font-weight:800;font-size:14px;padding:9px 14px">❄️ Telefonni qiyshaytirib qorni boshqarish</button>`:''}<div class="tree">🎄</div><div class="garland">${'<i></i>'.repeat(12)}</div></div>`}
 function nyPop(){if(!isNY()||!S.user)return;const k='ny'+nyYear();if(S[k])return;S[k]=1;save();const d=document.createElement('div');d.className='nypop';d.innerHTML=`<div class="box"><div class="big">🎄</div><h2>${new Date().getMonth()==11?'Yangi yil yaqin!':'Yangi yil muborak!'}</h2><p>${esc(S.user.first)}, ${nyYear()}-yil sizga yangi bilimlar, ilhom va yuqori natijalar olib kelsin! ✨</p><button class="btn" id="nyok" style="background:#FFD452;color:#3A2800">Rahmat! 🎉</button></div>`;document.body.appendChild(d);d.querySelector('#nyok').onclick=()=>d.remove();d.onclick=e=>{if(e.target==d)d.remove()}}
 let kdSeen=false; // ilova har ochilganda avval kundalik muqovasi chiqadi, keyin odatdagi bosh sahifa
 function home(){if(kdOn()&&!kdSeen){kdSeen=true;view={name:"kdin"};render();return}home0();if(kdOn())kdBan()}
@@ -1808,14 +1880,14 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
 // Kitoblar ro'yxati: internet sekin bo'lsa yoki eskirgan nusxa kelsa ham «Kitobni ochish» va hamma kitoblar joyida qoladi
-const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 43, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "all"};
+const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 44, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "all"};
 function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
   if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
   let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
 fetch("data/books.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(c=>{try{if((c.app||0)>APP_BUILD&&new URLSearchParams(location.search).get("u")!=String(c.app))location.replace(location.pathname+"?u="+c.app)}catch(e){}return c}).catch(()=>null).then(cfg=>{cfg=cfgPick(cfg);
   window.__cfg=cfg;
   return Promise.all(cfg.books.map(id=>fetch("data/"+id+".json?v="+((cfg.ver||{})[id]||1)).then(r=>r.json())));
-}).then(bs=>{BOOKS=bs;BOOKS.forEach(b=>{b.pg=(((window.__cfg||{}).pages)||{})[b.id]||0});navSync();PROG=BOOKS.map(b=>{const i=+b.id.slice(1)-1;return {code:`M-${i+1}`,books:[b.id],name:`${ROMN[i]} qism`,els:ELS[i]||"",parts:`${ROMN[i]} qism`}});if(PVT){parentView();return}render();nySnow();setTimeout(nyPop,700);if(API&&S.token&&S.user){call("/me").then(r=>{S.user=Object.assign(S.user,r.user);save();render()}).catch(()=>{});flush()}setTimeout(()=>{const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),400)}},250)}).catch(()=>{main().innerHTML='<div class="card">Ma\'lumotlarni yuklab bo\'lmadi. Sahifani yangilang.</div>'});
+}).then(bs=>{BOOKS=bs;BOOKS.forEach(b=>{b.pg=(((window.__cfg||{}).pages)||{})[b.id]||0});navSync();PROG=BOOKS.map(b=>{const i=+b.id.slice(1)-1;return {code:`M-${i+1}`,books:[b.id],name:`${ROMN[i]} qism`,els:ELS[i]||"",parts:`${ROMN[i]} qism`}});if(PVT){parentView();return}render();setTimeout(nyPop,700+nyHold());if(API&&S.token&&S.user){call("/me").then(r=>{S.user=Object.assign(S.user,r.user);save();render()}).catch(()=>{});flush()}setTimeout(()=>{const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),400)}},Math.max(250,nyHold()))}).catch(()=>{main().innerHTML='<div class="card">Ma\'lumotlarni yuklab bo\'lmadi. Sahifani yangilang.</div>'});
 }
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
