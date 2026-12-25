@@ -281,7 +281,7 @@ function size(){D=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth||inner
 size();addEventListener('resize',size);
 // Og'irlik yo'nalishi: (gx,gy) ekran bo'yicha; sensor bo'lmasa — oddiy pastga
 var tx=0,ty=1,gx=0,gy=1,jx=0,jy=0,pt=null;
-function tilt(e){if(e.beta==null||e.gamma==null)return;var b=e.beta*Math.PI/180,c=e.gamma*Math.PI/180,x=Math.cos(b)*Math.sin(c),y=Math.sin(b),o=(screen.orientation&&screen.orientation.angle)||window.orientation||0,q;o=(o+360)%360;
+function tilt(e){if(e.beta==null||e.gamma==null)return;if(NY.ask){NY.ask=null;var k0=document.querySelector('.nyask');if(k0)k0.remove()}var b=e.beta*Math.PI/180,c=e.gamma*Math.PI/180,x=Math.cos(b)*Math.sin(c),y=Math.sin(b),o=(screen.orientation&&screen.orientation.angle)||window.orientation||0,q;o=(o+360)%360;
  if(o==90){q=x;x=y;y=-q}else if(o==270){q=x;x=-y;y=q}else if(o==180){x=-x;y=-y}
  x*=1.5;var f=Math.max(0,.45-Math.sqrt(x*x+y*y));y+=f;/* stolda yotsa ham sekin yog'adi */
  var l=Math.sqrt(x*x+y*y)||1,k=Math.min(1.25,Math.max(.45,l))/l;tx=x*k;ty=y*k}
@@ -337,6 +337,7 @@ requestAnimationFrame(step);
 .stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .stat div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px}.stat b{display:block;font-size:22px;line-height:1.1}.stat span{font-size:12px;opacity:.8}
 .gift{background:linear-gradient(110deg,#FFE9A8,#FFC93C);color:#3A2800;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;margin-bottom:12px;border:0;width:100%;text-align:left}
+.gift>div:first-child{flex:none}
 .gift .soon{background:#3A2800;color:#FFD452;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;display:inline-block;margin-bottom:4px}
 .book{display:flex;gap:14px;align-items:stretch;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;color:var(--ink)}
 .cover{width:74px;flex:none;border-radius:12px;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:8px;font-weight:800}
@@ -443,7 +444,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kwrap,.kcv{min-height:100vh}.kcb,.krd,.kask{padding-left:var(--gut);padding-right:var(--gut)}.kban{max-width:760px}
 }
 </style>
-<script>var APP_BUILD=45;</script>
+<script>var APP_BUILD=46;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -464,7 +465,9 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const fmtC=n=>(Math.round(n*10)/10).toLocaleString('uz-UZ',{maximumFractionDigits:1}).replace('.',',');
 // formula rendering: subscripts after element symbols, charges after ^
 function fm(t){
-  return esc(t).split(/(\s+)/).map(tok=>{
+  // ^35Cl, ^IICa, Fe^(II), 10^23, CO₃^2⁻ — hammasi yuqori indeks bo'lib chiqadi
+  t=esc(t).replace(/\^\(?([IVX]+)\)?(?: (?=[A-Z]))?/g,"<sup>$1</sup>").replace(/\^(\d+)([⁻⁺])/g,(m,a,b)=>"<sup>"+a+(b=="⁻"?"−":"+")+"</sup>").replace(/\^(\d+)(?![\d+\-−–])/g,"<sup>$1</sup>");
+  return t.split(/(\s+)/).map(tok=>{
     if(!/[A-Z]/.test(tok)||/^[A-D]\)/.test(tok)) return tok;
     let s=tok.replace(/\*/g,"·").replace(/\^([0-9]*[+\-−–]+[0-9]*)/g,(m,a)=>"<sup>"+a.replace(/[−–]/g,"−").replace(/-/g,"−")+"</sup>");
     s=s.replace(/(?<![<\/a-z])([A-Z][a-z]?|\)|\])(\d+)/g,(m,a,b)=>a+"<sub>"+b+"</sub>");
@@ -666,7 +669,7 @@ function isNY(){const d=new Date(),m=d.getMonth(),x=d.getDate();return (m==11&&x
 function nyYear(){const d=new Date();return d.getMonth()==11?d.getFullYear()+1:d.getFullYear()}
 // bayram kunlari kirish oynasi kamida 1,9 soniya turadi
 const nyHold=()=>window.NY?Math.max(0,1900-(Date.now()-NY.t0)):0;
-function nyCard(){if(!isNY())return '';const y=nyYear();const pre=new Date().getMonth()==11;return `<div class="nycard"><div class="txt"><span class="yr">${y}</span><h3>${pre?'Yangi yil yaqinlashmoqda!':'Yangi yil muborak!'}</h3><p>${pre?`${y}-yilni yangi bilimlar va ko'p MenCoin bilan kutib oling!`:`${y}-yil sizga omad, bilim va yuqori natijalar olib kelsin!`}</p></div>${window.NY&&NY.ask?`<button class="nyask" style="margin-top:10px;border:0;border-radius:12px;background:#FFD452;color:#3A2800;font:inherit;font-weight:800;font-size:14px;padding:9px 14px">❄️ Telefonni qiyshaytirib qorni boshqarish</button>`:''}<div class="tree">🎄</div><div class="garland">${'<i></i>'.repeat(12)}</div></div>`}
+function nyCard(){if(!isNY())return '';const y=nyYear();const pre=new Date().getMonth()==11;return `<div class="nycard"><div class="txt"><span class="yr">${y}</span><h3>${pre?'Yangi yil yaqinlashmoqda!':'Yangi yil muborak!'}</h3><p>${pre?`${y}-yilni yangi bilimlar va ko'p MenCoin bilan kutib oling!`:`${y}-yil sizga omad, bilim va yuqori natijalar olib kelsin!`}</p></div>${window.NY&&NY.ask?`<button class="nyask" style="position:relative;z-index:1;white-space:nowrap;margin-top:12px;border:0;border-radius:12px;background:#FFD452;color:#3A2800;font:inherit;font-weight:800;font-size:14px;padding:9px 14px">❄️ Qorni jonlantirish</button>`:''}<div class="tree">🎄</div><div class="garland">${'<i></i>'.repeat(12)}</div></div>`}
 function nyPop(){if(!isNY()||!S.user)return;const k='ny'+nyYear();if(S[k])return;S[k]=1;save();const d=document.createElement('div');d.className='nypop';d.innerHTML=`<div class="box"><div class="big">🎄</div><h2>${new Date().getMonth()==11?'Yangi yil yaqin!':'Yangi yil muborak!'}</h2><p>${esc(S.user.first)}, ${nyYear()}-yil sizga yangi bilimlar, ilhom va yuqori natijalar olib kelsin! ✨</p><button class="btn" id="nyok" style="background:#FFD452;color:#3A2800">Rahmat! 🎉</button></div>`;document.body.appendChild(d);d.querySelector('#nyok').onclick=()=>d.remove();d.onclick=e=>{if(e.target==d)d.remove()}}
 let kdSeen=false; // ilova har ochilganda avval kundalik muqovasi chiqadi, keyin odatdagi bosh sahifa
 function home(){if(kdOn()&&!kdSeen){kdSeen=true;view={name:"kdin"};render();return}home0();if(kdOn())kdBan()}
@@ -1880,7 +1883,7 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
 // Kitoblar ro'yxati: internet sekin bo'lsa yoki eskirgan nusxa kelsa ham «Kitobni ochish» va hamma kitoblar joyida qoladi
-const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 45, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "all"};
+const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 46, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "all"};
 function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
   if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
   let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
