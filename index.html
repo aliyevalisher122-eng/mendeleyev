@@ -59,11 +59,12 @@ body.calm #snow{display:none}
 .ksc .dr{transform-box:fill-box;transform-origin:0 50%;transition:transform 1.1s .2s ease-in-out}.ksc .dr.op{transform:scaleX(.22) skewY(-7deg)}.ksc .dr.go{animation:kdr 1.1s .2s ease-in-out both}@keyframes kdr{from{transform:none}to{transform:scaleX(.22) skewY(-7deg)}}
 .ksc .ld{transform-box:fill-box;transform-origin:0 100%}.ksc .ld.op{transform:rotate(-38deg)}.ksc .ld.go{animation:kld .9s .2s ease-out both}@keyframes kld{from{transform:none}to{transform:rotate(-38deg)}}
 .ksc .kout{animation:kout 1s 1.35s ease-in both;transform-origin:180px 96px}@keyframes kout{60%{opacity:1}to{transform:scale(4);opacity:0;visibility:hidden}}
+.kwt{animation:kwt 2.2s both}@keyframes kwt{0%,80%{opacity:0;pointer-events:none}}
 .kpg p.pn{animation:kpn .8s 1.9s ease-out both}@keyframes kpn{from{opacity:0;transform:translateY(12px)}}
 .ksc .rs{animation:krs .9s .8s ease-out both}@keyframes krs{from{transform:translateY(24px);opacity:0}}
 .ksc .wb{animation:kwb 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes kwb{50%{transform:translateY(-2px)}}
 @media (max-height:540px){.kbar+.ksc{display:none}}
-@media (prefers-reduced-motion:reduce){.ksc .kout{display:none}.kpg p.pn{animation:none}.ksc *{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.ksc .kout{display:none}.kwt{animation:none}.kpg p.pn{animation:none}.ksc *{animation:none!important;transition:none!important}}
 .kwrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .kbar{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px;position:sticky;top:0;z-index:2}.kbar button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:26px}.kbar b{flex:1}
 .kdots{display:flex;gap:6px}.kdots i{width:11px;height:11px;border-radius:50%;border:2px solid #fff}.kdots i.f{background:#F5B301;border-color:#F5B301}
@@ -329,7 +330,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>var APP_BUILD=34;</script>
+<script>var APP_BUILD=35;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -628,7 +629,7 @@ function kdScene(p,k,nw){
    return sv(`<rect width="360" height="160" fill="#2C376B"/><rect y="134" width="360" height="26" fill="#1A2350"/><rect y="130" width="360" height="5" fill="#46528A"/>
    <path d="M28 134V66q0-26 30-26t30 26v68z" fill="#0A1440"/><path d="M40 134l12-52h12l12 52z" fill="#1F2A5C"/>${sg(0,58,15,6)}
    <g fill="#5B67A0"><rect x="118" y="120" width="84" height="14"/><rect x="132" y="106" width="70" height="14"/><rect x="146" y="92" width="56" height="14"/><rect x="160" y="78" width="42" height="14"/><rect x="174" y="64" width="28" height="14"/></g><path d="M118 100L176 42" stroke="#C98B1B" stroke-width="4" stroke-linecap="round"/>${sg(1,150,24,8)}
-   <rect x="244" y="42" width="84" height="92" fill="${on(2)?"#FFE08A":"#0A1440"}"/><path class="gl" d="M244 134h84l22 26H214z" fill="#FFE08A" opacity=".25"/>
+   <rect x="244" y="42" width="84" height="92" fill="${on(2)?"#FFE08A":"#0A1440"}"/>${on(2)?'<path class="gl" d="M244 134h84l22 26H214z" fill="#FFE08A" opacity=".25"/>':""}
    ${on(2)?`<g class="${nw==2?"rs":""}"><rect x="262" y="104" width="58" height="6" fill="#7A4420"/><path d="M268 110v24M314 110v24" stroke="#7A4420" stroke-width="5"/><g class="wb"><rect x="276" y="84" width="32" height="20" rx="2" fill="#1D2F86"/><rect x="279" y="87" width="26" height="14" fill="#F2F7FF"/><path d="M292 87v14" stroke="#1D2F86" stroke-width="1.5"/></g></g>`:""}
    <g class="dr ${on(2)?(nw==2?"go":"op"):""}"><rect x="244" y="42" width="84" height="92" fill="#8A4B1F" stroke="#5E3010" stroke-width="3"/><path d="M254 52h64v28h-64zM254 88h64v36h-64z" fill="none" stroke="#5E3010" stroke-width="2.5"/><circle cx="318" cy="86" r="4" fill="#F5B301"/></g>${sg(2,296,24,26)}`,"Yo'lak, zina va yorug' eshik")}
   return sv(`<rect y="122" width="360" height="38" fill="#7A4420"/><rect y="122" width="360" height="5" fill="#A8622F"/><rect x="44" y="92" width="18" height="31" rx="2" fill="#EAF0FF"/><path d="M34 123h38l-5 7H39z" fill="#C98B1B"/>${flame(53,92)}
@@ -650,8 +651,8 @@ function kdPage(){const s=kdS(),p=KD[s.p];if(!kdOn()||!p||kdWait()&&s.k==0){go({
   else{if(!RUN||RUN.kq!=q[0]){kdRun();kdT.bad=false}
     const it=RUN.items[0],bad=kdT.bad;
     ask=(bad?vidAt(it):"")+`<h3>${q[1]}</h3>`+(it.t=="mcq"?`<div class="kop">${[...q[2]].map(l=>`<button data-kd="opt" data-l="${l}" class="${bad&&RUN.sel==l?"no":""}">${esc(kdTx(it.o[l]))}</button>`).join("")}</div>`
-      :`<div class="knm">${["elektron","proton","neytron"].map((n,i)=>`<label>${n}<input id="kn${i}" inputmode="numeric" maxlength="3" autocomplete="off" class="${bad?(kdT.per[i]?"ok":"no"):""}" value="${esc(RUN.vals[i]||"")}"></label>`).join("")}</div><button class="kgo" data-kd="nums">Qulfni ochish</button>`)}
-  document.getElementById("app").innerHTML=`<div class="kwrap"><div class="kbar"><button data-kd="home" aria-label="Orqaga">‹</button><b>Yo'qolgan kundalik</b><span class="kdots" aria-label="${s.k} / ${p.q.length}">${p.q.map((_,i)=>`<i class="${i<s.k?"f":""}"></i>`).join("")}</span></div>${kdScene(s.p,s.k,kdT.nw)}<div class="krd"><div class="kpg"><h2>${p.t}</h2><div class="dt">1-bob, ${s.p+1}-sahifa</div>${kdText(p,s.k,true).join("")}</div></div><div class="kask">${ask}</div></div>`;
+      :`<div class="knm">${["elektron","proton","neytron"].map((n,i)=>`<label>${n}<input id="kn${i}" inputmode="numeric" maxlength="3" autocomplete="off" class="${bad?(kdT.per[i]?"ok":"no"):""}" value="${esc(RUN.vals[i]||"")}"></label>`).join("")}</div><button class="kgo" data-kd="nums">${s.k?"Sandiqni ochish":"Qulfni ochish"}</button>`)}
+  document.getElementById("app").innerHTML=`<div class="kwrap"><div class="kbar"><button data-kd="home" aria-label="Orqaga">‹</button><b>Yo'qolgan kundalik</b><span class="kdots" aria-label="${s.k} / ${p.q.length}">${p.q.map((_,i)=>`<i class="${i<s.k?"f":""}"></i>`).join("")}</span></div>${kdScene(s.p,s.k,kdT.nw)}<div class="krd"><div class="kpg"><h2>${p.t}</h2><div class="dt">1-bob, ${s.p+1}-sahifa</div>${kdText(p,s.k,true).join("")}</div></div><div class="kask"><div class="${s.p==1&&kdT.nw==0?"kwt":""}">${ask}</div></div></div>`;
   // ochilayotgan so'z pastki oyna ostida qolib ketmasin
   const f=document.querySelector(".kbl.now")||document.querySelector(".kbl.new"),sc=document.getElementById("screen"),box=sc&&sc.scrollHeight>sc.clientHeight&&getComputedStyle(sc).overflowY=="auto"?sc:null;
   if(f){const sB=document.querySelector(".ksc").getBoundingClientRect(),top=document.querySelector(".kbar").getBoundingClientRect().bottom+sB.height,bot=document.querySelector(".kask").getBoundingClientRect().top,y=f.getBoundingClientRect();(box||window).scrollBy(0,(y.top+y.bottom)/2-(top+bot)/2)}
@@ -1674,7 +1675,7 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
 // Kitoblar ro'yxati: internet sekin bo'lsa yoki eskirgan nusxa kelsa ham «Kitobni ochish» va hamma kitoblar joyida qoladi
-const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 34, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "admin"};
+const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 35, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "admin"};
 function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
   if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
   let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
