@@ -229,8 +229,11 @@ nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;heig
 #snow{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 #snow i.fx{opacity:.5;text-shadow:none;filter:saturate(.85);animation-name:nyfox}
 @keyframes nyfox{0%{transform:translateY(0) scale(.35)}22%{transform:translateY(105vh) rotate(200deg) scale(.35)}22.01%,100%{transform:translateY(110vh) scale(.35);opacity:0}}
-#snow i{position:absolute;top:-12px;color:#FF7EB6;text-shadow:0 0 2px #fff,0 0 6px rgba(255,105,180,.75);animation:nyfall linear infinite}
-@keyframes nyfall{to{transform:translateY(105vh) rotate(360deg)}}
+#snow i{position:absolute;top:-12px;animation:nyfall linear infinite;font-style:normal}
+#snow b{display:block;border-radius:50%;background:#fff;box-shadow:0 0 0 .6px rgba(96,130,196,.5),0 0 5px 1px rgba(120,158,230,.45);animation:nytit ease-in-out infinite alternate}
+#snow svg{display:block;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 .8px rgba(60,96,170,.95)) drop-shadow(0 0 2px rgba(96,136,214,.5));animation:nytit ease-in-out infinite alternate}
+@keyframes nytit{0%{transform:translate(-1.5px,0) rotate(-14deg) scale(.88);opacity:.6}35%{transform:translate(1.5px,.8px) rotate(8deg) scale(1.05);opacity:1}65%{transform:translate(-1px,-.8px) rotate(-6deg) scale(.95);opacity:.8}100%{transform:translate(1.5px,0) rotate(14deg) scale(1.1);opacity:1}}
+@keyframes nyfall{25%{transform:translate(10px,26vh)}50%{transform:translate(-6px,52vh)}75%{transform:translate(12px,79vh)}to{transform:translate(0,105vh)}}
 .nypop{position:fixed;inset:0;z-index:50;background:rgba(5,15,40,.72);display:flex;align-items:center;justify-content:center;padding:24px}
 .nypop .box{background:linear-gradient(160deg,#0B3D2E,#14664A);color:#fff;border-radius:24px;padding:26px 22px;text-align:center;max-width:340px;width:100%;animation:nyin .4s ease}
 .nypop .big{font-size:70px;line-height:1}.nypop h2{margin:10px 0 6px;font-size:26px}.nypop p{margin:0 0 18px;opacity:.92}
@@ -344,7 +347,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>var APP_BUILD=39;</script>
+<script>var APP_BUILD=40;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -496,7 +499,7 @@ function render(){kbClose();fbSize();setTimeout(fbSize,0);setTimeout(calcBtn,0);
     else if(API&&!S.token&&S.lc&&ob.step==0&&Date.now()-S.lc.at<30*6e4){ob.code=S.lc.code;ob.link=S.lc.link;ob.step="wait";startPoll()}
     return onboarding();}
   const v=view.name;
-  document.body.classList.toggle("calm",v=="kd"||v=="kdin");kdMus(v=="kd");
+  document.body.classList.toggle("calm",v=="kd");kdMus(v=="kd");
   if(v=="home") home();else if(v=="kdin") kdHome();else if(v=="kd") kdPage();else if(v=="hub"||v=="books") home0(v);else if(v=="sec") secView();else if(v=="book") bookView();else if(v=="quiz") quiz();else if(v=="result") result();
   else if(v=="bat") battle();else if(v=="batplay") batPlay();else if(v=="stu") stuView();else if(v=="errst") errStat();else if(v=="ustat") ustView();
   else if(v=="read") readerView();else if(fxRoute(v)){}else if(v=="rank") rank();else if(v=="gift") gifts();else if(v=="teach") teach();else if(v=="me") profile();else if(v=="cert") certView();
@@ -565,7 +568,7 @@ function onboarding(){
 
 function isNY(){const d=new Date(),m=d.getMonth(),x=d.getDate();return (m==11&&x>=15)||(m==0&&x<=14)}
 function nyYear(){const d=new Date();return d.getMonth()==11?d.getFullYear()+1:d.getFullYear()}
-function nySnow(){if(!isNY()||document.getElementById('snow'))return;const s=document.createElement('div');s.id='snow';let h='';for(let i=0;i<26;i++){const sz=8+Math.random()*10;h+=`<i style="left:${Math.random()*100}%;font-size:${sz}px;opacity:${.5+Math.random()*.5};animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*14}s">${['♥','❤','♡','❄'][Math.floor(Math.random()*4)]}</i>`}h+=`<i class="fx" style="left:${10+Math.random()*80}%;font-size:8px;animation-duration:60s;animation-delay:${-Math.random()*60}s">🦊</i>`;s.innerHTML=h;(document.getElementById('screen')||document.body).appendChild(s)}
+function nySnow(){if(!isNY()||document.getElementById('snow'))return;const s=document.createElement('div');s.id='snow';let h='';for(let i=0;i<46;i++){const cr=i%4==0,sz=cr?9+Math.random()*4:2.5+Math.random()*3,tt=`animation-duration:${(.35+Math.random()*.5).toFixed(2)}s;animation-delay:${(-Math.random()).toFixed(2)}s`;h+=`<i style="left:${Math.random()*100}%;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*18}s">${cr?`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" style="${tt}"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 3.5l3 3 3-3M9 20.5l3-3 3 3"/></svg>`:`<b style="width:${sz}px;height:${sz}px;${tt}"></b>`}</i>`}h+=`<i class="fx" style="left:${10+Math.random()*80}%;font-size:8px;animation-duration:60s;animation-delay:${-Math.random()*60}s">🦊</i>`;s.innerHTML=h;(document.getElementById('screen')||document.body).appendChild(s)}
 function nyCard(){if(!isNY())return '';const y=nyYear();const pre=new Date().getMonth()==11;return `<div class="nycard"><div class="txt"><span class="yr">${y}</span><h3>${pre?'Yangi yil yaqinlashmoqda!':'Yangi yil muborak!'}</h3><p>${pre?`${y}-yilni yangi bilimlar va ko'p MenCoin bilan kutib oling!`:`${y}-yil sizga omad, bilim va yuqori natijalar olib kelsin!`}</p></div><div class="tree">🎄</div><div class="garland">${'<i></i>'.repeat(12)}</div></div>`}
 function nyPop(){if(!isNY()||!S.user)return;const k='ny'+nyYear();if(S[k])return;S[k]=1;save();const d=document.createElement('div');d.className='nypop';d.innerHTML=`<div class="box"><div class="big">🎄</div><h2>${new Date().getMonth()==11?'Yangi yil yaqin!':'Yangi yil muborak!'}</h2><p>${esc(S.user.first)}, ${nyYear()}-yil sizga yangi bilimlar, ilhom va yuqori natijalar olib kelsin! ✨</p><button class="btn" id="nyok" style="background:#FFD452;color:#3A2800">Rahmat! 🎉</button></div>`;document.body.appendChild(d);d.querySelector('#nyok').onclick=()=>d.remove();d.onclick=e=>{if(e.target==d)d.remove()}}
 let kdSeen=false; // ilova har ochilganda avval kundalik muqovasi chiqadi, keyin odatdagi bosh sahifa
@@ -1766,7 +1769,7 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
 // Kitoblar ro'yxati: internet sekin bo'lsa yoki eskirgan nusxa kelsa ham «Kitobni ochish» va hamma kitoblar joyida qoladi
-const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 39, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "admin"};
+const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 40, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "all"};
 function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
   if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
   let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
