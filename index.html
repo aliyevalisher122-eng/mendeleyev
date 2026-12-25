@@ -221,7 +221,8 @@ h2.sec{font-size:18px;margin:18px 2px 10px}
 .secrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px;color:var(--ink)}
 .ring{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.links a{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:800;font-size:14px;border-radius:12px;padding:11px 10px;min-height:44px}
+.links a,.links button{flex:1 1 140px;border:0;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none;font-weight:800;font-size:14px;border-radius:12px;padding:11px 10px;min-height:44px}
+.vidw{position:fixed;inset:0;z-index:60;background:#000;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.vidw .vt{display:flex;align-items:center;gap:10px;padding:10px 14px}.vidw .vt b{flex:1;min-width:0;font-size:16px;line-height:1.3}.vidw .vf{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.vidw .vf>div{width:min(100%,calc((100vh - 130px)*16/9));aspect-ratio:16/9}.vidw iframe{width:100%;height:100%;border:0;display:block}.vidw a{color:#9CC8FF;text-align:center;padding:12px;font-weight:700;font-size:14px}.rdb.vid{background:#E5251F}
 .lk-v{background:#E3F2FD;color:#0B5CAD}.lk-s{background:#F3E8FF;color:#6B21A8}
 .modes{display:grid;gap:8px;margin-top:12px}
 .back{background:none;border:0;color:#fff;padding:6px 8px 6px 0;font-weight:800;display:flex;align-items:center;gap:4px;min-height:44px}
@@ -282,7 +283,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 <dialog id="dlg"><p id="dlgt" style="margin-top:0;font-weight:700"></p><div class="row"><button class="btn ghost" id="dlgn">Yo'q</button><button class="btn" id="dlgy" style="background:var(--bad)">Ha</button></div></dialog>
 
-<script>var APP_BUILD=29;</script>
+<script>var APP_BUILD=30;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -409,7 +410,7 @@ function navParent(v){
     case "batplay":return {name:"bat"};
     default:return {name:"home"}}
 }
-function navOverlay(){const d=$('#dlg');if(d&&d.open)return ()=>d.close();if(CALC.open)return calcClose;if(PT.open)return ptClose;const p=[...document.querySelectorAll('.nypop')].pop();if(p)return ()=>p.remove();return null}
+function navOverlay(){const d=$('#dlg');if(d&&d.open)return ()=>d.close();if(document.getElementById('vidw'))return vidClose;if(CALC.open)return calcClose;if(PT.open)return ptClose;const p=[...document.querySelectorAll('.nypop')].pop();if(p)return ()=>p.remove();return null}
 function navDepth(){let n=0;if(!S.user)return 0;for(let v=view;(v=navParent(v))&&n<9;)n++;if(view.name=="bat"&&BT.form)n++;return n+(navOverlay()?1:0)}
 function navSync(){if(window.PV||navSkip)return;const d=navDepth();
   if(d==0&&navN>0){navSkip=true;history.go(-navN)}
@@ -531,13 +532,24 @@ function bookView(){
   if(t.solved==t.n&&t.n) h+=`<div class="card" style="text-align:center"><b>Kitob tugatildi! 🎉</b><div class="mut small">Keyingi kitobda MenCoinlaringiz qo'shilib boradi.</div></div>`;
   shell(esc(b.part),esc(b.subtitle),h,{back:true,tab:"home"});
 }
+// ---------- Video darslar: YouTube oynasi ilovaning o'zida ----------
+// books.json: vids = {Telegram xabar raqami: YouTube ID}, secv = {bo'lim: YouTube ID}
+function secVid(sec){const c=window.__cfg||{};const m=/\/(\d+)\/?$/.exec(sec.video||"");const v=(c.secv||{})[sec.id]||(m&&(c.vids||{})[m[1]]);return /^[\w-]{11}$/.test(v||"")?v:null}
+function pageVids(bid,p){const b=BOOKS.find(x=>x.id==bid),L=BKL[bid];if(!b||!L)return [];const seen={};return b.sections.filter(s=>{const r=(L.secs||{})[s.id],v=secVid(s);if(!v||!r||p<r[0]||p>r[1]||seen[v])return false;return seen[v]=1})}
+function vidClose(){const w=document.getElementById("vidw");if(w)w.remove()}
+function vidOpen(id,title){vidClose();if(!navigator.onLine){toastX("<b>Internet yo'q</b><span>Video ko'rish uchun internet kerak</span>");return}
+  const d=document.createElement("div");d.id="vidw";d.className="vidw";d.innerHTML=`<div class="vt"><b>${esc(title||"Video dars")}</b><button class="rdb" data-vidx="1" aria-label="Yopish">✕</button></div><div class="vf"><div><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="Video dars" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div><a href="https://youtu.be/${id}" target="_blank" rel="noopener">Ochilmasa, YouTube'da ko'ring ↗</a>`;document.body.appendChild(d)}
+setInterval(()=>{if(document.getElementById("vidw"))lastIn=Date.now()},30000);
+document.addEventListener("click",e=>{if(e.target.closest("[data-vidx]")){vidClose();return}
+  const t=e.target.closest("[data-vid]");if(t){vidOpen(t.dataset.vid,t.dataset.vt);return}
+  if(e.target.closest("[data-vidp]")){const v=pageVids(view.book,view.page);if(v.length==1)vidOpen(secVid(v[0]),v[0].title);else if(v.length)rdSheet("Video darslar",v.map(s=>`<button class="rdrow" data-y="" data-vid="${secVid(s)}" data-vt="${esc(s.title)}"><span class="sp">▶ ${esc(s.title)}</span></button>`).join(""))}});
 function secView(){
   const sec=findSec(view.sec),st=secStats(sec);
   const unanswered=sec.items.filter(i=>!(S.ans[sec.id]||{})[i.id]).length;
   const wrong=sec.items.filter(i=>{const r=(S.ans[sec.id]||{})[i.id];return r&&!r.solved}).length;
   let h=`<div class="card"><div class="row"><div class="sp"><div class="small mut">O'zlashtirish</div><b style="font-size:28px">${st.pct}%</b></div><div style="text-align:right"><div class="small mut">MenCoin</div><b style="font-size:28px">${fmtC(st.coins)}</b><div class="small mut">maks. ${st.max}</div></div></div><div class="bar" style="margin-top:10px"><b style="width:${st.pct}%"></b></div>
   <div class="small mut" style="margin-top:10px">${st.solved} ta to'g'ri · ${wrong} ta xato · ${unanswered} ta ishlanmagan</div>
-  ${(sec.video||sec.sinov)?`<div class="links">${sec.video?`<a class="lk-v" href="${esc(sec.video)}" target="_blank" rel="noopener">▶ Video dars</a>`:''}${sec.sinov?`<a class="lk-s" href="${esc(sec.sinov)}" target="_blank" rel="noopener">✎ Sinov test</a>`:''}</div>`:''}
+  ${(secVid(sec)||sec.video||sec.sinov)?`<div class="links">${secVid(sec)?`<button class="lk-v" data-vid="${secVid(sec)}" data-vt="${esc(sec.title)}">▶ Video dars</button>`:sec.video?`<a class="lk-v" href="${esc(sec.video)}" target="_blank" rel="noopener">▶ Video dars</a>`:''}${sec.sinov?`<a class="lk-s" href="${esc(sec.sinov)}" target="_blank" rel="noopener">✎ Sinov test</a>`:''}</div>`:''}
   <div class="modes">${unanswered?`<button class="btn gold" data-run="new">${unanswered==sec.items.length?'Boshlash':'Davom ettirish'} · ${Math.min(10,unanswered)} ta savol</button>`:''}
   ${wrong?`<button class="btn" data-run="wrong">Xatolarni qayta ishlash · ${Math.min(10,wrong)} ta</button>`:''}
   <button class="btn ghost" data-run="all">Tasodifiy 10 ta savol</button></div></div>
@@ -1086,7 +1098,7 @@ async function readerView(){
   const here=(L.byPage[p]||[]);const pos=here.filter(([k,v])=>v.length>1),loose=here.filter(([k,v])=>v.length==1);
   const tot=Object.keys(L.loc).length,done=Object.keys(L.loc).filter(k=>rdState(k)=="ok").length;
   const marks=pos.map(([k,v])=>{const st=rdState(k);const it=batItem(k);return `<button class="mk ${st}" data-y="q" data-k="${k}" style="left:max(0px,calc(${v[1].toFixed(4)} * (100% - 36px) - 4px));top:calc(${((v[2]+v[3]/2)*100).toFixed(2)}% - 16px)" aria-label="Savol ${it?it.n:''}">${st=="ok"?"✓":st=="bad"?"↻":"✎"}</button>`}).join('');
-  app.innerHTML=`<div class="rd"><div class="rdtop"><button class="rdb" data-y="close" aria-label="Yopish">‹</button><div class="sp" style="min-width:0"><b>${esc(b.part)}</b><div class="small" style="opacity:.75">✓ ${done} / ${tot} savol</div></div><button class="rdb" data-y="zm" aria-label="Kattalashtirish">${RD.zoom>1?"⊖":"⊕"}</button><button class="rdb" data-y="toc" aria-label="Mundarija">☰</button></div>
+  app.innerHTML=`<div class="rd"><div class="rdtop"><button class="rdb" data-y="close" aria-label="Yopish">‹</button><div class="sp" style="min-width:0"><b>${esc(b.part)}</b><div class="small" style="opacity:.75">✓ ${done} / ${tot} savol</div></div>${pageVids(bid,p).length?`<button class="rdb vid" data-vidp="1" aria-label="Video dars">▶</button>`:''}<button class="rdb" data-y="zm" aria-label="Kattalashtirish">${RD.zoom>1?"⊖":"⊕"}</button><button class="rdb" data-y="toc" aria-label="Mundarija">☰</button></div>
    <div class="rdpage" id="rdpage"><div class="rdin" style="width:${RD.zoom*100}%"><img id="rdimg" src="pages/${bid}/${p}.webp?v=${b.pg}" alt="${p}-bet" draggable="false">${marks}</div></div>
    ${!S.fl.rdh?`<div class="rdhint"><b style="font-size:16px">📖 Kitobda qanday ishlanadi?</b><div class="row"><i class="mk">✎</i><span><b>Sariq</b> — hali ishlanmagan savol. Bosing — savol ochiladi.</span></div><div class="row"><i class="mk ok">✓</i><span><b>Yashil</b> — to'g'ri ishlangan.</span></div><div class="row"><i class="mk bad">↻</i><span><b>Qizil</b> — xato. Bosib, qayta ishlang.</span></div><div class="small" style="color:#5B6684">Betlarni barmoq bilan chapga-o'ngga suring.</div><button class="btn gold" data-y="hint" style="margin-top:10px">Tushunarli</button></div>`:''}
    ${loose.length?`<button class="rdloose" data-y="loose">✎ Bu betdagi yana ${loose.length} ta savolni ishlash</button>`:''}
@@ -1513,7 +1525,7 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
 // Kitoblar ro'yxati: internet sekin bo'lsa yoki eskirgan nusxa kelsa ham «Kitobni ochish» va hamma kitoblar joyida qoladi
-const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 29, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11};
+const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 30, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11};
 function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
   if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
   let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
