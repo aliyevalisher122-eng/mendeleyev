@@ -187,6 +187,14 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 .rdtop,.rdbot{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#13245A;flex:none}.rdtop b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rdb{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:12px;min-width:40px;height:40px;font:inherit;font-size:20px;font-weight:800}.rdb:disabled{opacity:.3}
 .rdbot input{flex:1;accent-color:#FFD25A}.rdpn{font-size:13px;min-width:62px;text-align:center}
+#qrs{position:absolute;left:36px;top:0;width:calc(100% - 36px);height:100%;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round;z-index:1}
+.qfab{position:absolute;right:14px;bottom:128px;z-index:3;width:56px;height:56px;border-radius:50%;border:3px solid #fff;background:#1D4ED8;font-size:24px;line-height:1;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.rd.qon .qfab,.rd.qon .rdloose,.rd.qon .rdhint{display:none}.rd.qon .rdpage{touch-action:none;cursor:crosshair}.rd.qon .mk{pointer-events:none;opacity:.35;animation:none}
+.qrb{flex:none;background:#fff;color:#15181F}.rd.qon .qrb{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;padding:6px 8px;box-shadow:0 -4px 14px rgba(0,0,0,.25);z-index:2}.qrb div{display:flex;align-items:center;gap:4px}.qrb i{width:1px;height:26px;background:#D5DAE6;margin:0 3px}
+.qrb button{border:0;background:#EEF1F8;color:#15181F;border-radius:12px;min-width:44px;height:42px;font:inherit;font-weight:800;font-size:15px;padding:0 10px}.qrb button:disabled{opacity:.35}.qrb button.on{background:#13245A;color:#fff}
+.qrb .qc{min-width:36px;width:36px;padding:0;background:none;display:grid;place-items:center}.qrb .qc:before{content:"";width:26px;height:26px;border-radius:9px;background:var(--c)}.qrb .qc.on{background:#fff;box-shadow:inset 0 0 0 3px #13245A}
+.qrb .qw{min-width:34px;width:34px;padding:0 7px}.qrb .qw u{display:block;background:currentColor;border-radius:9px}.qrb .qok{background:#16803C;color:#fff}
+@media(min-width:900px){.qfab{width:72px;height:72px;font-size:32px;right:28px}.qrb button{height:54px;font-size:18px;min-width:58px}.qrb .qc{width:54px;min-width:54px}.qrb .qc:before{width:38px;height:38px;border-radius:12px}.qrb .qw{width:52px;min-width:52px}}
 .rdzz{display:flex;align-items:center;flex:none;background:rgba(255,255,255,.12);border-radius:12px}.rdzz .rdb{background:none}.rdzl{border:0;background:none;color:#fff;font:inherit;font-weight:800;font-size:14px;min-width:46px;height:40px;padding:0;font-variant-numeric:tabular-nums}
 .rdpage{flex:1;touch-action:pan-x pan-y;overflow:auto;-webkit-overflow-scrolling:touch;transition:transform .15s,opacity .15s}.rdpage.outl{transform:translateX(-40%);opacity:0}.rdpage.outr{transform:translateX(40%);opacity:0}.rdpage.inr{animation:rdin1 .22s}.rdpage.inl{animation:rdin2 .22s}@keyframes rdin1{from{transform:translateX(30%);opacity:0}}@keyframes rdin2{from{transform:translateX(-30%);opacity:0}}
 .rdin{position:relative;margin:0 auto;max-width:none;padding-left:36px;box-sizing:border-box;background:#fff}.rdin img{display:block;width:100%;height:auto;background:#fff;user-select:none;-webkit-user-select:none}
@@ -483,7 +491,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kwrap,.kcv{min-height:100vh}.kcb,.krd,.kask{padding-left:var(--gut);padding-right:var(--gut)}.kban{max-width:760px}
 }
 </style>
-<script>var APP_BUILD=79;</script>
+<script>var APP_BUILD=80;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1690,16 +1698,17 @@ async function readerView(){
   const tot=Object.keys(L.loc).length,done=Object.keys(L.loc).filter(k=>rdState(k)=="ok").length;
   const marks=pos.map(([k,v])=>{const st=rdState(k);const it=batItem(k);return `<button class="mk ${st}" data-y="q" data-k="${k}" style="left:max(0px,calc(${v[1].toFixed(4)} * (100% - 36px) - 4px));top:calc(${((v[2]+v[3]/2)*100).toFixed(2)}% - 16px)" aria-label="Savol ${it?it.n:''}">${st=="ok"?"✓":st=="bad"?"↻":"✎"}</button>`}).join('');
   app.innerHTML=`<div class="rd"><div class="rdtop"><button class="rdb" data-y="close" aria-label="Yopish">‹</button><div class="sp" style="min-width:0"><b>${esc(b.part)}</b><div class="small" style="opacity:.75">✓ ${done} / ${tot} savol</div></div>${pageVids(bid,p).length?`<button class="rdb vid" data-vidp="1" aria-label="Video dars">▶</button>`:''}<div class="rdzz"><button class="rdb" data-y="zo" aria-label="Kichiklashtirish">−</button><button class="rdzl" id="rdz" data-y="zf" aria-label="Asl o'lcham">${Math.round(RD.zoom*100)}%</button><button class="rdb" data-y="zi" aria-label="Kattalashtirish">+</button></div><button class="rdb" data-y="toc" aria-label="Mundarija">☰</button></div>
-   <div class="rdpage" id="rdpage"><div class="rdin" style="width:${RD.zoom*100}%"><img id="rdimg" src="${rdSrc(bid,p,b.pg)}" alt="${p}-bet" draggable="false">${marks}</div></div>
+   <div class="rdpage" id="rdpage"><div class="rdin" style="width:${RD.zoom*100}%"><img id="rdimg" src="${rdSrc(bid,p,b.pg)}" alt="${p}-bet" draggable="false"><svg id="qrs" viewBox="0 0 1000 1414.9" preserveAspectRatio="none" aria-hidden="true"></svg>${marks}</div></div>
+   <button class="qfab" data-qr="on" aria-label="Betga yozish">✏️</button>
    ${!S.fl.rdh?`<div class="rdhint"><b style="font-size:16px">📖 Kitobda qanday ishlanadi?</b><div class="row"><i class="mk">✎</i><span><b>Sariq</b> — hali ishlanmagan savol. Bosing — savol ochiladi.</span></div><div class="row"><i class="mk ok">✓</i><span><b>Yashil</b> — to'g'ri ishlangan.</span></div><div class="row"><i class="mk bad">↻</i><span><b>Qizil</b> — xato. Bosib, qayta ishlang.</span></div><div class="small" style="color:#5B6684">Betlarni barmoq bilan chapga-o'ngga suring.</div><button class="btn gold" data-y="hint" style="margin-top:10px">Tushunarli</button></div>`:''}
    ${loose.length?`<button class="rdloose" data-y="loose">✎ Bu betdagi yana ${loose.length} ta savolni ishlash</button>`:''}
-   <div class="rdbot"><button class="rdb" data-y="prev" ${p<=1?'disabled':''}>‹</button><input type="range" id="rdsl" min="1" max="${N}" value="${p}"><span class="rdpn"><b>${p}</b>/${N}</span><button class="rdb" data-y="next" ${p>=N?'disabled':''}>›</button></div></div>`;
+   <div class="qrb" id="qrb"></div><div class="rdbot"><button class="rdb" data-y="prev" ${p<=1?'disabled':''}>‹</button><input type="range" id="rdsl" min="1" max="${N}" value="${p}"><span class="rdpn"><b>${p}</b>/${N}</span><button class="rdb" data-y="next" ${p>=N?'disabled':''}>›</button></div></div>`;
   [p+1,p-1,p+2].forEach(n=>{if(n>=1&&n<=N){const i=new Image();i.src=rdSrc(bid,n,b.pg)}});
-  if(RD.zoom<rdMin())rdZoom(rdMin());rdSharp();
+  if(RD.zoom<rdMin())rdZoom(rdMin());rdSharp();qrBar();qrLoad();
   const sl=document.getElementById('rdsl');sl.oninput=()=>{document.querySelector('.rdpn b').textContent=sl.value};sl.onchange=()=>{view.page=+sl.value;readerView()};
   // barmoq bilan varoqlash
   const pg=document.getElementById('rdpage');let x0=null,y0=0,t0=0;
-  pg.addEventListener('touchstart',e=>{if(e.touches.length!=1||pg.scrollWidth>pg.clientWidth+4){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+  pg.addEventListener('touchstart',e=>{if(QR.on||e.touches.length!=1||pg.scrollWidth>pg.clientWidth+4){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   pg.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-t0<700)rdFlip(dx<0?1:-1)},{passive:true});
   // ikki barmoq bilan kattalashtirish; kompyuterda Ctrl + g'ildirak, sichqoncha bilan surish
   let P=null,D=null,moved=0;const two=e=>{const a=e.touches[0],b=e.touches[1];return[Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2]};
@@ -1707,10 +1716,50 @@ async function readerView(){
   pg.addEventListener('touchmove',e=>{if(!P||e.touches.length<2)return;if(e.cancelable)e.preventDefault();P.t=two(e);if(P.f)return;P.f=requestAnimationFrame(()=>{if(!P)return;const t=P.t;P.f=0;pg.scrollLeft-=t[1]-P.x;pg.scrollTop-=t[2]-P.y;P.x=t[1];P.y=t[2];rdZoom(P.z*t[0]/P.d,t[1],t[2])})},{passive:false});
   ['touchend','touchcancel'].forEach(k=>pg.addEventListener(k,e=>{if(e.touches.length<2)P=null}));
   pg.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();rdZoom(RD.zoom*Math.exp(-e.deltaY*.0025),e.clientX,e.clientY)},{passive:false});
-  pg.addEventListener('pointerdown',e=>{moved=0;if(e.pointerType=="mouse"&&!e.button)D=[e.clientX,e.clientY]});
+  pg.addEventListener('pointerdown',e=>{moved=0;if(e.pointerType=="mouse"&&!e.button&&!QR.on)D=[e.clientX,e.clientY]});
   pg.addEventListener('pointermove',e=>{if(!D||e.pointerType!="mouse")return;if(!(e.buttons&1)){D=null;return}const x=e.clientX-D[0],y=e.clientY-D[1];moved+=Math.abs(x)+Math.abs(y);pg.scrollLeft-=x;pg.scrollTop-=y;D=[e.clientX,e.clientY]});
-  pg.addEventListener('pointerup',()=>{D=null});pg.addEventListener('click',e=>{if(moved>12){e.stopPropagation();e.preventDefault()}moved=0},true);
+  pg.addEventListener('pointerup',()=>{D=null});pg.addEventListener('click',e=>{if(moved>12){e.stopPropagation();e.preventDefault()}moved=0},true);qrBind(pg);
 }
+// ---------- Kitob ustida qoralama: chiziqlar SVG, har bet alohida, qurilma xotirasida (IndexedDB) ----------
+// Chiziq: {c:rang, w:qalinlik, p:[x,y,...]}; birlik: bet kengligi = 1000
+const QC=["#D92B2B","#16A34A","#EAB308","#15181F","#1D4ED8","#9333EA"],QN=["Qizil","Yashil","Sariq","Qora","Ko'k","Binafsha"],QW=[2,3.4,7];
+let QR={on:false,er:false,c:0,w:1,k:"",s:[],H:{},pen:0,mem:{}};try{Object.assign(QR,JSON.parse(localStorage.getItem("qrp")||"{}"))}catch(e){}
+const qrUid=()=>((S.user&&S.user.first||"")+" "+(S.user&&S.user.last||"")).trim().toLowerCase(),qrKey=(b,p)=>`${qrUid()}|${b}|${p}`;
+let qrDbp=null;const qrDb=()=>qrDbp=qrDbp||new Promise((ok,no)=>{const q=indexedDB.open("mk_qoralama",1);q.onupgradeneeded=()=>q.result.createObjectStore("p");q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const qrTx=async(m,f)=>{const d=await qrDb();return new Promise((ok,no)=>{const t=d.transaction("p",m),q=f(t.objectStore("p"));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})};
+async function qrGet(k){if(QR.mem[k])return QR.mem[k];let v=null;try{v=await qrTx("readonly",s=>s.get(k))}catch(e){}return QR.mem[k]=QR.mem[k]||v&&v.s||[]}
+let qrErr=0;function qrPut(){const k=QR.k,s=QR.s;QR.mem[k]=s;qrTx("readwrite",o=>s.length?o.put({s,t:Date.now()},k):o.delete(k)).catch(()=>{if(!qrErr++)toastX("<b>Qoralama saqlanmadi</b><span>Telefon xotirasi to'lgan bo'lishi mumkin</span>")})}
+function qrD(p){let d=`M${p[0]} ${p[1]}`;if(p.length<5)return d+`L${p[2]==null?p[0]+.1:p[2]} ${p[3]==null?p[1]:p[3]}`;for(let i=2;i<p.length-2;i+=2)d+=`Q${p[i]} ${p[i+1]} ${((p[i]+p[i+2])/2).toFixed(1)} ${((p[i+1]+p[i+3])/2).toFixed(1)}`;return d+`L${p[p.length-2]} ${p[p.length-1]}`}
+const qrP=s=>`<path d="${qrD(s.p)}" stroke="${QC[s.c]||QC[0]}" stroke-width="${s.w}"/>`;
+function qrDraw(){const v=document.getElementById("qrs");if(v)v.innerHTML=QR.s.map(qrP).join("");qrBar()}
+async function qrLoad(){const k=qrKey(view.book,view.page);QR.k=k;QR.s=[];const s=await qrGet(k);if(QR.k!=k||view.name!="read")return;QR.s=s;qrDraw()}
+function qrSet(s){const h=QR.H[QR.k]=QR.H[QR.k]||{u:[],r:[]};h.u.push(QR.s);if(h.u.length>80)h.u.shift();h.r=[];QR.s=s;qrPut()}
+function qrBar(){const b=document.getElementById("qrb"),g=document.querySelector(".rd");if(!b||!g)return;g.classList.toggle("qon",QR.on);if(!QR.on){b.innerHTML="";return}const h=QR.H[QR.k]||{u:[],r:[]};
+  b.innerHTML=`<div>${QC.map((c,i)=>`<button data-qr="c${i}" class="qc ${!QR.er&&QR.c==i?"on":""}" style="--c:${c}" aria-label="${QN[i]}"></button>`).join("")}<i></i>${QW.map((w,i)=>`<button data-qr="w${i}" class="qw ${QR.w==i?"on":""}" aria-label="Qalinlik ${i+1}"><u style="height:${[2,4,8][i]}px"></u></button>`).join("")}</div>
+  <div><button data-qr="er" class="${QR.er?"on":""}">O'chirg'ich</button><button data-qr="un" ${h.u.length?"":"disabled"} aria-label="Orqaga qaytarish">↶</button><button data-qr="re" ${h.r.length?"":"disabled"} aria-label="Oldinga qaytarish">↷</button><button data-qr="cl" ${QR.s.length?"":"disabled"} aria-label="Betdagi hamma yozuvni o'chirish">🗑</button><button data-qr="ok" class="qok">Tayyor</button></div>`}
+function qrTool(a){const h=QR.H[QR.k]=QR.H[QR.k]||{u:[],r:[]};
+  if(a=="on"){QR.on=true;QR.er=false;if(!S.fl.qrh){S.fl.qrh=1;save();toastX("<b>✏️ Betga yozing</b><span>Bir barmoq yozadi, ikki barmoq suradi va kattalashtiradi</span>")}}
+  else if(a=="ok")QR.on=false;else if(a=="er")QR.er=!QR.er;
+  else if(a[0]=="c"&&a!="cl"){QR.c=+a[1];QR.er=false}else if(a[0]=="w"){QR.w=+a[1];QR.er=false}
+  else if(a=="cl")qrSet([]);
+  else if(a=="un"&&h.u.length){h.r.push(QR.s);QR.s=h.u.pop();qrPut()}else if(a=="re"&&h.r.length){h.u.push(QR.s);QR.s=h.r.pop();qrPut()}
+  try{localStorage.setItem("qrp",JSON.stringify({c:QR.c,w:QR.w}))}catch(e){}qrDraw()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-qr]");if(t&&!t.disabled)qrTool(t.dataset.qr)});
+// chiziq o'chirg'ichga tegdimi
+function qrHit(s,x,y,R){const p=s.p,r=R+s.w/2;for(let i=0;i<p.length;i+=2){const a=p[i],b=p[i+1],c=p[i+2]==null?a:p[i+2],d=p[i+3]==null?b:p[i+3],L=(c-a)**2+(d-b)**2,t=L?Math.max(0,Math.min(1,((x-a)*(c-a)+(y-b)*(d-b))/L)):0;if(Math.hypot(x-a-t*(c-a),y-b-t*(d-b))<=r)return true}return false}
+function qrBind(pg){let A=null;const T=new Set(),v=document.getElementById("qrs");
+  const at=e=>{const b=v.getBoundingClientRect(),k=1000/b.width;return[Math.round((e.clientX-b.left)*k*10)/10,Math.round((e.clientY-b.top)*k*10)/10,k]};
+  const drop=()=>{if(!A)return;if(A.el)A.el.remove();if(A.er){QR.s=A.old;qrDraw()}A=null};
+  const rub=e=>{const[x,y,k]=at(e),n=QR.s.filter(s=>!qrHit(s,x,y,12*k));if(n.length!=QR.s.length){QR.s=n;v.innerHTML=n.map(qrP).join("")}};
+  pg.addEventListener("pointerdown",e=>{if(!QR.on||e.button>0)return;if(e.pointerType=="touch"){T.add(e.pointerId);if(T.size>1){drop();return}if(Date.now()-QR.pen<700)return}if(e.pointerType=="pen")QR.pen=Date.now();if(A)return;
+    if(!e.target.closest(".rdin"))return;try{pg.setPointerCapture(e.pointerId)}catch(x){}
+    if(QR.er||e.buttons&32){A={id:e.pointerId,er:1,old:QR.s};rub(e);return}
+    const[x,y,k]=at(e),s={c:QR.c,w:Math.round(QW[QR.w]*(innerWidth>900?1.7:1)*k*10)/10,p:[x,y]};A={id:e.pointerId,s};v.insertAdjacentHTML("beforeend",qrP(s));A.el=v.lastElementChild});
+  pg.addEventListener("pointermove",e=>{if(e.pointerType=="pen"&&A)QR.pen=Date.now();if(!A||A.id!=e.pointerId)return;const L=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const q of L.length?L:[e]){if(A.er){rub(q);continue}const[x,y,k]=at(q),p=A.s.p,n=p.length;if(Math.hypot(x-p[n-2],y-p[n-1])>1.4*k)p.push(x,y)}if(!A.er&&!A.f)A.f=requestAnimationFrame(()=>{if(A&&A.el){A.f=0;A.el.setAttribute("d",qrD(A.s.p))}})});
+  const up=e=>{T.delete(e.pointerId);if(!A||A.id!=e.pointerId)return;if(e.type=="pointercancel"){drop();return}const a=A;A=null;if(a.er){if(a.old!=QR.s){const n=QR.s;QR.s=a.old;qrSet(n)}}else qrSet(QR.s.concat(a.s));qrDraw()};
+  pg.addEventListener("pointerup",up);pg.addEventListener("pointercancel",up)}
+async function qrList(){let K=[];try{K=await qrTx("readonly",s=>s.getAllKeys())}catch(e){}const a=`${qrUid()}|${view.book}|`,P=K.filter(k=>k.startsWith(a)).map(k=>+k.slice(a.length)).sort((x,y)=>x-y);
+  rdSheet("✏️ Qoralamalarim",P.length?P.map(p=>`<button class="rdrow" data-y="goto" data-p="${p}"><span class="sp">Yozuvim bor bet</span><b>${p}-bet</b></button>`).join(""):`<p>Bu kitobda hali yozuv yo'q. Betni ochib, ✏️ tugmasini bosing.</p>`)}
 function rdFlip(d){const b=BOOKS.find(x=>x.id==view.book);const n=view.page+d;if(n<1||n>b.pg)return;const pg=document.getElementById('rdpage');if(pg){pg.classList.add(d>0?'outl':'outr');setTimeout(()=>{view.page=n;readerView().then(()=>{const q=document.getElementById('rdpage');if(q){q.classList.add(d>0?'inr':'inl');setTimeout(()=>q.classList.remove('inr','inl'),220)}})},150)}else{view.page=n;readerView()}}
 function rdOpenQ(k){const [sid]=k.split("|");const it=batItem(k);if(!it)return;RUN={mode:"book",book:view.book,page:view.page,sec:"book",secs:[sid],items:[it],i:0,res:[],coins:0,checked:false,sel:null,vals:{}};go({name:"quiz",sec:"book"})}
 function rdOrder(bid){const L=BKL[bid];if(!L)return [];if(!L.order)L.order=Object.keys(L.loc).sort((a,b)=>{const x=L.loc[a],y=L.loc[b];return x[0]-y[0]||((x.length>1&&x[1]>=.48?1:0)-(y.length>1&&y[1]>=.48?1:0))||((x.length>1?x[2]:2)-(y.length>1?y[2]:2))});return L.order}
@@ -1720,7 +1769,7 @@ function rdNext(){const bid=RUN.book,ord=rdOrder(bid),cur=RUN.secs[0]+"|"+RUN.it
 function rdSheet(title,html){const d=document.createElement('div');d.className='nypop';d.innerHTML=`<div class="box rdsheet"><div class="row"><b class="sp" style="font-size:17px">${title}</b><button class="rdx" aria-label="Yopish">✕</button></div><div class="rdlist">${html}</div></div>`;document.body.appendChild(d);d.onclick=e=>{if(e.target==d||e.target.closest('.rdx'))d.remove();const t=e.target.closest('[data-y]');if(t)d.remove()};}
 function rdToc(){const b=BOOKS.find(x=>x.id==view.book),L=BKL[view.book];if(!L)return;
   const rows=b.sections.map(s=>{const sp=L.secs[s.id];if(!sp)return '';const st=secStats(s);return `<button class="rdrow" data-y="goto" data-p="${sp[0]}"><span class="sp">${esc(s.title)}<small>${st.pct}% · ${st.att}/${st.n}</small></span><b>${sp[0]}-bet</b></button>`}).join('');
-  rdSheet("Mundarija",`<button class="rdrow" data-y="goto" data-p="1"><span class="sp">Muqova</span><b>1-bet</b></button>${S.bmax&&S.bmax[view.book]?`<button class="rdrow" data-y="goto" data-p="${S.bmax[view.book]}"><span class="sp">📍 Eng uzoq kelgan joyingiz</span><b>${S.bmax[view.book]}-bet</b></button>`:''}${rows}`)}
+  rdSheet("Mundarija",`<button class="rdrow" data-y="goto" data-p="1"><span class="sp">Muqova</span><b>1-bet</b></button><button class="rdrow" data-y="qlist"><span class="sp">✏️ Qoralamalarim</span><b>›</b></button>${S.bmax&&S.bmax[view.book]?`<button class="rdrow" data-y="goto" data-p="${S.bmax[view.book]}"><span class="sp">📍 Eng uzoq kelgan joyingiz</span><b>${S.bmax[view.book]}-bet</b></button>`:''}${rows}`)}
 function rdLoose(){const L=BKL[view.book];const here=(L.byPage[view.page]||[]).filter(([k,v])=>v.length==1);
   rdSheet(`${view.page}-betdagi savollar`,here.map(([k])=>{const it=batItem(k),st=rdState(k);return it?`<button class="rdrow" data-y="q" data-k="${k}"><i class="mk ${st}" style="position:static;flex:none">${st=="ok"?"✓":st=="bad"?"↻":"✎"}</i><span class="sp">№${it.n}. ${esc(String(it.q).replace(/<[^>]+>/g,'').slice(0,90))}</span></button>`:''}).join(''))}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-y]');if(!t||t.disabled)return;const y=t.dataset.y;
@@ -1728,7 +1777,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-y]');if(!t
   else if(y=="next")rdFlip(1);else if(y=="prev")rdFlip(-1);
   else if(y=="q")rdOpenQ(t.dataset.k);
   else if(y=="bnext")rdNext();
-  else if(y=="toc")rdToc();else if(y=="loose")rdLoose();
+  else if(y=="toc")rdToc();else if(y=="qlist")qrList();else if(y=="loose")rdLoose();
   else if(y=="goto"){view.page=+t.dataset.p;readerView()}
   else if(y=="hint"){S.fl.rdh=1;save();const h=document.querySelector(".rdhint");if(h)h.remove()}
   else if(y=="zi")rdZoom(RD.zoom*1.25);else if(y=="zo")rdZoom(RD.zoom/1.25);else if(y=="zf")rdZoom(1);
@@ -2148,7 +2197,7 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
 // Kitoblar ro'yxati: internet sekin bo'lsa yoki eskirgan nusxa kelsa ham «Kitobni ochish» va hamma kitoblar joyida qoladi
-const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 79, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "all", "prem": "all", "h2": "all", "hi": ["b7", "b8"], "ab": "2026-12-27", "pfull": 100000, "p3full": 250000, "ptill": "2027-01-31"};
+const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 80, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "all", "prem": "all", "h2": "all", "hi": ["b7", "b8"], "ab": "2026-12-27", "pfull": 100000, "p3full": 250000, "ptill": "2027-01-31"};
 function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
   if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
   let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
