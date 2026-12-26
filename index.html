@@ -74,6 +74,7 @@ body.calm #snow{display:none}
 .prl>div{display:flex;gap:12px;padding:9px 0;align-items:flex-start}.prl span{font-size:24px;width:32px;text-align:center;flex:none}.prl small{display:block;font-size:14px;color:var(--mut)}.prl em{font-style:normal;font-size:12px;font-weight:700;background:#FFF0C2;color:#6B4A00;border-radius:6px;padding:2px 7px;margin-left:8px;white-space:nowrap}
 .prs>div{padding:8px 0 12px}.prs small{display:block;font-size:14px;margin-top:4px}.prc{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:52px;margin-top:8px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:18px;font-weight:800;flex-wrap:wrap}.prc em{font-style:normal;font-size:14px;color:var(--navy);color:light-dark(#13235B,#FFD452)}
 .prg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}.prg .card{margin:0;text-align:center;display:flex;flex-direction:column}.prg .ge{font-size:42px}.gel{position:relative;display:grid;place-items:center;width:84px;height:84px;margin:2px auto 10px;border-radius:14px;background:#0B1020;color:#FFD452;border:3px solid #F5B301;font-size:34px;font-weight:800;line-height:1}.gel small{position:absolute;top:6px;left:8px;font-size:13px;font-weight:700;color:#fff}.prg .btn{margin-top:auto;padding:8px;font-size:14.5px}.prg .mut{margin-bottom:10px}
+.refm{white-space:pre-line;text-align:left;font-size:15px;line-height:1.45;background:light-dark(#E4F3E1,#17324A);color:light-dark(#14213D,#EAF0FF);border-radius:14px 14px 14px 4px;padding:12px 14px;margin-top:6px}
 .rfp{border:3px solid #F5B301;border-radius:18px;padding:16px;margin-bottom:12px;background:#13235B;color:#fff;text-align:center}.rfp>b{font-size:19px;color:#FFD452}.rfg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.rfg div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px}.rfg strong{display:block;font-size:28px;line-height:1.1}.rfg small{font-size:14.5px;font-weight:600}.rfp>small{display:block;font-size:14px;line-height:1.4;color:#C9D4F2}.rfp p{margin:10px 0 0;font-size:15px}
 .bigg{border-radius:20px;padding:18px 16px;margin-bottom:12px;background:linear-gradient(150deg,#0B1020,#1B2E72);border:3px solid #F5B301;color:#fff}.bgt{display:flex;gap:14px;align-items:center}.bgt>span{font-size:64px;line-height:1}.bgt small{font-size:14px;font-weight:700;color:#C9D4F2}.bgt h2{margin:2px 0 4px;font-size:22px;line-height:1.15;color:#fff}.bgt b{font-size:18px;color:#FFD452}
 .bgb{height:14px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin:16px 0 7px}.bgb i{display:block;height:100%;border-radius:99px;background:#F5B301}.bgr{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}.bigg p{margin:12px 0 0;font-size:14px;line-height:1.45;color:#C9D4F2}.bigg .btn{margin-top:12px}
@@ -464,7 +465,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kwrap,.kcv{min-height:100vh}.kcb,.krd,.kask{padding-left:var(--gut);padding-right:var(--gut)}.kban{max-width:760px}
 }
 </style>
-<script>var APP_BUILD=54;</script>
+<script>var APP_BUILD=55;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1443,11 +1444,16 @@ let RF={d:null};
 async function loadRef(){try{RF.d=await call("/ref");if(RF.d.count)S.fl.refs=RF.d.count;save()}catch(e){RF.err=e.message}if(view.name=="invite")inviteView()}
 function inviteView(){const d=RF.d;let h=`<div class="tourhero" style="background:linear-gradient(135deg,#0E7C66,#14A37F)"><b style="font-size:20px">🤝 Do'stingizni taklif qiling</b><div class="small" style="opacity:.92">Do'stingiz havola orqali kirib, kanalga a'zo bo'lib ro'yxatdan o'tsa — <b>ikkalangizga ham +${d?d.coins:10} MenCoin</b>.</div></div>`;
   if(!d){h+=`<div class="card">${RF.err?esc(RF.err):"Yuklanmoqda…"}</div>`;if(!RF.err)loadRef()}
-  else{h+=`<div class="card"><div class="small mut">Sizning havolangiz</div><div class="lnkbox">${esc(d.bot)}</div><div class="row" style="gap:8px;margin-top:10px"><button class="btn gold" data-x="ref-share" style="flex:1">📨 Telegramda yuborish</button><button class="btn ghost" data-x="ref-copy" style="flex:1">📋 Nusxalash</button></div></div>
+  else{h+=`<div class="card"><div class="small mut">Sizning havolangiz</div><div class="lnkbox">${esc(d.bot)}</div>${prVis()&&PR.d?`<div class="small mut" style="margin-top:12px">Do'stingizga shunday xabar boradi</div><div class="refm">${esc(refText())}</div>`:""}<div class="row" style="gap:8px;margin-top:10px"><button class="btn gold" data-x="ref-share" style="flex:1">📨 Telegramda yuborish</button><button class="btn ghost" data-x="ref-copy" style="flex:1">📋 Nusxalash</button></div></div>
    <div class="card row"><div class="sp"><b>Taklif qilganlaringiz</b><div class="small mut">ro'yxatdan o'tganlar</div></div><b style="font-size:26px">${d.count}</b></div>`}
   if(prVis()){prLoad();const q=PR.d&&PR.d.ref;if(q)h=h.replace('<div class="card',`<div class="rfp"><b>👑 Do'stingiz Premium olsa</b><div class="rfg"><div><strong>+${q.a}</strong><small>sizga</small></div><div><strong>+${q.b}</strong><small>do'stingizga</small></div></div><small>Mukofot birinchi to'lov tasdiqlanganda bir marta beriladi. Oylik reytingga ham, telefonga ham qo'shiladi (telefonga 5,000 gacha).</small>${q.n?`<p>Premium olgan do'stlaringiz: <b>${q.n}</b> · topganingiz: <b>${fmtC(q.n*q.a)} MenCoin</b></p>`:""}</div><div class="card`)}
   shell("Do'stni chaqirish","",h,{back:true})}
-const refText="Kimyoni o'yin kabi o'rganamiz! Mendeleyev kundaligi ilovasiga qo'shil — testlar, batl, reyting va MenCoin 🧪";
+const refText0="Kimyoni o'yin kabi o'rganamiz! Mendeleyev kundaligi ilovasiga qo'shil — testlar, batl, reyting va MenCoin 🧪";
+// Do'stga boradigan xabar: Premium ochiq bo'lsa narx, sovg'alar va bosh sovg'a serverdagi ma'lumotdan olinadi
+function refText(){const d=prVis()&&PR.d;if(!d)return refText0;const o=prOld(),big=d.gifts.find(isBig),G=d.gifts.filter(g=>!isBig(g)&&g.left).slice(-3).reverse().map(g=>g.title),n=Math.floor(BOOKS.reduce((s,b)=>s+b.sections.reduce((a,x)=>a+x.items.length,0),0)/1000)*1000;
+  return [`🧪 Kimyoni o'rganish uchun endi qimmat kurslar shart emas!`,"",`Mendeleyev kundaligi Premium ${o?`${som(o.full)} emas, atigi ${som(d.price)} (${sanaT(o.till+"T12:00")}gacha)`:`atigi ${som(d.price)}`}.`,"",
+   `📚 ${BOOKS.length} ta kitob, ${som(n).replace(/\s*so'm$/,"")} dan ortiq savol`,"🎯 Har kuni xatolaringga qarab tanlangan 15 ta savol",G.length?`🎁 Savol yechib MenCoin yig'asan va sovg'aga almashtirasan: ${G.join(", ")}`:"",big&&big.left?`📱 ${som(big.cost).replace(/\s*so'm$/,"")} coinga birinchi yetgan o'quvchiga ${big.title}!`:"","",
+   `Mening havolam orqali kirsang, senga +${RF.d?RF.d.coins:10} coin, Premium olsang yana +${d.ref?d.ref.b:200} coin. Boshlash bepul 👇`].filter((x,i,a)=>x||a[i-1]).join("\n")}
 
 // ---------- nishonlar ----------
 const ACH=[
@@ -1569,8 +1575,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(!t
   else if(x=="tp-opt"){TP.ans[TP.i]=t.dataset.k;if(TP.i<TP.items.length-1)TP.i++;tourPlay()}
   else if(x=="tp-next"){TP.i++;tourPlay()}else if(x=="tp-prev"){TP.i--;tourPlay()}else if(x=="tp-jump"){TP.i=+t.dataset.k;tourPlay()}
   else if(x=="tp-send"){const left=TP.items.length-Object.keys(TP.ans).length;if(left)ask(`${left} ta savol javobsiz qoldi. Yakunlaysizmi?`,()=>tourSend(false));else tourSend(false)}
-  else if(x=="ref-share"&&RF.d){shareTg(refText,RF.d.bot)}
-  else if(x=="ref-copy"&&RF.d){try{navigator.clipboard.writeText(RF.d.bot).then(()=>toastX("<b>Nusxalandi ✓</b><span>Havolani do'stingizga yuboring</span>"))}catch(err){prompt("Havolani nusxalang:",RF.d.bot)}}
+  else if(x=="ref-share"&&RF.d){shareTg(refText(),RF.d.bot)}
+  else if(x=="ref-copy"&&RF.d){try{navigator.clipboard.writeText(prVis()&&PR.d?refText()+"\n"+RF.d.bot:RF.d.bot).then(()=>toastX("<b>Nusxalandi ✓</b><span>Endi do'stingizga yuboring</span>"))}catch(err){prompt("Havolani nusxalang:",RF.d.bot)}}
   else if(x=="err-go"){errGo()}
   else if(x=="gm-go"){gmStart(t.dataset.g)}
   else if(x=="gm-a"){gmAns(t.dataset.v)}
@@ -2022,7 +2028,7 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
 // Kitoblar ro'yxati: internet sekin bo'lsa yoki eskirgan nusxa kelsa ham «Kitobni ochish» va hamma kitoblar joyida qoladi
-const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 54, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "all", "prem": "admin", "pfull": 100000, "ptill": "2027-01-31"};
+const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 55, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "all", "prem": "admin", "pfull": 100000, "ptill": "2027-01-31"};
 function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
   if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
   let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
