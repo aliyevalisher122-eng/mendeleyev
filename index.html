@@ -81,6 +81,7 @@ body.calm #snow{display:none}
 .bigg{border-radius:20px;padding:18px 16px;margin-bottom:12px;background:linear-gradient(150deg,#0B1020,#1B2E72);border:3px solid #F5B301;color:#fff}.bgt{display:flex;gap:14px;align-items:center}.bgt>span{font-size:64px;line-height:1}.bgt small{font-size:14px;font-weight:700;color:#C9D4F2}.bgt h2{margin:2px 0 4px;font-size:22px;line-height:1.15;color:#fff}.bgt b{font-size:18px;color:#FFD452}
 .bgb{height:14px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin:16px 0 7px}.bgb i{display:block;height:100%;border-radius:99px;background:#F5B301}.bgr{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}.bigg p{margin:12px 0 0;font-size:14px;line-height:1.45;color:#C9D4F2}.bigg .btn{margin-top:12px}
 .pra{margin:8px 0 14px}.pra div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.chb{display:table;margin:3px 0;padding:2px 9px;border-radius:99px;background:#F5B301;color:#2B1F00;font-size:13px;font-weight:800}.chw{margin-top:10px;font-size:15px}.chc{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#FFD452,#F5B301);color:#2B1F00;border-radius:18px;padding:14px 16px;margin-bottom:12px}.chc>span{font-size:44px;line-height:1}.chc b{display:block;font-size:20px}.chc small{display:block;font-size:14px;font-weight:700}
 .pr3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.pr3 div{text-align:center;font-size:28px;background:var(--bg);border-radius:14px;padding:8px 4px}.pr3 b{display:block;font-size:18px}.pr3 small{display:block;font-size:13px;color:var(--mut)}
 .lb .kcr{width:18px;height:18px;vertical-align:-3px}
 .ktag{font-size:14px;color:var(--mut);margin:12px 0 10px;text-align:center}
@@ -467,7 +468,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kwrap,.kcv{min-height:100vh}.kcb,.krd,.kask{padding-left:var(--gut);padding-right:var(--gut)}.kban{max-width:760px}
 }
 </style>
-<script>var APP_BUILD=64;</script>
+<script>var APP_BUILD=65;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1158,7 +1159,7 @@ function rank(){
   const myI=rkTab=="all"?mi:-1;
   if(myI>=0&&myI<10&&rows[myI].val>0){h+=`<div class="stk"><img src="stickers/s${SX()}${myI+1}.png?v=3" alt=""><div><h3>Siz TOP 10 dasiz! ${myI+1}-o'rin</h3><p>Bu stiker sizniki. Uni Telegram akkauntingizga yuboring va chatlarda ishlating.</p>${sxBtns()}<button class="btn" data-act="stk">📲 Telegram'ga yuborish</button>${STK.msg?`<p style="margin:8px 0 0">${esc(STK.msg)}</p>`:''}</div></div>`}
   else if(rkTab=="all"){h+=`<div class="card"><b>TOP 10 stikerlari</b><div class="small mut">Reytingda 1–10-o'rinni egallagan o'quvchi o'z stikerini oladi va uni Telegram'ga qo'sha oladi. Qaysi to'plam yoqishini tanlang:</div>${sxBtns()}<div class="stkrow">${[...Array(10)].map((_,k)=>`<img src="stickers/s${SX()}${k+1}.png?v=3" alt="${k+1}-o'rin">`).join('')}</div></div>`}
-  rows.forEach((r,i)=>h+=`<div class="lb ${r.me?'me':''}"><div class="pl ${i<3?'p'+(i+1):''}">${i+1}</div>${rkTab=="all"&&i<10&&r.val>0?`<img class="lbst" src="stickers/s${SX()}${i+1}.png?v=3" alt="">`:''}<div class="sp"><b>${esc(r.name)}${r.me?' (siz)':''} ${prCr(r.me?(PR.d||{}).me:r.id)}</b><div class="small mut">o'zlashtirish ${r.pct}%</div></div><span class="coin" style="background:var(--bg);color:var(--ink);padding:3px 10px 3px 3px"><i style="width:20px;height:20px;font-size:9px">MC</i>${fmtC(r.val)}</span></div>`);
+  rows.forEach((r,i)=>h+=`<div class="lb ${r.me?'me':''}"><div class="pl ${i<3?'p'+(i+1):''}">${i+1}</div>${rkTab=="all"&&i<10&&r.val>0?`<img class="lbst" src="stickers/s${SX()}${i+1}.png?v=3" alt="">`:''}<div class="sp"><b>${esc(r.name)}${r.me?' (siz)':''} ${prCr(r.me?(PR.d||{}).me:r.id)}</b>${chB(r.me?(PR.d||{}).me:r.id)}<div class="small mut">o'zlashtirish ${r.pct}%</div></div><span class="coin" style="background:var(--bg);color:var(--ink);padding:3px 10px 3px 3px"><i style="width:20px;height:20px;font-size:9px">MC</i>${fmtC(r.val)}</span></div>`);
   if(mi>0){const up=rows[Math.max(0,mi-1)];h+=`<div class="mebar">Siz ${mi+1}-o'rindasiz. ${mi>0?`${mi}-o'ringa chiqish uchun yana ${fmtC(up.val-rows[mi].val+0.1)} MenCoin kerak.`:''}</div>`}
   h+=API?`<p class="note">${RK.loading?"Yangilanmoqda…":RK.err?"Reytingni yuklab bo'lmadi: "+esc(RK.err):"Barcha o'quvchilar · "+(RK.count||rows.length)+" kishi"} · <a href="#" data-act="rkr">Yangilash</a></p>`:`<p class="note">Boshqa o'quvchilar — namuna ma'lumotlar. Haqiqiy ilovada barcha o'quvchilar ko'rinadi.</p>`;
   shell("Reyting","Eng ko'p MenCoin yig'ganlar",h,{tab:"rank"});
@@ -1182,8 +1183,13 @@ const OYN=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentab
 const oyT=m=>OYN[+m.slice(5)-1];
 const sanaT=t=>{const d=new Date(t);return `${d.getDate()}-${OYN[d.getMonth()]}`};
 const prCr=id=>PR.d&&id&&(PR.d.crowns||[]).includes(id)?`<span title="Premium" aria-label="Premium">${KCR}</span>`:"";
+// Oy chempioni: o'tgan oy g'olibi (admin tasdiqlagan), belgi keyingi oy oxirigacha turadi
+let CH={d:null,t:0};
+const chOy=()=>{const m=oyT(CH.d.month);return m[0].toUpperCase()+m.slice(1)};
+function chLoad(){if(!prVis()||Date.now()-CH.t<600000)return;CH.t=Date.now();fetch(API.replace(/\/api$/,"/hisobot")+"/champ",{headers:{"x-session":S.token}}).then(q=>q.ok?q.json():null).then(j=>{CH.d=j&&j.id?j:null;if(CH.d&&view.name=="rank")render()}).catch(()=>{})}
+const chB=id=>CH.d&&id&&CH.d.id==id?`<span class="chb">🏆 ${chOy()} chempioni</span>`:"";
 async function prCall(path,body){const q=await fetch(API.replace(/\/api$/,"/premium")+path,{method:body?"POST":"GET",headers:{"content-type":"application/json","x-session":S.token},body:body?JSON.stringify(body):undefined});let j={};try{j=await q.json()}catch(e){}if(!q.ok)throw new Error(j.message||"Server xatosi ("+q.status+")");return j}
-const prShow=()=>{if(["prem","gift","premadm","plan","invite"].includes(view.name)||view.name=="rank"&&rkTab=="mon")render()};
+const prShow=()=>{if(["prem","gift","premadm","plan","invite"].includes(view.name)||view.name=="rank")render()};
 async function prLoad(force){if(!prVis()||PR.busy||!force&&Date.now()-PR.at<60000)return;PR.busy=true;PR.at=Date.now();try{const d=await prCall("/me");PR.d=d.price?d:null;PR.err=""}catch(e){PR.err=e.message}finally{PR.busy=false}const pg=document.getElementById("pgp");if(pg)pg.innerHTML=prPr();prShow()}
 async function prAdm(){try{PR.adm=await prCall("/admin");PR.err=""}catch(e){PR.err=e.message}prShow()}
 const prWait=()=>PR.err?`<div class="card">${esc(PR.err)}<button class="btn ghost" data-p="re" style="margin-top:10px">Qayta urinish</button></div>`:`<div class="card">Yuklanmoqda…</div>`;
@@ -1209,7 +1215,7 @@ const p3Old=()=>{const c=window.__cfg||{},d=PR.d;return d&&d.p3&&c.p3full>d.p3&&
 const prAm=()=>prM==3&&PR.d.p3?PR.d.p3:PR.d.amount;
 const prOld=()=>{const c=window.__cfg||{},d=PR.d;return d&&c.pfull>d.price&&tDay()<=(c.ptill||"")?{full:c.pfull,till:c.ptill,pc:Math.round(100-100*d.price/c.pfull)}:null};
 const prPr=()=>{const d=PR.d,o=prOld();return d?d.disc?`Siz uchun ${d.disc}% chegirma: <b>${som(d.amount)}</b>`:`${o?`<s>${som(o.full)}</s> `:""}<b>${som(d.price)}</b>, 30&nbsp;kun${d.p3?`<br>3 oyga ${p3Old()?`<s>${som(p3Old())}</s> `:""}<b>${som(d.p3)}</b>`:""}`:"Ko'proq imkoniyat, tezroq natija"};
-const premRank=()=>prVis()?`<button class="pgc pgr" data-p="mon"><span><b>Oylik reyting</b><small>Har oy hamma 0 dan boshlaydi</small></span><em>Ko'rish</em></button>`:"";
+const premRank=()=>(chLoad(),prLoad(),prVis())?`<button class="pgc pgr" data-p="mon"><span><b>Oylik reyting</b><small>${CH.d?`🏆 ${chOy()} chempioni: ${esc(CH.d.name)}`:"G'olibga 🏆 chempion belgisi"}</small></span><em>Ko'rish</em></button>`:"";
 // ---- sovg'alar
 // Belgisi element bo'lgan sovg'a (Nd, Au, Li...) qora quti ko'rinishida chiqadi
 const GEL={H:1,He:2,Li:3,C:6,N:7,O:8,Ne:10,Na:11,Al:13,Si:14,Ti:22,Fe:26,Cu:29,Kr:36,Ag:47,Nd:60,Au:79},GWHY={Nd:"Ichida neodim magnit bor",Li:"Ichida litiy batareya bor",Au:"G'olib yurishi oltinga teng",Fe:"32 ta magnit sharcha bilan jang",C:"Yog'ochning asosi uglerod",Kr:"Kripton: yunoncha «yashirin»",Cu:"29-raqam: misning tartib raqami"};
@@ -1233,10 +1239,11 @@ function giftAsk(id){const g=PR.d.gifts.find(x=>x.id==id);if(!g)return;const T=t
   const O=ranking("all").filter(x=>!x.me),a=pl(O,T,"all"),b=pl(O,T-g.cost,"all"),M=PR.d.rank.filter(x=>x.id!=PR.d.me),my=PR.d.my;
   rdSheet(`${GIM[g.emoji]?"":esc(g.emoji)+" "}${esc(g.title)}`,`${GIM[g.emoji]?gIm(g):""}<div class="pra"><div><span>MenCoin</span><b>${fmtC(T)} → ${fmtC(T-g.cost)}</b></div><div><span>Umumiy reyting</span><b>${a}-o'rin → ${b}-o'rin</b></div>${PR.d.started&&my&&S.user.role!="admin"?`<div><span>Oylik reyting</span><b>${my.place}-o'rin → ${pl(M,Math.max(0,my.coins-g.cost),"coins")}${M.length>=49?"+":""}-o'rin</b></div>`:""}</div><button class="btn gold" data-p="shut">Yig'ishda davom etaman</button><button class="btn ghost" data-p="takeok" data-id="${g.id}" style="margin-top:8px">Baribir olaman</button>`)}
 // ---- oylik reyting
-function monRows(){prLoad();const d=PR.d;if(!d)return prWait();
-  let h=`<div class="card prm"><b>${oyT(d.month)[0].toUpperCase()+oyT(d.month).slice(1)} reytingi</b><div class="small" style="margin-bottom:8px">${d.started?"Har oy hamma 0 dan boshlaydi. Oy oxirigacha kim ko'proq yig'adi?":`1-${oyT(d.month)}dan boshlanadi. Hamma 0 dan boshlaydi.`}</div><div class="small mut">Shu oyda savol ishlab va do'stingiz Premium olgani uchun topilgan coinlar hisoblanadi. Sovg'aga sarflangani ayriladi.</div></div>`;
+function monRows(){prLoad();chLoad();const d=PR.d;if(!d)return prWait();
+  let h=`<div class="card prm"><b>${oyT(d.month)[0].toUpperCase()+oyT(d.month).slice(1)} reytingi</b><div class="small" style="margin-bottom:8px">${d.started?"Har oy hamma 0 dan boshlaydi. Oy oxirigacha kim ko'proq yig'adi?":`1-${oyT(d.month)}dan boshlanadi. Hamma 0 dan boshlaydi.`}</div><div class="small mut">Shu oyda savol ishlab va do'stingiz Premium olgani uchun topilgan coinlar hisoblanadi. Sovg'aga sarflangani ayriladi.</div><div class="chw">🏆 Oy g'olibi bir oy davomida <b>chempion belgisini</b> olib yuradi va kanalda tabriklanadi.</div></div>`;
+  if(CH.d)h+=`<div class="chc"><span>🏆</span><div><small>${chOy()} chempioni</small><b>${esc(CH.d.name)}</b><small>${fmtC(CH.d.coins)} MenCoin</small></div></div>`;
   if(!d.started)return h;
-  h+=d.rank.map((r,i)=>`<div class="lb ${r.id==d.me?"me":""}"><div class="pl ${i<3?"p"+(i+1):""}">${i+1}</div><div class="sp"><b>${esc(r.name)}${r.id==d.me?" (siz)":""} ${prCr(r.id)}</b></div><span class="coin" style="background:var(--bg);color:var(--ink);padding:3px 10px 3px 3px"><i style="width:20px;height:20px;font-size:9px">MC</i>${fmtC(r.coins)}</span></div>`).join("")||`<div class="card">Bu oy hali hech kim coin yig'magan.</div>`;
+  h+=d.rank.map((r,i)=>`<div class="lb ${r.id==d.me?"me":""}"><div class="pl ${i<3?"p"+(i+1):""}">${i+1}</div><div class="sp"><b>${esc(r.name)}${r.id==d.me?" (siz)":""} ${prCr(r.id)}</b>${chB(r.id)}</div><span class="coin" style="background:var(--bg);color:var(--ink);padding:3px 10px 3px 3px"><i style="width:20px;height:20px;font-size:9px">MC</i>${fmtC(r.coins)}</span></div>`).join("")||`<div class="card">Bu oy hali hech kim coin yig'magan.</div>`;
   if(d.my&&d.my.place>1){const up=d.rank[d.my.place-2];h+=`<div class="mebar">Siz ${d.my.place}-o'rindasiz.${up?` ${d.my.place-1}-o'ringa yana ${fmtC(Math.round((up.coins-d.my.coins+.1)*10)/10)} MenCoin kerak.`:""}</div>`}
   return h}
 // ---- shaxsiy kunlik reja: xatolar + zaif mavzu + navbatdagi yangi savollar, jami 15 ta
@@ -2052,7 +2059,7 @@ document.addEventListener('keydown',e=>{if(view.name!="quiz"||!RUN)return;if(e.k
 function findBookOf(sid){return BOOKS.find(b=>b.sections.some(s=>s.id==sid)).id}
 
 // Kitoblar ro'yxati: internet sekin bo'lsa yoki eskirgan nusxa kelsa ham «Kitobni ochish» va hamma kitoblar joyida qoladi
-const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 64, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "all", "prem": "all", "pfull": 100000, "p3full": 250000, "ptill": "2027-01-31"};
+const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs": [{"code": "M-1", "books": ["b1", "b2", "b3"], "name": "1-bosqich", "els": "H · He · Li", "parts": "I, II va III qismlar"}, {"code": "M-2", "books": ["b4", "b5", "b6"], "name": "2-bosqich", "els": "Be · B · Ag", "parts": "IV, V va VI qismlar"}, {"code": "M-3", "books": ["b7", "b8"], "name": "3-bosqich", "els": "Au · U", "parts": "VII va VIII qismlar"}], "ver": {"b1": 4, "b2": 3, "b3": 3, "b4": 3, "b5": 3, "b6": 2, "b7": 2, "b8": 1}, "app": 65, "ai": "all", "pages": {"b1": 89, "b2": 162, "b3": 218, "b4": 448, "b5": 268, "b6": 289, "b7": 361, "b8": 280}, "locv": 11, "vch": {"2": [[0, "Kimyoviy element nima"], [17, "Element belgilari va nomlari"], [270, "Atom tarkibi"], [398, "Atom yadrosi"], [562, "Atom va molekulani farqlash"], [800, "e, p, n larni topish"], [870, "Massa va tartib raqamini aniqlash"], [926, "Massa va tartib raqami qayerga yoziladi"], [950, "e, p, n larni topish: yakuni"], [1278, "Yangi tipdagi masalalarni yechish"]]}, "vsec": {"b1s1": 17, "b1s2": 800, "b1s3": 870}, "kd": "all", "prem": "all", "pfull": 100000, "p3full": 250000, "ptill": "2027-01-31"};
 function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
   if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
   let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
