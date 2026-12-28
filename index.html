@@ -584,7 +584,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=140;</script>
+<script>var APP_BUILD=141;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1388,7 +1388,7 @@ function parseNum(s){
   m=t.match(/^([+-]?\d*\.?\d+)e([+-]?\d+)$/i);if(m)return parseFloat(m[1])*Math.pow(10,+m[2]);
   t=t.replace(/%$/,"");return /^[+-]?\d*\.?\d+$/.test(t)?parseFloat(t):NaN;
 }
-const EL={na:"Na",natriy:"Na",ne:"Ne",neon:"Ne",v:"V",vanadiy:"V",n:"N",azot:"N",s:"S",oltingugurt:"S",p:"P",fosfor:"P",si:"Si",kremniy:"Si",ca:"Ca",kalsiy:"Ca",as:"As",margimush:"As",mishyak:"As",cr:"Cr",xrom:"Cr",f:"F",ftor:"F",al:"Al",alyuminiy:"Al",h:"H",vodorod:"H",cl:"Cl",xlor:"Cl",br:"Br",brom:"Br",c:"C",uglerod:"C"};
+const EL={na:"Na",natriy:"Na",ne:"Ne",neon:"Ne",v:"V",vanadiy:"V",n:"N",azot:"N",s:"S",oltingugurt:"S",p:"P",fosfor:"P",si:"Si",kremniy:"Si",ca:"Ca",kalsiy:"Ca",as:"As",margimush:"As",mishyak:"As",cr:"Cr",xrom:"Cr",f:"F",ftor:"F",al:"Al",alyuminiy:"Al",h:"H",vodorod:"H",cl:"Cl",xlor:"Cl",br:"Br",brom:"Br",c:"C",uglerod:"C",geliy:"He",litiy:"Li",berilliy:"Be",beriliy:"Be",bor:"B",kislorod:"O",magniy:"Mg",argon:"Ar",kaliy:"K",skandiy:"Sc",titan:"Ti",marganes:"Mn",marganets:"Mn",temir:"Fe",kobalt:"Co",nikel:"Ni",mis:"Cu",rux:"Zn",galliy:"Ga",germaniy:"Ge",selen:"Se",kripton:"Kr",rubidiy:"Rb",stronsiy:"Sr",kumush:"Ag",kadmiy:"Cd",qalay:"Sn",surma:"Sb",tellur:"Te",yod:"I",j:"I",ksenon:"Xe",seziy:"Cs",bariy:"Ba",volfram:"W",platina:"Pt",oltin:"Au",simob:"Hg",qorgoshin:"Pb",vismut:"Bi",radon:"Rn",fransiy:"Fr",radiy:"Ra",molibden:"Mo",palladiy:"Pd"};"H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu".split(" ").forEach(x=>EL[x.toLowerCase()]=x);
 function comp(t){
   t=String(t).replace(/J/g,"I").replace(/[₀₁₂₃₄₅₆₇₈₉]/g,c=>"₀₁₂₃₄₅₆₇₈₉".indexOf(c)).replace(/\s+/g,"").replace(/\[/g,"(").replace(/\]/g,")");
   if(!/^[A-Za-z0-9()]+$/.test(t))return null;
@@ -1422,7 +1422,7 @@ function check(it){
   if(it.t=="mcq") return {ok:RUN.sel==it.a};if(it.t=="yoz")return {ok:false};
   if(it.t=="fm"){const raw=RUN.vals[0]||"",u=comp(raw);const lo=t=>String(t).replace(/J/g,"I").replace(/j/g,"i").replace(/[₀₁₂₃₄₅₆₇₈₉]/g,c=>"₀₁₂₃₄₅₆₇₈₉".indexOf(c)).replace(/[\s\[\]()]/g,m=>m=="["?"(":m=="]"?")":m.trim()).toLowerCase();return {ok:(!!u&&u==comp(it.a))||lo(raw)==lo(it.a)}}
   if(it.t=="nm") return {ok:nmOk(RUN.vals[0]||"",it.a,it.alt)};
-  if(it.t=="el"){const v=(RUN.vals[0]||"").trim().toLowerCase().replace(/[^a-z']/g,"");return {ok:(EL[v]||"")==it.a}}
+  if(it.t=="el"){const v=(RUN.vals[0]||"").trim().toLowerCase().replace(/[^a-z]/g,"");return {ok:(EL[v]||"")==it.a}}
   if(it.rt){const u=it.f.map((f,k)=>parseNum(unitFix(RUN.vals[k],f[0])));const ok=u.every(x=>x>0)&&Math.abs(u[0]/u[1]-it.f[0][1]/it.f[1][1])<=0.02*it.f[0][1]/it.f[1][1];return {ok,per:it.f.map(()=>ok)}}
   const tol=(it.tol!=null?it.tol:0.05);const per=it.f.map((f,k)=>{let raw=RUN.vals[k]||"";if(!f[2])raw=unitFix(raw,f[0]);if(f[2]=="ec")return ecEq(raw,f[1]);if(f[2]=="tx")return [].concat(f[1]).some(a=>tN(a)==tN(raw));if(it.pw&&!/\^|[⁰¹²³⁴⁵⁶⁷⁸⁹]|e/i.test(raw))return false;return numOk(raw,f[1],tol)});
   return {ok:per.every(Boolean),per};
