@@ -587,7 +587,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=148;</script>
+<script>var APP_BUILD=149;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1838,7 +1838,7 @@ const EXM={elek:"atom",ulush:"mol",zich:"mol",gaz:"mol",eruv:"eri",foiz:"eri",mo
 const EXK={abt:{t:"Abituriyentlar",i:"🎓",c:"#2546B0",min:60,sub:"Kirish imtihoni: 30 ta test, 60 daqiqa",w:{atom:3,bog:2,sinf:2,mol:3,reak:3,tez:2,eri:3,dis:2,elz:1,oqr:2,uv:3,kis:3,azot:1},o:{},lv:[.25,.6,.15]},
  srt:{t:"Sertifikatchilar",i:"📜",c:"#8A3FB5",min:120,sub:"Kitoblardan 40 ta savol, 120 daqiqa",w:{atom:3,elek:3,bog:3,sinf:4,mol:3,ulush:2,zich:2,gaz:3,reak:3,eruv:2,foiz:2,molar:2},o:{elek:1,zich:1,gaz:1,reak:1,eruv:1,foiz:1,molar:1,oqr:1},lv:[.1,.5,.4]}};
 const EXD=[["A+",70],["A",65],["B+",60],["B",55],["C+",50],["C",46]],exG=(k,e)=>(e=="abt"?EXA:EXG).find(x=>x[0]==k)||EXG.concat(EXA).find(x=>x[0]==k);
-const SRY=[37],SRV=Array.from({length:25},(_,i)=>i+1).concat(SRY,Array.from({length:11},(_,i)=>i+26),Array.from({length:12},(_,i)=>i+38)),sGr=v=>v<=25||SRY.includes(v),ABN=60,ABG=[["🟡 Umumiy variantlar",1,50,"gold","Hamma mavzular"],["🔵 Oson variantlar",51,55,"kok","Mol, reaksiya hisoblari, kislota, asos va tuzlar"],["🔴 Qiyin variantlar",56,60,"qzl","Mol, reaksiya hisoblari, kislota, asos va tuzlar"]]; // sGr: sariq (murakkabroq), qolgani yashil-moviy (asosiy mavzular)
+const SRY=[37],SRV=Array.from({length:25},(_,i)=>i+1).concat(SRY,Array.from({length:11},(_,i)=>i+26),Array.from({length:12},(_,i)=>i+38)),sGr=v=>v<=25||SRY.includes(v),ABN=70,ABG=[["🟡 Umumiy variantlar",1,50,"gold","Hamma mavzular"],["🔵 Oson, 1-to'plam",51,55,"kok","Mol, reaksiya hisoblari, kislota, asos va tuzlar"],["🔵 Oson, 2-to'plam",61,65,"kok","Atom, davriy qonun, kimyoviy bog'lanish, eritmalar"],["🔴 Qiyin, 1-to'plam",56,60,"qzl","Mol, reaksiya hisoblari, kislota, asos va tuzlar"],["🔴 Qiyin, 2-to'plam",66,70,"qzl","Atom, davriy qonun, kimyoviy bog'lanish, eritmalar"]]; // sGr: sariq (murakkabroq), qolgani yashil-moviy (asosiy mavzular)
 const exOn=()=>!!(S.user&&(S.user.role=="admin"||(window.__cfg||{}).ex=="all")),exTill=()=>(window.__cfg||{}).extill||"",exFree=()=>prOn()||!PR.d&&!!S.pru&&Date.parse(S.pru)>Date.now()||[tDay(),S.sd||""].sort()[1]<=exTill();
 const exH=k=>(S.exH||[]).filter(x=>x.k==k).sort((a,b)=>a.at-b.at),exLeft=k=>exFree();
 const srBall=g=>{const v=k=>(g[k]||[0])[0],t=v("test")*1.5+v("mos")*3+v("qis")*3.6,y=v("yba")+v("ybb")+v("ybc");return {t:Math.round(t*10)/10,y,b:Math.round((t+y)*5)/10}},exB=x=>x.g&&x.g.test?srBall(x.g).b:exBall(x.k,x.ok,x.n);
