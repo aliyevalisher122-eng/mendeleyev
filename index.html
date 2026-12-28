@@ -276,7 +276,7 @@ button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:fo
 .rdin{position:relative;margin:0 auto;max-width:none;padding-left:36px;box-sizing:border-box;background:#fff}.rdin img{display:block;width:100%;height:auto;background:#fff;user-select:none;-webkit-user-select:none}
 .mk{position:absolute;width:32px;height:32px;border-radius:50%;border:3px solid #fff;background:#FFC21A;color:#3A2800;font:900 16px/1 system-ui;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 0 0 3px rgba(255,170,0,.55),0 3px 8px rgba(0,0,0,.35);animation:mkp 1.6s ease-in-out infinite;z-index:1}
 @keyframes mkp{0%,100%{box-shadow:0 0 0 3px rgba(255,170,0,.55),0 3px 8px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 9px rgba(255,170,0,.15),0 3px 8px rgba(0,0,0,.35)}}
-.mk.ok{background:#16A34A;color:#fff;animation:none;box-shadow:0 0 0 3px rgba(22,163,74,.35),0 2px 6px rgba(0,0,0,.3)}.mk.bad{background:#E5251F;color:#fff;animation:mkr 1.2s ease-in-out infinite;box-shadow:0 0 0 3px rgba(229,37,31,.45)}
+.mk[data-l]{font-size:12.5px}.mk.ok{background:#16A34A;color:#fff;animation:none;box-shadow:0 0 0 3px rgba(22,163,74,.35),0 2px 6px rgba(0,0,0,.3)}.mk.bad{background:#E5251F;color:#fff;animation:mkr 1.2s ease-in-out infinite;box-shadow:0 0 0 3px rgba(229,37,31,.45)}
 @keyframes mkr{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .rdhint{position:absolute;left:12px;right:12px;top:70px;z-index:3;background:#fff;color:#1B2440;border-radius:18px;padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.45);font-size:14px;line-height:1.45}.rdhint .row{gap:10px;align-items:center;margin:6px 0}.rdhint .mk{position:static;animation:none;flex:none}
 .rdloose{position:absolute;left:50%;transform:translateX(-50%);bottom:70px;border:0;border-radius:20px;background:#FFD25A;color:#3A2800;font:inherit;font-weight:800;padding:9px 16px;box-shadow:0 6px 16px rgba(0,0,0,.35);z-index:2}
@@ -566,7 +566,7 @@ sub,sup{font-size:.72em;line-height:0}
  .qz>.btn{max-width:720px;align-self:center;font-size:24px;min-height:66px}
  #kb{max-width:1000px}#kb button{height:clamp(44px,7vh,64px);font-size:22px}#kb .kt button{height:38px;font-size:16px}#kb button.s,#kb button.u,#kb button.go{font-size:19px}
  .rdb{min-width:54px;height:54px;font-size:26px}.rdtop,.rdbot{padding:8px 20px}.rdpn{font-size:18px;min-width:90px}
- .mk{width:44px;height:44px;font-size:22px}
+ .mk{width:44px;height:44px;font-size:22px}.mk[data-l]{font-size:17px}
  .kwrap,.kcv{min-height:100vh}.kban{max-width:760px}
  .kwrap,.kcv{--kg:max(24px,calc((100vw - 760px)/2))}.kcb,.krd,.kask{padding-left:var(--kg);padding-right:var(--kg)}
  .kwrap:not(.kb)>.ksc,.kcv>.ksc{width:min(760px,100% - 48px);height:auto;aspect-ratio:9/4;margin:16px auto 0;border-radius:18px;box-shadow:0 10px 26px rgba(10,20,64,.28)}
@@ -584,7 +584,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=136;</script>
+<script>var APP_BUILD=137;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -2307,11 +2307,13 @@ try{const rf=new URLSearchParams(location.search).get("ref");if(rf&&/^\d+$/.test
 const BKL={};let RD={zoom:1};try{RD.zoom=+localStorage.getItem("rdz")||1}catch(e){}
 // Tiniq nusxa (pages/bN/h): faqat katta ekranda yoki kattalashtirilganda yuklanadi
 const rdHiOn=(bid,w)=>((window.__cfg||{}).hi||[]).includes(bid)&&w*(window.devicePixelRatio||1)>1250;
-const rdSrc=(bid,p,v,hi)=>`pages/${bid}/${hi?"h/":""}${p}.webp?v=${v}`;
+// Savollari zich betlar uzunroq: balandligi loc.json dagi h da
+const rdH=(bid,p)=>((BKL[bid]||{}).h||{})[p]||1521;
+const rdSrc=(bid,p,v,hi)=>`pages/${bid}/${hi?"h/":""}${p}.webp?v=${v}${rdH(bid,p)==1521?"":"."+rdH(bid,p)}`;
 function rdSharp(){const im=document.getElementById("rdimg");if(!im||view.name!="read")return;const bid=view.book,b=BOOKS.find(x=>x.id==bid),p=view.page;if(!rdHiOn(bid,im.clientWidth)||im.dataset.hi)return;
   im.dataset.hi=1;const u=rdSrc(bid,p,b.pg,1);if(ktOn()){ktPic(u).then(z=>{if(im.isConnected){im.dataset.hk=1;im.src=z}}).catch(()=>{delete im.dataset.hi});return}const n=new Image();n.onload=()=>{if(im.isConnected)im.src=u};n.onerror=()=>{delete im.dataset.hi};n.src=u}
 // Eng kichigi: bet ekranga to'liq sig'adi
-function rdMin(){const g=document.getElementById("rdpage");return g?Math.max(.25,Math.min(1,(g.clientHeight*1075/1521+36)/g.clientWidth)):.25}
+function rdMin(){const g=document.getElementById("rdpage");return g?Math.max(.25,Math.min(1,(g.clientHeight*1075/rdH(view.book,view.page)+36)/g.clientWidth)):.25}
 function rdZoom(z,cx,cy){const g=document.getElementById("rdpage"),n=g&&g.firstElementChild;if(!n)return;z=Math.max(rdMin(),Math.min(5,z));if(Math.abs(z-1)<.03)z=1;
   const G=g.getBoundingClientRect(),a=n.getBoundingClientRect();if(cx==null){cx=G.left+G.width/2;cy=G.top+G.height/2}
   const fx=(cx-a.left)/a.width,fy=(cy-a.top)/a.height;RD.zoom=z;n.style.width=z*100+"%";
@@ -2319,6 +2321,8 @@ function rdZoom(z,cx,cy){const g=document.getElementById("rdpage"),n=g&&g.firstE
   const l=document.getElementById("rdz");if(l)l.textContent=Math.round(z*100)+"%";clearTimeout(RD.t);RD.t=setTimeout(()=>{rdSpread();rdSharp();try{localStorage.setItem("rdz",RD.zoom)}catch(e){}},180)}
 async function loadBookLoc(bid){if(BKL[bid])return BKL[bid];const b=BOOKS.find(x=>x.id==bid);const lu=`pages/${bid}/loc.json?v=${b&&b.pg||0}.${(window.__cfg&&window.__cfg.locv)||1}`;BKL[bid]=ktOn()?await ktJson(lu):await (await fetch(lu)).json();
   const byPage={};for(const k in BKL[bid].loc){const v=BKL[bid].loc[k];(byPage[v[0]]=byPage[v[0]]||[]).push([k,v])}for(const e of (BKL[bid].extra||[])){(byPage[e[1]]=byPage[e[1]]||[]).push([e[0],e.slice(1)])}BKL[bid].byPage=byPage;return BKL[bid]}
+// Belgidagi raqam kitobdagi raqam bilan bir xil (v[4]), bo'lmasa savol raqami
+const rdN=(it,v)=>String(v[4]||(it?it.n:"")||"✎");
 function rdState(k){const [sid,iid]=k.split("|");const r=(S.ans[sid]||{})[iid];return !r?"":r.solved?"ok":"bad"}
 function openReader(bid,page){S.bp=S.bp||{};const p=page||S.bp[bid]||1;go({name:"read",book:bid,page:p})}
 async function readerView(){
@@ -2328,11 +2332,11 @@ async function readerView(){
   const N=b.pg,p=Math.max(1,Math.min(N,view.page||1));view.page=p;S.bp=S.bp||{};S.bp[bid]=p;S.lastb=bid;S.bmax=S.bmax||{};S.bmax[bid]=Math.max(S.bmax[bid]||0,p);save();
   const here=(L.byPage[p]||[]);const pos=here.filter(([k,v])=>v.length>1),loose=here.filter(([k,v])=>v.length==1);
   const tot=Object.keys(L.loc).length,done=Object.keys(L.loc).filter(k=>rdState(k)=="ok").length;
-  const marks=pos.map(([k,v])=>{const st=rdState(k);const it=batItem(k);return `<button class="mk ${st}" data-y="q" data-k="${k}" style="left:max(0px,calc(${v[1].toFixed(4)} * (100% - 36px) - 4px));top:calc(${((v[2]+v[3]/2)*100).toFixed(2)}% - 16px)" aria-label="Savol ${it?it.n:''}">${st=="ok"?"✓":st=="bad"?"↻":"✎"}</button>`}).join('');
+  const marks=pos.map(([k,v])=>{const st=rdState(k);const it=batItem(k);return `<button class="mk ${st}" data-y="q" data-k="${k}" style="left:max(0px,calc(${v[1].toFixed(4)} * (100% - 36px) - 4px));top:calc(${((v[2]+v[3]/2)*100).toFixed(2)}% - 16px)" aria-label="Savol ${rdN(it,v)}"${rdN(it,v).length>2?' data-l="3"':''}>${rdN(it,v)}</button>`}).join('');
   app.innerHTML=`<div class="rd"><div class="rdtop"><button class="rdb" data-y="close" aria-label="Yopish">‹</button><div class="sp" style="min-width:0"><b>${esc(b.part)}</b><div class="small" style="opacity:.75">✓ ${done} / ${tot} savol</div></div>${pageVids(bid,p).length?`<button class="rdb vid" data-vidp="1" aria-label="Video dars">▶</button>`:''}<div class="rdzz"><button class="rdb" data-y="zo" aria-label="Kichiklashtirish">−</button><button class="rdzl" id="rdz" data-y="zf" aria-label="Asl o'lcham">${Math.round(RD.zoom*100)}%</button><button class="rdb" data-y="zi" aria-label="Kattalashtirish">+</button></div><button class="rdb" data-y="toc" aria-label="Mundarija">☰</button></div>
-   <div class="rdpage" id="rdpage"><div class="rdin" style="width:${RD.zoom*100}%"><img id="rdimg" src="${ktSrc(rdSrc(bid,p,b.pg))}" alt="${p}-bet" width="1075" height="1521" style="height:auto" draggable="false"><svg id="qrs" viewBox="0 0 1000 1414.9" preserveAspectRatio="none" aria-hidden="true"></svg>${marks}</div></div>
+   <div class="rdpage" id="rdpage"><div class="rdin" style="width:${RD.zoom*100}%"><img id="rdimg" src="${ktSrc(rdSrc(bid,p,b.pg))}" alt="${p}-bet" width="1075" height="${rdH(bid,p)}" style="height:auto;aspect-ratio:1075/${rdH(bid,p)}" draggable="false"><svg id="qrs" viewBox="0 0 1000 ${(rdH(bid,p)/1.075).toFixed(1)}" preserveAspectRatio="none" aria-hidden="true"></svg>${marks}</div></div>
    <button class="qfab" data-qr="on" aria-label="Betga yozish">✏️</button>
-   ${!S.fl.rdh?`<div class="rdhint"><b style="font-size:16px">📖 Kitobda qanday ishlanadi?</b><div class="row"><i class="mk">✎</i><span><b>Sariq</b> — hali ishlanmagan savol. Bosing — savol ochiladi.</span></div><div class="row"><i class="mk ok">✓</i><span><b>Yashil</b> — to'g'ri ishlangan.</span></div><div class="row"><i class="mk bad">↻</i><span><b>Qizil</b> — xato. Bosib, qayta ishlang.</span></div><div class="small" style="color:#5B6684">Betlarni barmoq bilan chapga-o'ngga suring.</div><button class="btn gold" data-y="hint" style="margin-top:10px">Tushunarli</button></div>`:''}
+   ${!S.fl.rdh?`<div class="rdhint"><b style="font-size:16px">📖 Kitobda qanday ishlanadi?</b><div class="row"><i class="mk">1</i><span><b>Sariq</b> — hali ishlanmagan savol. Bosing — savol ochiladi.</span></div><div class="row"><i class="mk ok">2</i><span><b>Yashil</b> — to'g'ri ishlangan.</span></div><div class="row"><i class="mk bad">3</i><span><b>Qizil</b> — xato. Bosib, qayta ishlang.</span></div><div class="small" style="color:#5B6684">Betlarni barmoq bilan chapga-o'ngga suring.</div><button class="btn gold" data-y="hint" style="margin-top:10px">Tushunarli</button></div>`:''}
    ${loose.length?`<button class="rdloose" data-y="loose">✎ Bu betdagi yana ${loose.length} ta savolni ishlash</button>`:''}
    <div class="qrb" id="qrb"></div><div class="rdbot"><button class="rdb" data-y="prev" ${p<=1?'disabled':''}>‹</button><input type="range" id="rdsl" min="1" max="${N}" value="${p}"><span class="rdpn"><b>${p}</b>/${N}</span><button class="rdb" data-y="next" ${p>=N?'disabled':''}>›</button></div></div>`;
   if(ktOn()){const im=document.getElementById("rdimg");ktPic(rdSrc(bid,p,b.pg)).then(z=>{if(im.isConnected&&!im.dataset.hk&&im.src!=z)im.src=z}).catch(()=>{if(im.isConnected)toastX("<b>Sahifa ochilmadi</b><span>Internetni tekshirib, qayta varaqlang</span>")})}
@@ -2398,11 +2402,10 @@ function rdFlip(d){const b=BOOKS.find(x=>x.id==view.book);const n=view.page+d;if
 function rdSpread(){const M=[...document.querySelectorAll('.rdin [data-y="q"]')];M.forEach(m=>m.style.marginLeft=m.style.marginTop="");if(M.length<2)return;const w=M[0].offsetWidth,D=w*.82,P=[];
   const V=[];for(const x of[0,-.45,-.85,.85])for(const y of[0,.25,-.25,.5,-.5,.85,-.85])V.push([x*w,y*w,Math.abs(x)*(x>0?1.6:1)+Math.abs(y)*1.3]);V.sort((a,b)=>a[2]-b[2]);
   M.map(m=>[m,m.offsetLeft,m.offsetTop]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).forEach(([m,x,y])=>{let b=null,bd=-1;for(const[a,c]of V){const X=Math.max(0,x+a),Y=y+c,d=P.reduce((q,o)=>Math.min(q,Math.hypot(o[0]-X,o[1]-Y)),1e9);if(d>=D){b=[X,Y];break}if(d>bd){bd=d;b=[X,Y]}}P.push(b);if(b[0]!=x)m.style.marginLeft=b[0]-x+"px";if(b[1]!=y)m.style.marginTop=b[1]-y+"px";b[2]=m;b[3]=b[0]!=x||b[1]!=y});
-  // zich joyda qalamcha o'rniga savol raqami (rangi holatni bildiradi)
-  P.forEach(o=>{if(o[3]||P.some(q=>q!=o&&Math.hypot(q[0]-o[0],q[1]-o[1])<w*(q[3]?1.3:1.2))){const it=batItem(o[2].dataset.k);if(it){o[2].textContent=it.n;o[2].style.fontSize=w*(String(it.n).length>2?.34:.42)+"px"}}})}
+}
 // Ustma-ust tushgan belgilar: bosilganda qaysi savol ekani so'raladi
 function rdPick(t){if(!t.closest(".rdin"))return false;const c=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},[x,y]=c(t),w=t.offsetWidth,G=[...document.querySelectorAll('.rdin [data-y="q"]')].filter(e=>{const[a,b]=c(e);return Math.max(Math.abs(a-x),Math.abs(b-y))<w*.55&&batItem(e.dataset.k)});if(G.length<2)return false;
-  rdSheet("Qaysi savolni ochamiz?",G.map(e=>{const k=e.dataset.k,it=batItem(k),st=rdState(k),sc=findSec(k.split("|")[0]);return `<button class="rdrow" data-y="q" data-k="${k}"><i class="mk ${st}" style="position:static;flex:none">${st=="ok"?"✓":st=="bad"?"↻":"✎"}</i><span class="sp">№${it.n}. ${esc(String(it.q).replace(/<[^>]+>/g,'').slice(0,90))}<small>${esc(sc.title)}</small></span></button>`}).join(''));return true}
+  rdSheet("Qaysi savolni ochamiz?",G.map(e=>{const k=e.dataset.k,it=batItem(k),st=rdState(k),sc=findSec(k.split("|")[0]);return `<button class="rdrow" data-y="q" data-k="${k}"><i class="mk ${st}" style="position:static;flex:none">${e.textContent}</i><span class="sp">№${e.textContent}. ${esc(String(it.q).replace(/<[^>]+>/g,'').slice(0,90))}<small>${esc(sc.title)}</small></span></button>`}).join(''));return true}
 function rdOpenQ(k){const [sid]=k.split("|");const it=batItem(k);if(!it)return;RUN={mode:"book",book:view.book,page:view.page,sec:"book",secs:[sid],items:[it],i:0,res:[],coins:0,checked:false,sel:null,vals:{}};go({name:"quiz",sec:"book"})}
 function rdOrder(bid){const L=BKL[bid];if(!L)return [];if(!L.order)L.order=Object.keys(L.loc).sort((a,b)=>{const x=L.loc[a],y=L.loc[b];return x[0]-y[0]||((x.length>1&&x[1]>=.48?1:0)-(y.length>1&&y[1]>=.48?1:0))||((x.length>1?x[2]:2)-(y.length>1?y[2]:2))});return L.order}
 function rdNext(){const bid=RUN.book,ord=rdOrder(bid),cur=RUN.secs[0]+"|"+RUN.items[0].id;let i=ord.indexOf(cur);
