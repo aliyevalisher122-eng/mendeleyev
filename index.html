@@ -587,7 +587,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=147;</script>
+<script>var APP_BUILD=148;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -722,15 +722,19 @@ function weekCoins(){const now=Date.now();let s=0;for(const sid in S.ans)for(con
 
 // ---------- render shell ----------
 const ICON={prem:'<path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z"/><path d="M5 21h14"/>',bat:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4"/><path d="M7 17l-3 3"/><path d="M3 19l2 2"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',rank:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>',gift:'<path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14M12 7S10 2 7 3.5 9 7 12 7zm0 0s2-5 5-3.5S15 7 12 7z"/>',teach:'<path d="M3 5h18v11H3zM8 21l4-5 4 5M7 9h6M7 12h4"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
+// O'sha sahifa qayta chizilsa (tugma bosildi yoki yangi ma'lumot keldi), o'quvchi turgan joyida qoladi; yangi sahifa tepadan ochiladi
+let shV=null,shT="",shB=0;const shP={},shK=v=>v.name+"|"+(v.book||v.k||"");const SHK=["home","hub","books","book","ex","rank","me","prem","premadm","gift","teach","rev","plan"];
 function shell(title,sub,inner,{back=false,tab="home",coins=true}={}){
-  const app=document.getElementById('app');
+  const app=document.getElementById('app'),scr=document.getElementById("screen"),same=shV===view&&shT==title&&SHK.includes(view.name),bp=!same&&shB&&SHK.includes(view.name)&&shP[shK(view)],y0=same?scrollY:bp?bp[0]:0,y1=same&&scr?scr.scrollTop:bp?bp[1]:0;shV=view;shT=title;
   app.innerHTML=`<div class="top"><div class="row">${back?`<button class="back" data-act="back" aria-label="Orqaga">‹ Orqaga</button>`:''}<div class="sp">${back?'':`<h1>${title}</h1><div class="sub">${sub}</div>`}</div>${prVis()&&!back&&API?`<div class="tpr">${coins?`<span class="coin"><i>MC</i>${fmtC(total())}</span>`:''}<button class="batb${tab=="bat"?" on":""}" data-tab="bat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON.bat}</svg>Batl</button></div>`:coins?`<span class="coin"><i>MC</i>${fmtC(total())}</span>`:''}</div>${back?`<h1 style="margin-top:6px">${title}</h1><div class="sub">${sub}</div>`:''}</div><main id="main">${S.user&&S.user.left?`<a class="card" href="${CHANNEL}" target="_blank" rel="noopener" style="display:block;background:#FDE2E1;color:#7A1D16;border:0;text-decoration:none"><b>⚠️ Siz kanaldan chiqib ketgansiz</b><div class="small">Qoidaga ko'ra MenCoinlaringiz 0 ga tushirildi va reytingdan chiqarildingiz. Kanalga qaytib a'zo bo'ling — reytingga qaytasiz va MenCoin yig'ishni davom ettirasiz. <u>Kanalga o'tish ›</u></div></a>`:''}${inner}</main>${tab=="quiz"?'':''}
   <nav style="grid-template-columns:repeat(${canTeach()?5:4},1fr)">${[["home","Kitoblar"],["rank","Reyting"],prVis()?["prem","Premium"]:["bat","Batl"],["teach","Ustoz"],["me","Profil"]].filter(x=>x[0]!="teach"||canTeach()).map(([k,l])=>`<button data-tab="${k}" class="${tab==k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>${l}</button>`).join('')}</nav>`;
-  window.scrollTo(0,0);const sc=document.getElementById("screen");if(sc)sc.scrollTop=0;
+  window.scrollTo(0,y0);if(scr)scr.scrollTop=y1;
+  if(y0||y1)queueMicrotask(()=>{if(shV!==view)return;if(y0&&scrollY)scrollTo(0,y0);if(y1&&scr.scrollTop)scr.scrollTop=y1});
 }
-function go(v){if(PLAY&&(["prem","gift","premadm","prin"].includes(v.name)||(v.name=="plan"||v.name=="rev")&&!prOn()))v={name:"home"};if(window.ustClose0)ustClose0();if(v.name=="cert"&&view.name!="cert")v.from=view;view=v;render();navSync()}
+function go(v){if(PLAY&&(["prem","gift","premadm","prin"].includes(v.name)||(v.name=="plan"||v.name=="rev")&&!prOn()))v={name:"home"};if(window.ustClose0)ustClose0();if(v.name=="cert"&&view.name!="cert")v.from=view;if(shV===view&&SHK.includes(view.name)){const c=document.getElementById("screen");shP[shK(view)]=[scrollY,c?c.scrollTop:0]}view=v;render();navSync()}
 // ---------- Telefonning «orqaga» tugmasi: ilovadan chiqmasdan, bitta oldingi sahifaga qaytadi ----------
 // Har bir ichki sahifa brauzer tarixiga bitta yozuv qo'shadi; faqat bosh sahifada «orqaga» ilovadan chiqaradi.
+try{history.scrollRestoration="manual"}catch(e){}
 let navN=(history.state&&history.state.n)||0,navSkip=false;
 function navParent(v){
   switch(v.name){
@@ -758,7 +762,7 @@ function navSync(){tgBack();if(window.PV||navSkip)return;const d=navDepth();
 function navUp(){
   if(view.name=="bat"&&BT.form){BT.form=null;battle();return}
   if(view.name=="game")GM=null;
-  go(navParent(view)||{name:"home"})}
+  shB=1;try{go(navParent(view)||{name:"home"})}finally{shB=0}}
 function navBack(){
   const ov=navOverlay();if(ov){ov();return}
   if(!S.user||view.name=="home")return;
@@ -1892,10 +1896,10 @@ const exBars=L=>L.map(x=>`<button class="exr" ${x.ab?`data-ex="prac" data-g="${x
 // "1-fevraldan Premium" yozuvi: extill dan keyingi kun; o'sha kundan boshlab "Premium"
 function exPm(){const e=exTill();if(PLAY||!e)return "";if([tDay(),S.sd||""].sort()[1]>e)return "👑 Faqat Premium foydalanuvchilari foydalana oladi";const d=new Date(e+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+1);return `👑 ${d.getUTCDate()}-${["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"][d.getUTCMonth()]}dan faqat Premium foydalanuvchilari foydalana oladi`}
 function exCard(){if(!exOn())return "";return `<div class="ex2">${["abt","srt"].map(k=>{const K=EXK[k],H=exH(k),b=H.length?Math.max(...H.map(x=>exB(x))):0,R=S.exR&&S.exR.k==k&&Date.now()<S.exR.end;return `<button style="background:${K.c}" data-ex="open" data-k="${k}"><i>${K.i}</i><b>${K.t}</b><small>${R?"Imtihon davom etyapti":H.length?(k=="srt"?`Eng yaxshi: ${exDar(b)}`:`Eng yaxshi: ${fmtC(b)} ball`):k=="srt"?"Darajangizni bilib oling":"Ballingizni bilib oling"}</small>${exPm()?`<em class="expm">${exPm()}</em>`:""}</button>`}).join("")}</div>`}
-function exView(){const k=view.k||"abt",vk=k+(view.all||""),od=document.querySelector("[data-exv]"),sm=od&&od.dataset.exv==vk,sy=sm?scrollY:0,sz=sm?document.getElementById("screen").scrollTop:0,K=EXK[k],H=exH(k),R=S.exR,s=S.exS||{},f=s.f==2?2:1,last=H[H.length-1],best=H.length?Math.max(...H.map(x=>exB(x))):0;exSync();exTick();prLoad();if(k=="abt"&&!ABT)abLoad().then(()=>{if(view.name=="ex")exView()}).catch(()=>{});
+function exView(){const k=view.k||"abt",K=EXK[k],H=exH(k),R=S.exR,s=S.exS||{},f=s.f==2?2:1,last=H[H.length-1],best=H.length?Math.max(...H.map(x=>exB(x))):0;exSync();exTick();prLoad();if(k=="abt"&&!ABT)abLoad().then(()=>{if(view.name=="ex")exView()}).catch(()=>{});
   const sn=k=="abt"?exSeen().size:0,goal=k=="srt"?(s.d||"B"):null,gb=k=="srt"?EXD.find(x=>x[0]==goal)[1]:(s.b||(f==2?42:62)),mx=k=="srt"?75:f==2?63:93,dt=(s.t||{})[k],dl=dt?Math.round((Date.parse(dt)-Date.parse(tDay()))/864e5):null;
   const need=Math.max(0,Math.ceil((gb-best)/(k=="srt"?75/40:f==2?2.1:3.1)-1e-9));
-  let h=`<div class="card exh" data-exv="${vk}" style="background:${K.c}"><div class="row"><span style="font-size:38px">${K.i}</span><div class="sp"><b>${k=="srt"?"Milliy sertifikat: 43 topshiriq, 180 daqiqa":K.sub}</b><small>${k=="abt"?"Imtihondagidek: 4 ta variant, javob oxirida tekshiriladi":"1–40: 100 daqiqa. 41–43 yozma ish: 80 daqiqa"}</small>${exPm()?`<em class="expm">${exPm()}</em>`:""}</div></div>`;
+  let h=`<div class="card exh" style="background:${K.c}"><div class="row"><span style="font-size:38px">${K.i}</span><div class="sp"><b>${k=="srt"?"Milliy sertifikat: 43 topshiriq, 180 daqiqa":K.sub}</b><small>${k=="abt"?"Imtihondagidek: 4 ta variant, javob oxirida tekshiriladi":"1–40: 100 daqiqa. 41–43 yozma ish: 80 daqiqa"}</small>${exPm()?`<em class="expm">${exPm()}</em>`:""}</div></div>`;
   const nd=S.exL&&S.exL.nd,bz=R||(k=="srt"&&nd),al=view.all&&bz,vb=!al&&bz&&exLeft(k)?`<button class="btn exall" data-ex="all" data-k="${k}">☰ Barcha variantlar</button>`:"";
   if(al)h+=`<button class="btn gold" data-ex="${R?"cont":"last"}">${!R?"Yozma ishni baholashga qaytish":R.w?"Yozma ishga qaytish":`Boshlangan ${R.v||R.av?(R.v||R.av)+"-variantga":"testga"} qaytish, <span id="ext">${exT((R.end-Date.now())/1000)}</span>`}</button>`;
   if(al){}else if(R&&R.w&&R.k==k)h+=`<p><b>1-qism tugadi.</b> Daftar va ruchka tayyorlang, yozma ishda 3 ta topshiriq bor.</p><button class="btn gold" data-ex="p2">Yozma ishni boshlash (80 daqiqa)</button><button class="btn ghost" data-ex="p0" style="margin-top:8px;color:#fff;border-color:#fff">Yozma ishsiz yakunlash</button>`;
@@ -1915,7 +1919,7 @@ function exView(){const k=view.k||"abt",vk=k+(view.all||""),od=document.querySel
   if(H.length)h+=`<div class="card"><b>Natijalarim</b><div class="exb">${H.slice(-8).map(x=>{const b=exB(x);return `<div><b>${k=="srt"?exDar(b).replace("Hali yetmadi","–"):Math.round(b)}</b><i style="height:${Math.round(6+84*x.ok/x.n)}px;background:${K.c}"></i><small>${tDay(x.at).slice(8)}.${tDay(x.at).slice(5,7)}</small></div>`}).join("")}</div>${S.exL&&S.exL.k==k?`<button class="btn ghost" data-ex="last" style="margin-top:12px">Oxirgi imtihon tahlili</button>`:""}</div>`;
   if(exLeft(k)||bz)h+=`<div class="card"><b>Mavzular bo'yicha tayyorlik</b><p class="small mut" style="margin:4px 0 8px">${H.length?"Oxirgi imtihonlaringizga qarab.":"Hozircha kitobda ishlagan savollaringizga qarab."} Eng zaifi tepada, bosib mashq qiling.</p>${exBars(exReady(k))}</div>
   <p class="small mut" style="text-align:center;margin:4px 12px 18px">${k=="abt"?`Bazada ${ABT?ABT.reduce((a,x)=>a+x.items.length,0):"1500 dan ortiq"} ta savol bor: umumiy, noorganik va organik kimyo.`:"Variantlarda umumiy, anorganik, organik kimyo va kimyoviy tahlil bor. Kitoblardan olingan 40 ta savolda organik kimyo yo'q."}${k=="srt"?" Daraja taxminiy: haqiqiy imtihonda ball Rash modeli bilan hisoblanadi.":""}</p>`;
-  shell(K.t,"",h,{back:true});if(sy)scrollTo(0,sy);if(sz)document.getElementById("screen").scrollTop=sz}
+  shell(K.t,"",h,{back:true});}
 // Yozma ishni o'zi baholash va variant natijasi
 function srSave(){const L=S.exL;if(!L||!L.nd||!SRT)return;const X=SRT.find(x=>x.id=="b91s"+L.v).items;["yba","ybb","ybc"].forEach((k,j)=>{L.g[k]=[X[40+j].y.reduce((s,z,i)=>s+Math.min(z[2],Math.max(0,(L.yp||{})[j+"."+i]||0)),0),25]});delete L.nd;(S.srV=S.srV||{})[L.v]=srBall(L.g).b;S.exH=(S.exH||[]).concat([{k:"srt",at:L.at,ok:L.ok,n:40,sec:L.sec,g:L.g}]).slice(-80);save();exSy=0;exSync();exRes();scrollTo(0,0)}
 function srRes(L){if(!SRT){shell("Natija","",`<div class="card">Yuklanmoqda…</div>`,{back:true});srLoad().then(()=>{if(view.name=="exres")exRes()}).catch(abErr);return}
