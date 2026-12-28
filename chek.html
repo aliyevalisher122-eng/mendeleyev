@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Chekni yuklash — Mendeleyev kundaligi</title><link rel="icon" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-600-normal.woff2);font-weight:600}@font-face{font-family:Manrope;src:url(fonts/manrope-latin-800-normal.woff2);font-weight:800}
+*{box-sizing:border-box}body{margin:0;background:#F3F5FB;color:#111B3D;font:600 17px/1.5 Manrope,system-ui,sans-serif}header{background:#13235B;color:#fff;padding:22px 20px;font-weight:800;font-size:20px}
+main{max-width:480px;margin:0 auto;padding:20px}.c{background:#fff;border:1px solid #DFE4F2;border-radius:18px;padding:20px}h1{font-size:22px;line-height:1.3;margin:0 0 6px}p{margin:0 0 16px;color:#525E80}
+.b{display:block;width:100%;min-height:54px;padding:14px;border:0;border-radius:14px;background:#F5B301;color:#3A2800;font:800 17px Manrope,system-ui,sans-serif;text-align:center;cursor:pointer;margin-top:10px}.g{background:#fff;border:2px solid #DFE4F2;color:#111B3D}.b:disabled{opacity:.6}.b:focus-within,.b:focus-visible{outline:3px solid #2546B0;outline-offset:2px}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}img{display:block;max-width:100%;max-height:50vh;margin:0 auto 14px;border-radius:12px;border:1px solid #DFE4F2}.e{color:#B3261E}
+</style></head><body><header>Mendeleyev kundaligi</header><main><div class="c" id="m" aria-live="polite"><p style="margin:0">Yuklanmoqda…</p></div></main>
+<script>
+const API="https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/chek",T=decodeURIComponent(location.hash.slice(1)),M=document.getElementById("m");let D=null,F=null,n=0;
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]),som=x=>String(x).replace(/\B(?=(\d{3})+$)/g," ")+" so'm";
+async function call(p,b){let r;try{r=await fetch(API+p,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...b,t:T})})}catch(e){throw new Error("Internet yo'q. Ulanishni tekshirib, qayta urining.")}const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||"Server xatosi. Qayta urining.");return d}
+const pick=(t,c)=>`<label class="b ${c}">${t}<input type="file" accept="image/*,application/pdf"></label>`;
+const end=(h,p)=>{M.innerHTML=`<h1>${h}</h1><p style="margin:0">${p}</p>`};
+function home(err){M.innerHTML=`<h1>Chekni yuklang</h1><p>${esc(D.name)}, Premium ${D.months} oy, <b>${som(D.amount)}</b></p>${err?`<p class="e">${esc(err)}</p>`:""}${pick("Chekni tanlash","")}`}
+async function take(f){n++;if(!f)return;F=null;let u="";
+  if(f.type=="application/pdf"||/\.pdf$/i.test(f.name)){if(f.size>5e6)return home("PDF 5 MB dan katta. Chek skrinshotini tanlang.");F=await new Promise((a,x)=>{const r=new FileReader();r.onload=()=>a(String(r.result).split(",")[1]);r.onerror=x;r.readAsDataURL(f)})}
+  else try{const o=URL.createObjectURL(f),im=new Image();await new Promise((a,b)=>{im.onload=a;im.onerror=b;im.src=o});const k=Math.min(1,1800/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(o);u=c.toDataURL("image/jpeg",.85);F=u.split(",")[1]}catch(e){return home("Rasm ochilmadi. Boshqa rasm tanlang.")}
+  M.innerHTML=`<h1>Chekni tekshiring</h1><p>Summa va vaqt ko'rinib turibdimi?</p>${u?`<img src="${u}" alt="Tanlangan chek">`:`<p>📄 ${esc(f.name)}</p>`}<button class="b" id="s">Yuborish</button>${pick("Boshqa rasm","g")}`}
+["blur","pagehide"].forEach(x=>addEventListener(x,()=>n++));document.addEventListener("visibilitychange",()=>{if(document.hidden)n++});
+document.addEventListener("change",e=>{if(e.target.type=="file"){const f=e.target.files[0];e.target.value="";take(f)}});
+document.addEventListener("click",async e=>{const t=e.target;
+  if(t.type=="file"){const k=n;setTimeout(()=>{if(n==k&&!document.getElementById("cp"))M.insertAdjacentHTML("beforeend",`<p class="e" style="margin:16px 0 0">Bu oynada rasm tanlash ochilmadi. Havolani nusxalab, Chrome'da oching.</p><button class="b g" id="cp">Havolani nusxalash</button>`)},2000)}
+  else if(t.id=="cp"){try{await navigator.clipboard.writeText(location.href);t.textContent="Nusxalandi"}catch(x){t.textContent=location.href}}
+  else if(t.id=="s"){t.disabled=true;t.textContent="Yuborilmoqda…";try{await call("/send",{file:F});F=null;end("Chekingiz yuborildi ✓","To'lov tekshirilgach, Premium ochiladi va botdan xabar keladi. Endi ilovaga qaytishingiz mumkin.")}catch(x){t.disabled=false;t.textContent="Yuborish";const o=M.querySelector(".e");if(o)o.remove();t.insertAdjacentHTML("beforebegin",`<p class="e">${esc(x.message)}</p>`)}}});
+(async()=>{if(!T)return end("Havola to'liq emas","Ilovaga qaytib, Premium bo'limida «Chekni yuklash»ni qayta bosing.");try{D=await call("/me",{});D.pending?end("Chekingiz tekshirilmoqda","Tasdiqlangach, botdan xabar keladi va Premium ochiladi."):home()}catch(e){end("Sahifa ochilmadi",esc(e.message))}})();
+</script></body></html>
