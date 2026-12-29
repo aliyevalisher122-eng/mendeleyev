@@ -587,7 +587,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=164;</script>
+<script>var APP_BUILD=165;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1972,7 +1972,7 @@ const pfCv=(s,q)=>{const c=document.createElement("canvas"),g=c.getContext("2d")
 document.addEventListener("input",e=>{const t=e.target,d=t.dataset||{};if(t.id=="mzb"){const a=MZ.el;if(a&&a.duration>0)a.currentTime=a.duration*t.value/1000}else if("mzv" in d){mzEl().volume=t.value/100;S.mzv=t.value/100;save()}else if("pfq" in d){const q=t.value.trim().toLowerCase();document.querySelectorAll(".pfl label").forEach(l=>l.style.display=l.dataset.n.includes(q)?"":"none")}else if(d.pfc)t.checked?PFX.sel.add(+d.pfc):PFX.sel.delete(+d.pfc)});
 document.addEventListener("change",e=>{const t=e.target,d=t.dataset||{};if("mzf" in d){const f=[...t.files];t.value="";if(f.length)mzAdd(f,d.j||"")}else if(d.mzj){const x=MZ.own.find(q=>q.id==+d.mzj);x.j=t.value;mzTx("readwrite",q=>q.put(x)).catch(()=>{});if(MZ.q.length){const c=MZ.q[MZ.i].k,q=mzQ(MZ.g),z=q.findIndex(y=>y.k==c);if(z>=0){MZ.q=q;MZ.i=z}}mzDraw()}else if("pff" in d){const f=t.files[0];t.value="";if(f)emFile(f,1)}});
 document.addEventListener("click",async e=>{const t=e.target.closest("[data-mz]");if(!t||t.disabled)return;const a=t.dataset.mz,id=t.dataset.id;
-  if(a=="sheet")mzSheet();else if(a=="page"){prShut();go({name:"music"})}else if(a=="my")go({name:"pmy"});
+  if(a=="tgo")openLink("https://t.me/MendeleyevKundaligiBot");else if(a=="sheet")mzSheet();else if(a=="page"){prShut();go({name:"music"})}else if(a=="my")go({name:"pmy"});
   else if(a=="pp")mzTog();else if(a=="next")mzStep(1);else if(a=="prev")mzStep(-1);
   else if(a=="sh"){MZ.sh=!MZ.sh;t.classList.toggle("on",MZ.sh)}else if(a=="one"){MZ.one=!MZ.one;t.classList.toggle("on",MZ.one)}
   else if(a=="g"){const g=t.dataset.g;if(MZ.g==g&&MZ.q.length&&MZ.el){mzTog();return}S.mzg=g;save();mzPlay(g)}
@@ -2182,11 +2182,13 @@ async function ckPick(f){if(!f)return;CKF=null;const err=t=>toastX(`<b>Fayl olin
   if(f.type=="application/pdf"||/\.pdf$/i.test(f.name)){if(f.size>5e6){err("PDF 5 MB dan katta. Chek skrinshotini yuklang.");return}CKF={b64:await b64(f),pdf:f.name}}
   else try{const u=URL.createObjectURL(f),im=new Image();await new Promise((a,b)=>{im.onload=a;im.onerror=b;im.src=u});const k=Math.min(1,1800/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=c.toDataURL("image/jpeg",.85);CKF={b64:d.split(",")[1],url:d}}catch(e){err("Rasm ochilmadi. Boshqa rasm tanlang.");return}
   rdSheet("Chekni tekshiring",`${CKF.pdf?`<div class="card" style="text-align:center"><div style="font-size:40px">📄</div><b>${esc(CKF.pdf)}</b></div>`:`<img src="${CKF.url}" alt="Tanlangan chek" style="display:block;max-width:100%;max-height:46vh;margin:0 auto;border-radius:12px">`}<p style="margin:12px 0"><b>${prM==3&&PR.d.p3?"3 oy":"1 oy"}, ${som(prAm())}</b>. Chekda summa va vaqt ko'rinib turibdimi?</p><button class="btn gold" data-p="cksend">Yuborish</button><label class="btn ghost ckl" style="margin-top:8px">Boshqa rasm<input type="file" accept="image/*,application/pdf" data-ckf hidden></label>`)}
+// Telefondagi ilova (0.3) fayl tanlash oynasini ochmaydi: shu ish Telegram ichida davom etadi
+function noPick(m){prShut();rdSheet(m?"Qo'shiq tanlash ochilmadi":"Rasm tanlash ochilmadi",`<p style="margin:0 0 14px">Telefoningizdagi ilovaning bu versiyasi fayl tanlay olmaydi. ${m?"Musiqani":"Bu bo'limni"} hozircha <b>Telegram ichida</b> oching: botda «Ilovani ochish»ni bosing. Hisobingiz va coinlaringiz bir xil.</p><button class="btn gold" data-mz="tgo">Telegramda ochish</button>${m?`<p class="small mut" style="margin:12px 0 0">Qo'shiqlar Telegram ichida qo'shilsa, o'sha yerda yangraydi.</p>`:""}`)}
 // Eski Android ilova rasm tanlash oynasini ocholmaydi: 2 soniyada oyna chiqmasa, chek brauzerda yuklanadi
 let ckL="",ckB=0,ckN=0;["blur","pagehide"].forEach(x=>addEventListener(x,()=>ckN++));
 document.addEventListener("visibilitychange",()=>{if(document.hidden)ckN++;else if(ckB){ckB=0;prShut();prLoad(1)}});
-document.addEventListener("click",e=>{const t=e.target;if(!t.matches||!t.matches("[data-ckf],[data-usf]"))return;const n=ckN,m=prM,us=t.matches("[data-usf]");t.addEventListener("change",()=>ckN++,{once:true});
-  setTimeout(async()=>{if(ckN!=n)return;if(us){toastX("<b>Bu ilovada rasm tanlab bo'lmadi</b><span>Saytni telefoningiz brauzerida (Chrome) oching</span>");return}
+document.addEventListener("click",e=>{const t=e.target;if(!t.matches||!t.matches("[data-ckf],[data-usf],[data-mzf],[data-pff],[data-emf],[data-pkf],[data-gff]"))return;const n=ckN,m=prM,us=t.matches("[data-usf]");t.addEventListener("change",()=>ckN++,{once:true});
+  setTimeout(async()=>{if(ckN!=n)return;if(!us&&!t.matches("[data-ckf]")){noPick(t.matches("[data-mzf]"));return}if(us){toastX("<b>Bu ilovada rasm tanlab bo'lmadi</b><span>Saytni telefoningiz brauzerida (Chrome) oching</span>");return}
     try{ckL=(await prCall("",{m},"/chek")).link}catch(x){toastX(`<b>Rasm tanlash ochilmadi</b><span>${esc(x.message)}</span>`);return}if(ckN!=n)return;
     rdSheet("Chekni brauzerda yuklang",`<p style="margin:0 0 14px">Bu ilovada rasm tanlash oynasi ochilmadi. Tugmani bossangiz, brauzer ochiladi, chekni o'sha yerda yuklaysiz. Qayta kirish shart emas.</p><button class="btn gold" data-p="ckbr">Brauzerda ochish</button><button class="btn ghost" data-p="ckcp" style="margin-top:8px">Havolani nusxalash</button>`)},2000)});
 document.addEventListener("change",e=>{const t=e.target.closest("[data-ckf]");if(!t)return;const f=t.files[0];t.value="";prShut();ckPick(f)});
