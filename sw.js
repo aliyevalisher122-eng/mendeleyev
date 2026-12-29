@@ -15,6 +15,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;
+  if (u.pathname.endsWith(".mp3")) return; // musiqa: bo'lib-bo'lib yuklanadi, keshga olinmaydi
   const fresh = r.mode === "navigate" || isFresh(u);
   if (fresh) {
     // Avval internetdan (yangi versiya darrov keladi), 2,5 soniyada javob bo'lmasa yoki internet yo'q bo'lsa — keshdan
