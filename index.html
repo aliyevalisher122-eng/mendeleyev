@@ -447,6 +447,10 @@ requestAnimationFrame(step);
 .tile small{font-size:11px;opacity:.75}.tile b{font-size:clamp(22px,7vw,32px);line-height:1}
 .hero h2{font-size:clamp(30px,8vw,44px);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
 .hero p{opacity:.85;margin:0 0 22px}
+.fanl{display:grid;gap:12px}.fanb{display:flex;align-items:center;gap:14px;width:100%;min-height:92px;padding:14px 16px;border:1.5px solid rgba(255,255,255,.24);border-radius:20px;background:linear-gradient(135deg,var(--fc),color-mix(in srgb,var(--fc) 60%,#0B1638));color:#fff;font:inherit;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.fanb>i{flex:none;width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-style:normal;font-size:30px}.fanb>span{flex:1;min-width:0}.fanb b{display:block;font-size:22px;line-height:1.15}.fanb small{display:block;margin-top:4px;font-size:14px;line-height:1.3}.fanb u{text-decoration:none;font-size:26px;font-weight:800}
+.fan2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.fan2 div{border:1.5px dashed rgba(255,255,255,.3);border-radius:18px;padding:12px 14px}.fan2 i{font-style:normal;font-size:24px}.fan2 b{display:block;font-size:16px;margin:4px 0 8px}.fan2 em{display:inline-block;font-style:normal;font-weight:800;font-size:13px;background:#FFD452;color:#3A2800;border-radius:99px;padding:2px 10px}
+.fanc{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 14px;margin-bottom:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;text-align:left}.fanc b{flex:1}.fanc span{color:var(--mut);font-weight:700;font-size:14px}
 .steps{display:flex;gap:6px;margin-bottom:18px}.steps i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.2)}.steps i.on{background:var(--gold)}
 .field{display:block;margin-bottom:12px}.field span{display:block;font-size:13px;font-weight:700;margin-bottom:6px;opacity:.9}
 .field input{width:100%;font:inherit;font-size:16px;padding:14px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff}
@@ -587,7 +591,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=180;</script>
+<script>var APP_BUILD=181;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -609,7 +613,7 @@ const TGA=(()=>{let i="";try{i=new URLSearchParams(location.hash.slice(1)).get("
 const tgW=()=>TGA&&window.Telegram&&Telegram.WebApp;
 if(TGA){window.MK_TG=true;const t=document.createElement("script");t.src="https://telegram.org/js/telegram-web-app.js";t.onload=()=>{const w=tgW();if(!w)return;const f=(n,...a)=>{try{w[n]&&w[n](...a)}catch(e){}};f("ready");f("expand");if(w.isVersionAtLeast&&w.isVersionAtLeast("7.7"))f("disableVerticalSwipes");if(w.isVersionAtLeast&&w.isVersionAtLeast("6.1")){f("setHeaderColor","#13235b");f("setBackgroundColor","#13235b");w.BackButton.onClick(()=>{navBack();tgBack()});tgBack()}};document.head.appendChild(t);
   document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[target="_blank"]'),w=tgW();if(!a||!w||!/^https:/.test(a.href))return;e.preventDefault();openLink(a.href)},true)}
-function tgBack(){const w=tgW();if(!w||!w.BackButton)return;try{S.user&&(navParent(view)||navOverlay())?w.BackButton.show():w.BackButton.hide()}catch(e){}}
+function tgBack(){const w=tgW();if(!w||!w.BackButton)return;try{fanX=="bio"||S.user&&(navParent(view)||navOverlay())?w.BackButton.show():w.BackButton.hide()}catch(e){}}
 // Kirish: o'sha akkaunt allaqachon ochiq bo'lsa, serverga bormaydi
 let tgP=null;
 function tgLogin(){return tgP=tgP||(async()=>{try{const q=await fetch(API.replace(/\/api$/,"/tgapp"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({init:TGA.init}),signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});const j=await q.json().catch(()=>({}));
@@ -759,7 +763,7 @@ function navParent(v){
     default:return {name:"home"}}
 }
 function navOverlay(){const d=$('#dlg');if(d&&d.open)return ()=>d.close();if(document.getElementById('vidw'))return vidClose;if(CALC.open)return calcClose;if(PT.open)return ptClose;const p=[...document.querySelectorAll('.nypop')].pop();if(p)return ()=>p.remove();return null}
-function navDepth(){let n=0;if(!S.user)return 0;for(let v=view;(v=navParent(v))&&n<9;)n++;if(view.name=="bat"&&BT.form)n++;return n+(navOverlay()?1:0)}
+function navDepth(){let n=0;if(fanX=="bio")return 1;if(!S.user)return 0;for(let v=view;(v=navParent(v))&&n<9;)n++;if(view.name=="bat"&&BT.form)n++;return n+(navOverlay()?1:0)}
 function navSync(){tgBack();if(window.PV||navSkip)return;const d=navDepth();
   if(d==0&&navN>0){navSkip=true;history.go(-navN)}
   else if(navN<d){navN++;history.pushState({n:navN},"")}}
@@ -769,6 +773,7 @@ function navUp(){
   shB=1;try{go(navParent(view)||{name:"home"})}finally{shB=0}}
 function navBack(){
   const ov=navOverlay();if(ov){ov();return}
+  if(fanX=="bio"){fanX="";render();return}
   if(!S.user||view.name=="home")return;
   if(view.name=="quiz"&&RUN&&RUN.mode!="book"){ask("Mashqni to'xtatasizmi? Ishlangan savollar saqlanadi.",navUp);return}
   if(view.name=="batplay"||view.name=="tourplay"){ask("Chiqsangiz, belgilagan javoblaringiz yo'qoladi. Chiqasizmi?",navUp);return}
@@ -777,7 +782,21 @@ function navBack(){
 addEventListener("popstate",e=>{const n=(e.state&&e.state.n)||0;if(navSkip){navSkip=false;navN=n;navSync();return}const back=n<navN;navN=n;if(back){navBack();navSync()}});
 addEventListener("click",()=>setTimeout(navSync,0));
 function canTeach(){return !API||(S.user&&(S.user.role=="teacher"||S.user.role=="admin"))}
+// ---------- Fan tanlash: ilova har ochilganda kirishdan oldin chiqadi ----------
+// Yangi fan qo'shish: FANS ga yozing; on:false bo'lsa «Yaqinda» bo'lib turadi
+const FANS=[{id:"kimyo",n:"Kimyo",ic:"⚗️",c:"#2B4BB8",t:"8 ta kitob, mashq va testlar",on:true},{id:"bio",n:"Biologiya",ic:"🧬",c:"#11806A",t:"Birinchi kitob tayyorlanmoqda",on:true},{id:"mat",n:"Matematika",ic:"📐"},{id:"ing",n:"Ingliz tili",ic:"📖"}];
+let fanX="",fanNy=false;
+// Kirish yarim yo'lda bo'lsa yoki maxsus havoladan kelgan bo'lsa, tanlash so'ralmaydi
+function fanAsk(){if(fanX=="kimyo")return false;if(fanX)return true;
+  if(PVT||mzGo||emQ||!S.user&&(ob.step!=0||S.pending||S.lc&&Date.now()-S.lc.at<30*6e4)){fanX="kimyo";return false}return true}
+function fanView(){const app=document.getElementById("app"),lg=`<div class="ob-logo"><span>MK</span><div><b>Mendeleyev kundaligi</b><small>Interaktiv kitoblar</small></div></div>`;
+  app.innerHTML=fanX=="bio"?`<div class="hero">${lg}<div style="font-size:72px;line-height:1;margin:34px 0 14px">🧬</div><h2>Biologiya</h2><p>Birinchi kitob tayyorlanmoqda. Qo'shilishi bilan mashq va testlar shu yerda chiqadi.</p><p>Biologiyaning MenCoini va reytingi kimyodan alohida bo'ladi.</p><div class="sp"></div><button class="btn gold" data-fan="">Boshqa fanni tanlash</button></div>`
+  :`<div class="hero">${lg}<h2 style="font-size:30px;margin:24px 0 16px">Qaysi fanni o'rganamiz?</h2><div class="fanl">${FANS.filter(f=>f.on).map(f=>`<button class="fanb" style="--fc:${f.c}" data-fan="${f.id}"><i>${f.ic}</i><span><b>${f.n}</b><small>${f.t}</small></span><u>›</u></button>`).join("")}</div><div class="fan2">${FANS.filter(f=>!f.on).map(f=>`<div><i>${f.ic}</i><b>${f.n}</b><em>Yaqinda</em></div>`).join("")}</div></div>`;
+  if(window.NY)NY.ob()}
+const fanBar=()=>`<button class="fanc" data-fan=""><i style="font-style:normal">⚗️</i><b>Kimyo</b><span>Fanni almashtirish ›</span></button>`;
+document.addEventListener("click",e=>{const t=e.target.closest("[data-fan]");if(!t)return;fanX=t.dataset.fan;render();scrollTo(0,0);const c=document.getElementById("screen");if(c)c.scrollTop=0;if(fanX=="kimyo"&&fanNy){fanNy=false;setTimeout(nyPop,500)}});
 function render(){setTimeout(useWatch,0);kbClose();fbSize();setTimeout(fbSize,0);setTimeout(calcBtn,0);setTimeout(ptBtn,0);
+  if((!S.user||view.name=="home")&&fanAsk()){document.body.classList.remove("calm","h2");return fanView()}
   if(!S.user){if(TGA&&ob.step=="wait")ob.step=0;if(API&&S.token&&S.pending&&ob.step==0){ob.step=3;ob.first=S.pending.first||"";ob.last=S.pending.last||""}
     else if(!TGA&&API&&!S.token&&S.lc&&ob.step==0&&Date.now()-S.lc.at<30*6e4){ob.code=S.lc.code;ob.link=S.lc.link;ob.step="wait";startPoll()}
     return onboarding();}
@@ -863,10 +882,10 @@ function nyYear(){const d=new Date();return d.getMonth()==11?d.getFullYear()+1:d
 // bayram kunlari kirish oynasi kamida 1,9 soniya turadi
 const nyHold=()=>window.NY?Math.max(0,1900-(Date.now()-NY.t0)):0;
 function nyCard(){if(!isNY())return '';const y=nyYear();const pre=new Date().getMonth()==11;return `<div class="nycard"><div class="txt"><span class="yr">${y}</span><h3>${pre?'Yangi yil yaqinlashmoqda!':'Yangi yil muborak!'}</h3><p>${pre?`${y}-yilni yangi bilimlar va ko'p MenCoin bilan kutib oling!`:`${y}-yil sizga omad, bilim va yuqori natijalar olib kelsin!`}</p></div>${window.NY&&NY.ask?`<button class="nyask" style="position:relative;z-index:1;white-space:nowrap;margin-top:12px;border:0;border-radius:12px;background:#FFD452;color:#3A2800;font:inherit;font-weight:800;font-size:14px;padding:9px 14px">❄️ Qorni jonlantirish</button>`:''}<div class="tree">🎄</div><div class="garland">${'<i></i>'.repeat(12)}</div></div>`}
-function nyPop(){if(emHi&&view.name=="emoji")return;if(!isNY()||!S.user||view.name=="quiz")return;const k='ny'+nyYear();if(S[k])return;S[k]=1;save();const d=document.createElement('div');d.className='nypop';d.innerHTML=`<div class="box"><div class="big">🎄</div><h2>${new Date().getMonth()==11?'Yangi yil yaqin!':'Yangi yil muborak!'}</h2><p>${esc(S.user.first)}, ${nyYear()}-yil sizga yangi bilimlar, ilhom va yuqori natijalar olib kelsin! ✨</p><button class="btn" id="nyok" style="background:#FFD452;color:#3A2800">Rahmat! 🎉</button></div>`;document.body.appendChild(d);d.querySelector('#nyok').onclick=()=>d.remove();d.onclick=e=>{if(e.target==d)d.remove()}}
+function nyPop(){if(fanX!="kimyo"){fanNy=true;return}if(emHi&&view.name=="emoji")return;if(!isNY()||!S.user||view.name=="quiz")return;const k='ny'+nyYear();if(S[k])return;S[k]=1;save();const d=document.createElement('div');d.className='nypop';d.innerHTML=`<div class="box"><div class="big">🎄</div><h2>${new Date().getMonth()==11?'Yangi yil yaqin!':'Yangi yil muborak!'}</h2><p>${esc(S.user.first)}, ${nyYear()}-yil sizga yangi bilimlar, ilhom va yuqori natijalar olib kelsin! ✨</p><button class="btn" id="nyok" style="background:#FFD452;color:#3A2800">Rahmat! 🎉</button></div>`;document.body.appendChild(d);d.querySelector('#nyok').onclick=()=>d.remove();d.onclick=e=>{if(e.target==d)d.remove()}}
 let kdSeen=false; // ilova har ochilganda avval kundalik muqovasi chiqadi, keyin odatdagi bosh sahifa
 let mzGo=/[?&]musiqa=1/.test(location.search);
-function home(){if(mzGo&&S.user&&S.token&&mzVis()){mzGo=false;kdSeen=apkSeen=true;view={name:"music"};render();return}if(emQ&&S.user&&S.token&&emVis()){emQ=false;kdSeen=true;view={name:"emoji"};render();return}if(!apkSeen&&!kdSeen&&S.user&&S.token&&apkN()){apkSeen=kdSeen=true;view={name:"apk"};render();return}if(!kdSeen&&prInOn()){kdSeen=true;view={name:"prin"};render();return}if(kdOn()&&!kdSeen&&!PLAY){kdSeen=true;view={name:"kdin"};render();return}home0();if(kdOn()&&!h2On())kdBan()}
+function home(){if(fanAsk())return fanView();if(mzGo&&S.user&&S.token&&mzVis()){mzGo=false;kdSeen=apkSeen=true;view={name:"music"};render();return}if(emQ&&S.user&&S.token&&emVis()){emQ=false;kdSeen=true;view={name:"emoji"};render();return}if(!apkSeen&&!kdSeen&&S.user&&S.token&&apkN()){apkSeen=kdSeen=true;view={name:"apk"};render();return}if(!kdSeen&&prInOn()){kdSeen=true;view={name:"prin"};render();return}if(kdOn()&&!kdSeen&&!PLAY){kdSeen=true;view={name:"kdin"};render();return}home0();if(kdOn()&&!h2On())kdBan()}
 // ---- Yangi bosh sahifa: sariq rang faqat Premium kartasida (h2: "admin" yoki "all", books.json)
 const h2On=()=>{const m=(window.__cfg||{}).h2;return !!(S.user&&(prVis()||PLAY&&API&&S.token)&&(m=="all"||m=="admin"&&S.user.role=="admin"))};
 const prAct=()=>{const u=PR.d?PR.d.until:S.pru;return !!(u&&Date.parse(u)>Date.now())};
@@ -892,7 +911,7 @@ function home2(){try{markActive();streakCheck();achCheck()}catch(e){}
   const all=[b,...BOOKS].flatMap(x=>x.sections),un=x=>x.items.some(i=>!(S.ans[x.id]||{})[i.id]),
     nsec=all.find(x=>!Object.keys(S.ans[x.id]||{}).length)||s,hsec=all.find(x=>x.items.some(i=>i.lv=="qiyin"&&!((S.ans[x.id]||{})[i.id]||{}).solved))||s,fsec=un(s)?s:all.find(un)||s;
   const TG=t=>t.id=="battle"?'data-tab="bat"':({game:'data-x="go" data-v="games"',qotd:'data-x="go" data-v="qotd"',err:'data-x="go" data-v="errs"'})[t.id]||`data-sec="${(t.id=="newsec"?nsec:t.id=="hard"?hsec:t.id=="first"?fsec:s).id}"`;
-  let h=p2Card()+`<button class="card c2" data-sec="${s.id}"><div class="c2r"><div class="cover" style="${COVC[bi-1]||''}"><small>${bi}</small><b>${ELS[bi-1]||''}</b></div><div class="sp"><small>${neu?"Birinchi mavzu":`${RN(b.id)} qism, oxirgi mavzu`}</small><h2>${esc(s.title)}</h2><div class="bar"><b style="width:${st.pct}%"></b></div><p>${st.n} ta savoldan ${st.solved} tasi yechildi</p></div></div><span class="b2">${neu?"Boshlash":"Davom ettirish"}</span></button>${pfBar()}${ustOn()?`<button class="card ushm" data-us="go"><i>📷</i><span><b>Qayerda xato qildingiz?</b>Rasmga oling yoki skrinshot yuboring, xatoni topib beraman</span><u>›</u></button>`:""}${exCard()}${rvCard()}
+  let h=fanBar()+p2Card()+`<button class="card c2" data-sec="${s.id}"><div class="c2r"><div class="cover" style="${COVC[bi-1]||''}"><small>${bi}</small><b>${ELS[bi-1]||''}</b></div><div class="sp"><small>${neu?"Birinchi mavzu":`${RN(b.id)} qism, oxirgi mavzu`}</small><h2>${esc(s.title)}</h2><div class="bar"><b style="width:${st.pct}%"></b></div><p>${st.n} ta savoldan ${st.solved} tasi yechildi</p></div></div><span class="b2">${neu?"Boshlash":"Davom ettirish"}</span></button>${pfBar()}${ustOn()?`<button class="card ushm" data-us="go"><i>📷</i><span><b>Qayerda xato qildingiz?</b>Rasmga oling yoki skrinshot yuboring, xatoni topib beraman</span><u>›</u></button>`:""}${exCard()}${rvCard()}
   <div class="card c2"><h2>Bugungi vazifalar</h2>${ts.map(t=>`<button class="t2 ${t.done?"ok":""}" ${TG(t)}><i>${t.done?"✓":TI[t.id]||"✏️"}</i><div class="sp"><span>${t.t}</span><div class="bar"><b style="width:${Math.round(100*t.cur/t.n)}%"></b></div></div><small>${t.cur}/${t.n} ›</small></button>`).join("")}<button class="ch2 ${dn==3&&!op?"go":""}" data-x="chest" ${dn<3||op?"disabled":""}><img src="gifts/chest.webp" width="260" height="217" alt=""><span>${op?`<b>Sandiq ochildi</b>+${fmtC(S.bonus["x:day:"+tDay()])} coin oldingiz`:dn==3?"<b>Sandiq tayyor!</b>Bosing va coinni oling":`<b>${dn}/3 bajarildi</b>Uchalasi bajarilsa, sandiqda 5–15 coin bor`}</span></button></div><h2 class="sec">Kitoblar</h2>`;
   BOOKS.forEach(b=>{const t=bookStats(b),i=+b.id.slice(1);h+=`<button class="book" data-book="${b.id}"><div class="cover" style="${COVC[i-1]||''}"><small>${i}</small><b>${ELS[i-1]||''}</b><small>${RN(b.id)} qism</small></div><div class="sp"><h3>${esc(b.part)}</h3><div class="small mut">${esc(b.subtitle)}</div><div class="row small" style="margin:8px 0 6px"><b>${t.pct}%</b><span class="mut">o'zlashtirildi</span></div><div class="bar"><b style="width:${t.pct}%"></b></div></div></button>`});
   h+=`<h2 class="sec">Yana</h2><div class="card l2"><button data-x="go" data-v="hub"><i>🎮</i><span>O'yinlar, turnir va sertifikatlar</span>›</button>${kdOn()?`<button data-kd="ban"><i>📔</i><span>Yo'qolgan kundalik hikoyasi</span>›</button>`:""}<button data-x="go" data-v="invite"><i>🤝</i><span>Do'stni chaqirish</span>›</button></div>`;
@@ -903,7 +922,7 @@ function home0(part){if(!part&&h2On()){home2();return}
   const tot=total();let n=0,sv=0;BOOKS.forEach(b=>{const t=bookStats(b);n+=t.n;sv+=t.solved});
   const rk=ranking("all").findIndex(r=>r.me)+1;
   const L=ranking("all");const top=L[0];
-  let h=(part?"":cNote()+premCard())+(part!="books"&&top&&top.all>0?`<button class="leader" data-tab="rank"><img src="stickers/s${SX()}1.png?v=3" alt=""><div class="sp"><span class="lt">🏆 Reyting yetakchisi</span><b>${esc(top.name)}${top.me?' (siz)':''}</b><div class="small">${fmtC(top.all)} MenCoin · o'zlashtirish ${top.pct||0}%</div></div><div class="lr">${rk>1?`<small>Siz</small><b>${rk}</b><small>o'rin</small>`:`<b>👑</b>`}</div></button>`:'');
+  let h=(part?"":fanBar()+cNote()+premCard())+(part!="books"&&top&&top.all>0?`<button class="leader" data-tab="rank"><img src="stickers/s${SX()}1.png?v=3" alt=""><div class="sp"><span class="lt">🏆 Reyting yetakchisi</span><b>${esc(top.name)}${top.me?' (siz)':''}</b><div class="small">${fmtC(top.all)} MenCoin · o'zlashtirish ${top.pct||0}%</div></div><div class="lr">${rk>1?`<small>Siz</small><b>${rk}</b><small>o'rin</small>`:`<b>👑</b>`}</div></button>`:'');
   if(part!="books")h+=hubCard();
   if(part!="books")h+=nyCard()+(prVis()?"":`<button class="gift" data-tab="gift"><div style="font-size:34px">🎁</div><div><span class="soon">TEZ KUNDA</span><div style="font-weight:800">Yaqinda reytingdagi eng faol o'quvchilar sovg'aga ega bo'lishadi!</div><div class="small">MenCoin yig'ishda davom eting</div></div></button>`);
   if(part!="books"){const got=PROG.filter(p=>S.certs[p.code]).length;h+=`<div class="mcard" style="display:block"><div class="row" style="margin-bottom:10px"><b class="sp" style="font-size:17px">Sertifikatlarim</b><span class="small" style="opacity:.85">${got} / ${PROG.length} olindi</span></div><div class="seals">${PROG.map(p=>{const t=progStats(p),c=S.certs[p.code];return `<button data-act="cert" data-code="${p.code}" class="sl ${c?'on':''}"><i style="--p:${c?100:t.prog}"><em>${p.code}</em></i><span>${c?'✓ olindi':t.prog+'%'}</span></button>`}).join('')}</div><div class="small" style="opacity:.8;margin-top:8px">Har bir kitob to'liq ishlanganda o'sha kitob sertifikati beriladi.</div></div>`}
