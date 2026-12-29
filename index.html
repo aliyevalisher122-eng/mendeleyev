@@ -587,7 +587,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=167;</script>
+<script>var APP_BUILD=168;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -2196,7 +2196,7 @@ async function ckPick(f){if(!f)return;CKF=null;const err=t=>toastX(`<b>Fayl olin
 // Boshqalar ko'radigan rasmlar (profil, emoji, GIF, to'plam): har safar qoida tasdiqlanadi, keyin fayl oynasi ochiladi
 const RQS="[data-pff],[data-emf],[data-pkf],[data-gff]";let rqOk=0;
 addEventListener("click",e=>{const t=e.target;if(!t.matches||!t.matches(RQS))return;if(rqOk){rqOk=0;return}e.preventDefault();e.stopImmediatePropagation();
-  rdSheet("Rasm qoidalari",`<div class="rql"><p><b>Bunday rasm qo'yish taqiqlanadi:</b></p><ul><li>uyatsiz, behayo, yalang'och;</li><li>haqoratli yoki zo'ravonlikka oid;</li><li>birovning ruxsatsiz olingan surati;</li><li>O'zbekiston Respublikasi qonunlariga zid har qanday rasm.</li></ul><p class="rqw">⚠️ Har bir rasmni ustoz tekshiradi. Qonun buzilsa, ma'lumot <b>ichki ishlar organlariga yuborilishi mumkin</b>.</p><label class="rqc"><input type="checkbox" data-rqc><span>Qoidalarni o'qidim. Rasm uchun javobgarlikni o'z bo'ynimga olaman.</span></label><button class="btn gold" data-rqb disabled>Tasdiqlayman</button></div>`);
+  rdSheet("Rasm qoidalari",`<div class="rql"><p><b>Bunday rasm qo'yish taqiqlanadi:</b></p><ul><li>uyatsiz, behayo, yalang'och;</li><li>haqoratli yoki zo'ravonlikka oid;</li><li>birovning ruxsatsiz olingan surati;</li><li>O'zbekiston Respublikasi qonunlariga zid har qanday rasm.</li></ul><p class="rqw">⚠️ Qonun buzilsa, ma'lumot <b>ichki ishlar organlariga yuborilishi mumkin</b>.</p><label class="rqc"><input type="checkbox" data-rqc><span>Qoidalarni o'qidim. Rasm uchun javobgarlikni o'z bo'ynimga olaman.</span></label><button class="btn gold" data-rqb disabled>Tasdiqlayman</button></div>`);
   const L=document.querySelectorAll(".nypop"),d=L[L.length-1],c=d.querySelector("[data-rqc]"),b=d.querySelector("[data-rqb]");c.onchange=()=>{b.disabled=!c.checked};b.onclick=v=>{v.stopPropagation();if(!c.checked)return;d.remove();rqOk=1;t.click();rqOk=0}},true);
 // Telefondagi ilova (0.3) fayl tanlash oynasini ochmaydi: shu ish Telegram ichida davom etadi
 function noPick(m){prShut();rdSheet(m?"Qo'shiq tanlash ochilmadi":"Rasm tanlash ochilmadi",`<p style="margin:0 0 14px">Telefoningizdagi ilovaning bu versiyasi fayl tanlay olmaydi. ${m?"Musiqani":"Bu bo'limni"} hozircha <b>Telegram ichida</b> oching: botda «Ilovani ochish»ni bosing. Hisobingiz va coinlaringiz bir xil.</p><button class="btn gold" data-mz="tgo">Telegramda ochish</button>${m?`<p class="small mut" style="margin:12px 0 0">Qo'shiqlar Telegram ichida qo'shilsa, o'sha yerda yangraydi.</p>`:""}`)}
