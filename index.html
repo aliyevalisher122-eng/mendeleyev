@@ -587,7 +587,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=177;</script>
+<script>var APP_BUILD=178;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1924,13 +1924,15 @@ async function mzOwn(){if(MZ.own)return MZ.own;try{MZ.own=(await mzTx("readonly"
 async function mzAdd(fs,j=""){await mzOwn();let n=0,err="";try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   for(const f of fs){if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(f.name)){err="Faqat qo'shiq (MP3, M4A) tanlang";continue}const x={id:Date.now()+Math.random(),t:f.name.replace(/\.[a-z0-9]{2,4}$/i,"").replace(/_/g," ").trim().slice(0,80)||"Qo'shiq",b:f,n:f.size,v:false,j};try{await mzTx("readwrite",s=>s.put(x));MZ.own.push(x);n++}catch(e){err="Telefonda joy yetmadi";break}}
   toastX(n?`<b>${n} ta qo'shiq qo'shildi</b>${err?`<span>${err}</span>`:""}`:`<b>Qo'shilmadi</b><span>${err}</span>`);if(document.querySelector(".nypop .mzg")){prShut();mzSheet()}else mzDraw()}
-function mzEl(){if(MZ.el)return MZ.el;const a=MZ.el=new Audio();a.preload="auto";a.onended=()=>{if(a.src!=MZS)mzStep(1,1)};a.onplay=()=>{MZ.on=true;mzMark();mzApp()};a.onpause=()=>{MZ.on=false;mzMark();if(!a.ended)mzApp()};a.ontimeupdate=()=>{const b=document.getElementById("mzb");if(b&&a.duration>0&&!b.matches(":active"))b.value=1000*a.currentTime/a.duration};
-  try{const m=navigator.mediaSession;m.setActionHandler("play",()=>a.play());m.setActionHandler("pause",()=>a.pause());m.setActionHandler("nexttrack",()=>mzStep(1));m.setActionHandler("previoustrack",()=>mzStep(-1))}catch(e){}
+function mzEl(){if(MZ.el)return MZ.el;const a=MZ.el=new Audio();a.preload="auto";a.onended=()=>{if(a.src!=MZS)mzStep(1,1)};a.onplay=()=>{MZ.on=true;mzMark();mzApp()};a.onpause=()=>{MZ.on=false;mzMark();if(!a.ended)mzApp()};a.ondurationchange=a.onseeked=a.onplaying=mzPos;a.ontimeupdate=()=>{const b=document.getElementById("mzb");if(b&&a.duration>0&&!b.matches(":active"))b.value=1000*a.currentTime/a.duration};
+  try{const m=navigator.mediaSession;m.setActionHandler("play",()=>a.play());m.setActionHandler("pause",()=>a.pause());m.setActionHandler("nexttrack",()=>mzStep(1));m.setActionHandler("previoustrack",()=>mzStep(-1));m.setActionHandler("seekto",e=>{a.currentTime=e.seekTime})}catch(e){}
   const v=parseFloat(S.mzv);a.volume=v>=0&&v<=1?v:.6;return a}
 const mzNm=()=>{const x=MZ.q[MZ.i];return x?x.t:""},mzL=g=>(MZ.own||[]).filter(x=>g=="own"||x.j==g);
 function mzQ(g){return mzL(g).map(x=>({k:x.id,t:x.t}))}
 // Android ilova (0.8+): ilovadan chiqilganda ham qo'shiq to'xtamaydi, boshqaruv bildirishnomada
-function mzApp(){try{if(window.MKA&&MKA.music&&MZ.q.length&&!(MZ.el&&MZ.el.src==MZS))MKA.music(!!MZ.on,mzNm())}catch(e){}}
+function mzApp(){try{if(window.MKA&&MKA.music&&MZ.q.length&&!(MZ.el&&MZ.el.src==MZS))MKA.music(!!MZ.on,mzNm());mzPos()}catch(e){}}
+function mzPos(){const a=MZ.el;try{if(window.MKA&&MKA.musicAt&&a&&a.src!=MZS&&isFinite(a.duration)&&a.duration>0)MKA.musicAt(a.currentTime,a.duration)}catch(e){}
+  try{if(a&&isFinite(a.duration)&&a.duration>0&&a.src!=MZS)navigator.mediaSession.setPositionState({duration:a.duration,position:Math.min(a.currentTime,a.duration)})}catch(e){}}
 // Android ilovaning o'zi yangilanishi: books.json dagi "apk" raqami o'rnatilganidan katta bo'lsa, oyna chiqadi
 const APKU="https://github.com/aliyevalisher122-eng/mendeleyev/raw/main/ilova/Mendeleyev.apk";
 const apkC=()=>{try{return window.MKA&&MKA.appCode?MKA.appCode():0}catch(e){return 0}},apkN=()=>!!(window.MK_APP&&!PLAY&&(window.__cfg||{}).apk>apkC()&&(window.__cfg.apkto=="all"||(S.user||{}).role=="admin"));
@@ -1958,7 +1960,7 @@ const mzTgq=()=>{const nw=window.MKA&&MKA.shared,ol=x=>`<ol style="margin:0 0 14
   :mzIos()?ol(["Telegramda qo'shiqni yuklab, ustiga uzoq bosib turing.","<b>Ulashish</b> (Share) → <b>Fayllarga saqlash</b> (Save to Files) ni bosing.","Shu yerga qaytib, pastdagi tugmani bosing va <b>Fayllar</b> dan o'sha qo'shiqni tanlang."])+mzPick
   :ol(["Telegramda qo'shiqni yuklab oling.","Yonidagi <b>⋮</b> → <b>Musiqaga saqlash</b> yoki <b>Yuklanmalarga saqlash</b> ni bosing.","Shu yerga qaytib, pastdagi tugmani bosing va o'sha qo'shiqni tanlang."])+mzPick+(mzAnd()&&(window.__cfg||{}).apk?`<div class="card" style="margin:14px 0 0;background:var(--bg)"><b>${window.MK_APP?"Ilovani yangilang":"Android ilovamizda osonroq"}</b><p class="small" style="margin:4px 0 10px">Qo'shiq bir bosishda qo'shiladi, ilovadan chiqsangiz ham to'xtamaydi.</p><button class="btn ghost" data-mz="${window.MK_APP?"apup":"apin"}">${window.MK_APP?"Yangilash":"📲 Ilovani o'rnatish"}</button></div>`:""))};
 const apkIn=()=>{prShut();rdSheet("Ilovani o'rnatish",`<ol style="margin:0 0 14px;padding-left:20px;line-height:1.6"><li>Brauzer ochilib, <b>Mendeleyev.apk</b> yuklanadi.</li><li>Yuklangan fayl ustiga bosing.</li><li>Telefon so'rasa, ruxsat bering va <b>O'rnatish</b> ni bosing.</li><li>Ilovaga shu Telegram akkauntingiz bilan kiring.</li></ol><button class="btn gold" data-mz="apdl">Yuklab olish</button><p class="small mut" style="margin:10px 0 0">Coinlaringiz va natijalaringiz o'zi chiqadi. Qo'shiqlar esa ilovada qaytadan qo'shiladi.</p>`)};
-window.mzCmd=c=>{if(!MZ.el||!MZ.q.length)return;if(c=="play")MZ.el.play().catch(()=>mzLoad());else if(c=="pause")MZ.el.pause();else if(c=="next")mzStep(1);else if(c=="prev")mzStep(-1)};
+window.mzCmd=c=>{if(!MZ.el||!MZ.q.length)return;if(c=="play")MZ.el.play().catch(()=>mzLoad());else if(c=="pause")MZ.el.pause();else if(c=="next")mzStep(1);else if(c=="prev")mzStep(-1);else if(/^seek:/.test(c)){const v=+c.slice(5);if(v>=0&&MZ.el.duration>0)MZ.el.currentTime=Math.min(v,MZ.el.duration)}};
 function mzPlay(g,i=0){if(!mzOk()){go({name:"prem"});return}const a=mzEl();MZ.g=g;MZ.q=mzQ(g);if(!MZ.q.length)return;MZ.i=Math.min(i,MZ.q.length-1);if(!MZ.un){a.src=MZS;a.play().catch(()=>{});MZ.un=1}mzLoad()}
 async function mzLoad(){const a=mzEl(),x=MZ.q[MZ.i],n=++mzT;if(!x)return;const f=(await mzOwn()).find(s=>s.id==x.k);if(!f||n!=mzT)return;if(MZ.url)URL.revokeObjectURL(MZ.url);a.src=MZ.url=URL.createObjectURL(f.b);
   try{await a.play()}catch(e){if(n==mzT&&e.name!="AbortError"){MZ.on=false;toastX(`<b>Ijro etilmadi</b><span>Bu fayl turi ochilmadi</span>`)}}
