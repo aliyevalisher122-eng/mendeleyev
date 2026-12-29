@@ -587,7 +587,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=160;</script>
+<script>var APP_BUILD=161;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1790,7 +1790,7 @@ function emView(){emLoad();const d=EM.d;if(!d){shell("Emoji","",EM.err?`<div cla
   const T=total(),nm=esc(`${S.user.first} ${S.user.last||""}`.trim()),n=d.now,cur=n&&d.items.find(x=>x.id==n.id),why=emWhy(),adm=S.user.role=="admin",mw=d.wait.find(x=>x.mine),has=x=>x.id in d.own;
   let h=(emHi&&!cur?`<div class="card emh"><b>Bunaqa emojilar sizga ham kerakmi?</b><small>Savol yeching, coin yig'ing va ismingiz yoniga kimyoviy emoji qo'ying.</small></div>`:"")+`<div class="card emh"><small class="mut">Ismingiz shunday ko'rinadi</small><b>${nm} ${cur?emPic(cur,28):""}</b>${n?`<small>${n.tg?"Telegramda va ilovada":"Ilovadagi reytingda"}${n.until?`, ${sanaT(n.until)}gacha`:""}</small><button class="btn ghost" data-em="off">Olib tashlash</button>`:`<small>Hali emoji tanlanmagan</small>`}</div>`;
   if(why)h+=`<div class="card emw">ℹ️ ${why}</div>`;
-  if(adm){if(!d.ready)h+=`<div class="card"><b>Admin: emojilarning yangi rasmi bor</b><div class="small mut" style="margin:4px 0 10px">Pastida «Mendeleyev kundaligi» yozuvi bor. Bir marta bosing va 1 daqiqa kuting.</div><button class="btn gold" data-em="setup">Telegramda yangilash</button></div>`;
+  if(adm){if(d.news===false)h+=`<div class="card"><b>Admin: hammaga xabar</b><div class="small mut" style="margin:4px 0 10px">«Yangi funksiya qo'shildi, MenCoinlarni almashtirish vaqti keldi». Bot har bir o'quvchiga «Emoji olish» tugmasi bilan yuboradi. Faqat bir marta ketadi.</div><button class="btn gold" data-em="news">Hammaga yuborish</button></div>`;if(!d.ready)h+=`<div class="card"><b>Admin: emojilarning yangi rasmi bor</b><div class="small mut" style="margin:4px 0 10px">Pastida «Mendeleyev kundaligi» yozuvi bor. Bir marta bosing va 1 daqiqa kuting.</div><button class="btn gold" data-em="setup">Telegramda yangilash</button></div>`;
     const w=d.wait;if(w.length)h+=`<h2 class="sec">Tekshirish: ${w.length} ta rasm</h2>`+w.map(x=>`<div class="card"><div class="row" style="gap:12px"><img class="emi" src="data:image/png;base64,${x.img}" width="84" height="84" alt="Yuborilgan rasm"><div class="sp"><b>${esc(x.name)}</b>${x.user?`<div class="small mut">@${esc(x.user)}</div>`:""}</div></div><div class="row" style="gap:8px;margin-top:10px"><button class="btn gold" data-em="jok" data-id="${x.id}">Tasdiqlash</button><button class="btn ghost" data-em="jno" data-id="${x.id}">Rad etish</button></div></div>`).join("")}
   if(adm&&d.packs)h+=pkAdm(d);
   const it=x=>{const o=has(x),on=n&&n.id==x.id,less=!o&&T<x.cost&&!adm;return `<div class="card">${emTx(x,84)}<b>${esc(x.title)}</b><div class="small">${o?(d.own[x.id]?`${sanaT(d.own[x.id])}gacha sizniki`:"Doim sizniki"):`${fmtC(x.cost)} coin, ${x.days} kun`}</div><button class="btn ${on||less?"ghost":"gold"}" data-em="${less?"less":"ask"}" data-id="${x.id}" ${on&&(n.tg||why)?"disabled":""}>${on?(n.tg||why?"Turibdi ✓":"Telegramga qo'yish"):o?"Qo'yish":less?`Yana ${fmtC(Math.ceil(x.cost-T))} kerak`:"Olish"}</button></div>`};
@@ -1855,6 +1855,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-em]"
   else if(a=="ask")emAsk(id);
   else if(a=="less"){const x=id&&EM.d.items.find(q=>q.id==id);coinLess(x?esc(x.title):"O'z rasmingizdan emoji",x?x.cost:EM.d.custom)}
   else if(a=="gless"){const g=PR.d.gifts.find(q=>q.id==id);if(g)coinLess(esc(g.title),g.cost,gBal(g),1)}
+  else if(a=="news")ask("Xabar botdan hamma o'quvchiga hozir ketadi. Yuborasizmi?",async()=>{t.disabled=true;let g=0,l=0;const r=await prDo(null,async()=>{for(let i=0;i<200;i++){const q=await prCall("/admin/news",{},"/emoji");g+=q.good;l+=q.lost;t.textContent=`Yuborildi: ${g}`;if(q.n<20)break}return true});if(r)toastX(`<b>${g} kishiga yuborildi</b>${l?`<span>${l} kishiga bormadi (botni to'xtatgan)</span>`:""}`);emLoad(true)});
   else if(a=="pless")coinLess("O'z emoji to'plamingiz",EM.d.pack);
   else if(a=="pk"){PK=PK||{img:null,u:"",r:true,w:PKH.map((x,i)=>({t:"",m:i}))};pkForm()}
   else if(a=="pkr"){PK.r=!!t.dataset.r;pkShow()}
