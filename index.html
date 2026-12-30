@@ -603,7 +603,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=192;</script>
+<script>var APP_BUILD=193;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1522,7 +1522,7 @@ function skipQ(){ // javob yozilmaydi: savol «ishlanmagan» bo'lib qoladi, coin
 // ---------- AI: «Nega xato qildim?» ----------
 const aiOn=()=>API&&S.token&&((window.__cfg||{}).ai=="all"||(S.user&&S.user.role=="admin"));
 function fbSize(){const f=document.querySelector(".fb"),b=document.body.classList;b.toggle("fbon",!!f);b.toggle("fbai",!!(f&&f.querySelector(".aix")));if(f)document.body.style.setProperty("--fbh",f.offsetHeight+"px")}
-function aiBox(it){if(BIO||it.h||isAb(RUN.secs?RUN.secs[RUN.i]:RUN.sec))return "";return aiBox0(it)+ustBtn(0)+vidAt(it)}
+function aiBox(it){if(BIO)return it.h?"":ustBtn(0);if(it.h||isAb(RUN.secs?RUN.secs[RUN.i]:RUN.sec))return "";return aiBox0(it)+ustBtn(0)+vidAt(it)}
 function aiBox0(it){if(!aiOn())return "";const A=RUN.ai&&RUN.ai.it==it?RUN.ai:null;
   if(!A)return `<button class="aib" data-act="ai-why">🤖 Nega xato qildim?</button>`;
   if(A.wait)return `<div class="aix">🤖 O'ylayapman…</div>`;
@@ -1567,7 +1567,7 @@ function ustSheet(){let w=document.getElementById("usw");if(!w){w=document.creat
   const o=w.querySelector(".usin"),y=o?o.scrollTop:0;w.innerHTML=`<div class="usbx"><div class="ust0"><b>AI ustoz</b><button data-us="x" aria-label="Yopish">✕</button></div><div class="usin">${x}</div></div>`;const g=w.querySelector(".usin");g.scrollTop=y;if(UST.dn){UST.dn=0;setTimeout(()=>g.scrollTo({top:g.scrollHeight,behavior:"smooth"}),30)}}
 window.ustClose0=()=>ustClose();const ustClose=()=>{const w=document.getElementById("usw");if(w)w.remove();UST.tok=0};
 async function ustAsk(body,pre,ph){if(UST.busy)return;const tok=UST.tok=Date.now();Object.assign(UST,{cur:null,err:"",st:0,sim:0,mb:0,lim:0,pre,busy:ph?2:1,again:()=>ustAsk(body,pre,ph)});ustSheet();
-  let R=null,E=null;try{R=await ustCall("/ask",body)}catch(e){E=e}UST.busy=0;UST.at=0;if(R&&UST.d)UST.d.left=R.left;
+  let R=null,E=null;try{R=await ustCall("/ask",BIO?{...body,fan:"bio"}:body)}catch(e){E=e}UST.busy=0;UST.at=0;if(R&&UST.d)UST.d.left=R.left;
   if(R&&!body.item)UST.tx="";if(view.name=="ust"){const t=document.getElementById("ustx");if(t&&R&&body.text)t.value="";aiuView()}
   if(UST.tok!=tok)return;if(R)UST.cur=R;else{UST.err=PLAY&&E.code=="limit"?"Bugungi savollaringiz tugadi. Ertaga yana so'rashingiz mumkin.":E.message;UST.lim=E.code=="limit";if(["limit","nochem","check"].includes(E.code))UST.again=null}ustSheet()}
 async function ustPhoto(f){if(!f)return;let img="";try{const u=URL.createObjectURL(f),im=new Image();await new Promise((a,b)=>{im.onload=a;im.onerror=b;im.src=u});const k=Math.min(1,1500/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);img=c.toDataURL("image/jpeg",.82).split(",")[1]}catch(e){toastX("<b>Rasm ochilmadi</b><span>Boshqa rasm tanlab ko'ring</span>");return}ustAsk({img},0,1)}
@@ -3376,7 +3376,7 @@ const CFG0={"books": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"], "programs
 function cfgPick(c){const ok=x=>x&&Array.isArray(x.books)&&x.pages&&(x.app||0)>=APP_BUILD;
   if(ok(c)){try{localStorage.setItem("mk_cfg",JSON.stringify(c))}catch(e){}return c}
   let s=null;try{s=JSON.parse(localStorage.getItem("mk_cfg"))}catch(e){}return ok(s)?s:CFG0}
-fetch("data/books.json?t="+Date.now(),{cache:"no-store"}).then(r=>{try{const d=tDay(Date.parse(r.headers.get("date")));if(d>(S.sd||""))S.sd=d}catch(e){}return r.json()}).then(c=>{try{if((c.app||0)>APP_BUILD&&new URLSearchParams(location.search).get("u")!=String(c.app))location.replace(location.pathname+"?u="+c.app+location.hash)}catch(e){}return c}).catch(()=>null).then(cfg=>{cfg=cfgPick(cfg);if(BIO){const b=cfg.bio||BIOC;cfg={app:cfg.app,apk:cfg.apk,apkto:cfg.apkto,enc:cfg.enc||"all",h2:"all",rv:"all",ex:"all",dtill:cfg.extill,locv:b.locv||1,...b}}
+fetch("data/books.json?t="+Date.now(),{cache:"no-store"}).then(r=>{try{const d=tDay(Date.parse(r.headers.get("date")));if(d>(S.sd||""))S.sd=d}catch(e){}return r.json()}).then(c=>{try{if((c.app||0)>APP_BUILD&&new URLSearchParams(location.search).get("u")!=String(c.app))location.replace(location.pathname+"?u="+c.app+location.hash)}catch(e){}return c}).catch(()=>null).then(cfg=>{cfg=cfgPick(cfg);if(BIO){const b=cfg.bio||BIOC;cfg={app:cfg.app,apk:cfg.apk,apkto:cfg.apkto,ust:cfg.ust,enc:cfg.enc||"all",h2:"all",rv:"all",ex:"all",dtill:cfg.extill,locv:b.locv||1,...b}}
   window.__cfg=cfg;
   const get=()=>Promise.all(cfg.books.map(id=>fetch("data/"+id+".json?v="+((cfg.ver||{})[id]||1)).then(r=>r.json())));const P=cfg.enc?null:get();if(P)P.catch(()=>{});
   return (async()=>{const t0=tgStart();if(t0)await t0;return ktBooks(()=>P||get())})();
