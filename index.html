@@ -603,7 +603,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=198;</script>
+<script>var APP_BUILD=199;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -670,7 +670,7 @@ let S={user:null,ans:{},bonus:{},joinClicked:false,week:{},t0:null,act:0,certs:{
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 S.dirty=Object.assign({a:{},log:[],bon:{},certs:[]},S.dirty||{});
 // Akkaunt ikkala fanda bitta: kirish ma'lumoti kimyo holatidan olinadi va o'zgarsa, unga qaytarib yoziladi
-const SHF=["user","token","pending","lc","bk","joinClicked","tgu","ref"],shJ=()=>JSON.stringify(SHF.map(k=>S[k]));let shS="";
+const SHF=["user","token","pending","lc","bk","kk","joinClicked","tgu","ref"],shJ=()=>JSON.stringify(SHF.map(k=>S[k]));let shS="";
 if(BIO){let c={};try{c=JSON.parse(localStorage.getItem(KEY0)||"{}")}catch(e){}if(S.token&&S.token!=c.token&&(c.token||!c.user))S={user:null,ans:{},bonus:{},week:{},t0:null,act:0,certs:{},token:null,dirty:{a:{},log:[],bon:{},certs:[]}};
   SHF.forEach(k=>{if(c[k]===undefined)delete S[k];else S[k]=c[k]});if(S.user)S.user={...S.user,adj:S.badj||0};S.kbsys=true;shS=shJ()}
 function shBack(){const j=shJ();if(j==shS)return;shS=j;try{let c=JSON.parse(localStorage.getItem(KEY0)||"{}");if(S.token&&c.token&&S.token!=c.token)c={};const a=(c.user||{}).adj||0;SHF.forEach(k=>{if(S[k]===undefined)delete c[k];else c[k]=S[k]});if(c.user)c.user={...c.user,adj:a};localStorage.setItem(KEY0,JSON.stringify(c))}catch(e){}}
@@ -829,7 +829,7 @@ function render(){setTimeout(useWatch,0);kbClose();fbSize();setTimeout(fbSize,0)
   const v=view.name;
   document.body.classList.toggle("calm",v=="kd");document.body.classList.toggle("h2",v=="home"&&h2On());kdMus(v=="kd");
   blkLd();if(blkOn()&&!["prem","me"].includes(v))return blkView();
-  {const b=kitBk();if(kitShut(b))return kitView(b);if(v=="home"||v=="book"||v=="sec"||v=="read")kitLd()}
+  {const b=kitBk();if(kitShut(b))return kitView(b);if(b&&(BOOKS.find(x=>x.id==b)||{}).kx)return kitWait();if(v=="home"||v=="book"||v=="sec"||v=="read")kitLd()}
   if(v=="home") home();else if(v=="kitadm") kitAdm();else if(v=="kdin") kdHome();else if(v=="prin") prIn();else if(v=="apk") apkView();else if(v=="kd") kdPage();else if(v=="hub"||v=="books") home0(v);else if(v=="sec") secView();else if(v=="book") bookView();else if(v=="quiz") quiz();else if(v=="result") result();
   else if(v=="bat") battle();else if(v=="batplay") batPlay();else if(v=="stu") stuView();else if(v=="errst") errStat();else if(v=="ustat") ustView();
   else if(v=="read") readerView();else if(v=="dars")darsView();else if(v=="darsp")darspView();else if(v=="kons")konsView();else if(fxRoute(v)){}else if(v=="rank") rank();else if(v=="gift") gifts();else if(v=="music")mzMu()?musView():go({name:"home"});else if(v=="pmy")mzVis()?pmyView():go({name:"home"});else if(v=="pview")pvView();else if(v=="emoji")emVis()?emView():go({name:"home"});else if(v=="prem")premView();else if(v=="premadm")premAdm();else if(v=="parl")plsView();else if(v=="plan")planView();else if(v=="rev")rvView();else if(v=="ex")exView();else if(v=="exres")exRes();else if(v=="teach") teach();else if(v=="me") profile();else if(v=="cert") certView();
@@ -976,7 +976,7 @@ let ktoAt=0,KTA=null;
 const kitMe=()=>S.kit&&S.kit.t==String(S.token).slice(0,8)?S.kit:null;
 const kitAll=()=>{if(BIO||!API||!S.token||!S.user||S.user.role!="student"||prAct())return true;const k=kitMe();return !k||k.on||!!(k.u&&Date.parse(k.u)>Date.now())};
 const kitShut=b=>!!b&&/^b\d+$/.test(b)&&b!="b1"&&!kitAll();
-async function kitLd(f){if(BIO||!API||!S.token||!S.user||window.PV||S.user.role!="student"||!f&&Date.now()-ktoAt<60000)return;ktoAt=Date.now();const w=kitAll();try{const d=await prCall("/kit",null,"/profil");if(typeof d.on!="boolean")return;S.kit={t:String(S.token).slice(0,8),on:d.on,u:d.u||""};save()}catch(e){return}if(w!=kitAll()&&["home","books","book","sec","read","quiz"].includes(view.name)&&!document.querySelector(".nypop"))render()}
+async function kitLd(f){if(BIO||!API||!S.token||!S.user||window.PV||S.user.role!="student"||!f&&Date.now()-ktoAt<60000)return;ktoAt=Date.now();const w=kitAll();try{await ktKeys()}catch(e){return}if(BKM)return;if(kitAll()&&kt2()&&BOOKS.some(b=>b.kx)){kitFill();return}if(w!=kitAll()&&["home","books","book","sec","read","quiz"].includes(view.name)&&!document.querySelector(".nypop"))render()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)kitLd()});setInterval(()=>{if(!document.hidden)kitLd()},300000);
 const kitBk=()=>{const v=view.name,findBookOf=i=>(BOOKS.find(b=>b.sections.some(s=>s.id==i))||{}).id;if(v=="book"||v=="read")return view.book;if(v=="sec")return findBookOf(view.sec);if(v=="quiz"&&RUN)return RUN.mode=="book"?RUN.book:RUN.mode?"":findBookOf(RUN.sec);return ""};
 function kitView(bid){const b=BOOKS.find(x=>x.id==bid)||BOOKS[0];prLoad();kitLd();shell(esc(b.part),esc(b.subtitle),`<div class="card" style="text-align:center;padding:24px 18px"><div style="font-size:46px">🔒</div><h2 style="margin:6px 0 8px">Bu kitob hozir yopiq</h2><p style="margin:0 0 14px">${PLAY?"Birinchi kitob ochiq, undan boshlashingiz mumkin.":`Birinchi kitob hammaga ochiq. Qolgan kitoblar <b>Premium</b> bilan ochiladi va Premium tugaguncha ochiq turadi.`}</p>${PLAY||!prVis()?"":`<button class="btn gold" data-p="go" data-v="prem">Premium haqida</button>`}<button class="btn ghost" data-book="b1" style="margin-top:8px">1-kitobni ochish</button></div><p class="note">Markazda o'qisangiz, ustozingizga ayting: kitoblarni u ochib beradi. Oldingi natijalaringiz va coinlaringiz saqlanadi.</p>`,{back:true,tab:"home"})}
@@ -986,7 +986,7 @@ function kitAdm(){if(!isAdm()){go({name:"home"});return}const T=x=>shell("Kitobl
   const R=x=>`<div class="row" style="gap:10px;padding:10px 0;border-top:1px solid var(--line)"><div class="sp" style="min-width:0"><b>${esc(x.name)}</b><div class="small mut">${[x.user?"@"+esc(x.user):"",x.g?esc(x.g):"",sanaT(x.at)+" kirgan"].filter(Boolean).join(" · ")}</div>${x.u&&!x.src?`<div class="small">👑 Premium, ${sanaT(x.u)}gacha ochiq</div>`:""}</div><button class="btn ${x.src?"ghost":"gold"}" style="width:auto;padding:9px 14px;flex:none" data-kto="${x.src?"off":"on"}" data-id="${x.id}">${x.src?"Yopish":"Ochish"}</button></div>`,
     BL=KTA.filter(x=>x.blk),G=k=>KTA.filter(x=>x.src==k),A=G(""),B=G("ustoz"),C=G("eski"),L=(t,l,e)=>`<h2 class="sec">${t} · ${l.length}</h2><div class="card">${l.length?l.map(R).join(""):`<span class="mut">${e}</span>`}</div>`;
   T(`<div class="card small">Yangi kirgan o'quvchiga faqat 1-kitob ochiq. Markazingizga keladigan o'quvchi yonidagi <b>Ochish</b> ni bossangiz, hamma kimyo kitoblari ochiladi va o'zingiz yopmaguningizcha ochiq turadi.</div>${BL.length?`<h2 class="sec">⛔ Kirishi cheklangan · ${BL.length}</h2><div class="card">${BL.map(x=>`<div class="row" style="gap:10px;padding:10px 0;border-top:1px solid var(--line)"><div class="sp" style="min-width:0"><b>${esc(x.name)}</b><div class="small mut">${x.user?"@"+esc(x.user)+" · ":""}faqat Premium bilan kiradi</div></div><button class="btn gold" style="width:auto;padding:9px 14px;flex:none" data-kto="ruxsat" data-id="${x.id}">Ruxsat berish</button></div>`).join("")}</div>`:""}${L("🔒 Yangi o'quvchilar",A,"Hozircha yangi o'quvchi yo'q")}${L("🔓 Siz ochganlar",B,"Hali hech kimga ochmagansiz")}<details class="card"><summary><b>Oldin kirganlar · ${C.length}</b> (hammasi ochiq)</summary>${C.map(R).join("")}</details><p class="note"><a href="#" data-kto="re">Yangilash</a></p>`)}
-document.addEventListener("click",e=>{const t=e.target.closest("[data-kto]");if(!t)return;e.preventDefault();const a=t.dataset.kto,id=+t.dataset.id;if(a=="go"){KTA=null;go({name:"kitadm"})}else if(a=="re"){KTA=null;kitAdm()}else if(a=="ruxsat"){t.disabled=true;kitCall(id,null,false)}else if(a=="on"){t.disabled=true;kitCall(id,true)}else if(a=="off"){const x=KTA.find(y=>y.id==id);ask(`${x?x.name:"O'quvchi"} uchun kitoblar yopilsinmi? 1-kitob ochiq qoladi.`,()=>kitCall(id,false))}});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-kto]");if(!t)return;e.preventDefault();const a=t.dataset.kto,id=+t.dataset.id;if(a=="fill"){kfE=0;kitWait()}else if(a=="go"){KTA=null;go({name:"kitadm"})}else if(a=="re"){KTA=null;kitAdm()}else if(a=="ruxsat"){t.disabled=true;kitCall(id,null,false)}else if(a=="on"){t.disabled=true;kitCall(id,true)}else if(a=="off"){const x=KTA.find(y=>y.id==id);ask(`${x?x.name:"O'quvchi"} uchun kitoblar yopilsinmi? 1-kitob ochiq qoladi.`,()=>kitCall(id,false))}});
 function bookView(){
   const b=BOOKS.find(x=>x.id==view.book),t=bookStats(b);
   let h=b.pg?`<button class="rdopen" data-y="open" data-b="${b.id}"><span style="font-size:34px">📖</span><div class="sp"><b>Kitobni ochish</b><div class="small">${S.bp&&S.bp[b.id]?`${S.bp[b.id]}-betda to'xtagansiz · eng uzoq: ${(S.bmax||{})[b.id]||S.bp[b.id]}-bet`:`${b.pg} bet — kitobni varoqlab, savollarni shu yerda yeching`}</div><div class="bar" style="margin-top:8px;background:rgba(255,255,255,.25)"><b style="width:${Math.round(100*((S.bmax||{})[b.id]||0)/b.pg)}%;background:#FFD25A"></b></div></div><span style="font-size:22px">›</span></button>`:'';
@@ -1399,11 +1399,18 @@ function secView(){
 function findSec(id){for(const b of BOOKS)for(const s of b.sections)if(s.id==id)return s;if(SRT&&isS(id))return SRT.find(s=>s.id==id);if(ABT)return ABT.find(s=>s.id==id)}
 // Abituriyentlar bazasi (data/abt.json): kitoblardan alohida, faqat kerak bo'lganda yuklanadi. Bo'limlari b90s1, b90s2, ...
 // Qulflangan kitoblar: q/ dagi fayllar serverdan olingan kalit (S.bk) bilan shu yerda ochiladi
-let BKM=0,ktC=null,ktCs="",ktF=null,ktB=0,ktE="";const ktOn=()=>{const e=(window.__cfg||{}).enc;return !!API&&!!(window.crypto&&crypto.subtle)&&(e=="all"||e=="admin"&&!!(S.user&&S.user.role=="admin"))};
+let BKM=0,ktF=null,ktB=0,ktE="";const ktOn=()=>{const e=(window.__cfg||{}).enc;return !!API&&!!(window.crypto&&crypto.subtle)&&(e=="all"||e=="admin"&&!!(S.user&&S.user.role=="admin"))};
 const ktPH="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='1075'%20height='1521'/%3E";
-async function ktKey(bad){if(!S.bk||S.bk==bad){ktF=ktF||call("/key").finally(()=>{ktF=null});S.bk=(await ktF).k;save()}if(!ktC||ktCs!=S.bk){const s=S.bk;ktC=await crypto.subtle.importKey("raw",Uint8Array.from(atob(s),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);ktCs=s}return ktC}
-async function ktBuf(u){const q=await fetch("q/"+u.replace(/\.(webp|json)(?=\?|$)/,".bin"));if(!q.ok)throw Error("fayl "+q.status);const a=new Uint8Array(await q.arrayBuffer()),d=async k=>new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:a.subarray(0,12)},k,a.subarray(12)));
-  const k=await ktKey(),s=ktCs;try{return await d(k)}catch(e){return d(await ktKey(s))}}
+// Ikki kalit: k — 1-kitob, biologiya va variantlar; k2 — kimyo 2–9-kitoblar (server faqat ruxsati borlarga beradi)
+const ktP2=u=>/^(data|pages)\/b[2-9][\/.]/.test(u),ktT=()=>String(S.token).slice(0,8),ktI=new Map();
+const ktImp=s=>{let p=ktI.get(s);if(!p){p=crypto.subtle.importKey("raw",Uint8Array.from(atob(s),c=>c.charCodeAt(0)),"AES-GCM",false,["decrypt"]);ktI.set(s,p)}return p};
+const kkMe=()=>S.kk&&S.kk.t==ktT()?S.kk:null,ktL=u=>{const q=kkMe()||{};return [...new Set(ktP2(u)?[q.k2,S.bk,q.k]:[q.k,q.k2,S.bk])].filter(Boolean)},kt2=()=>!!((kkMe()||{}).k2||S.bk);
+function kitSet(d){if(typeof d.on!="boolean"||!d.k)return;S.kk={t:ktT(),k:d.k,k2:d.k2||""};if(!d.k2)delete S.bk;S.kit={t:ktT(),on:d.on,u:d.u||""};save()}
+function ktKeys(){return ktF=ktF||prCall("/kit",null,"/profil").then(kitSet).finally(()=>{ktF=null})}
+async function ktBuf(u){if(!kkMe()&&!S.bk)await ktKeys();const q=await fetch("q/"+u.replace(/\.(webp|json)(?=\?|$)/,".bin"));if(!q.ok)throw Error("fayl "+q.status);const a=new Uint8Array(await q.arrayBuffer());
+  const op=async L=>{for(const s of L)try{return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:a.subarray(0,12)},await ktImp(s),a.subarray(12)))}catch(e){}return null};
+  let z=await op(ktL(u));if(!z){await ktKeys();z=await op(ktL(u))}if(z)return z;
+  const w=await fetch(API.replace(/\/api$/,"/profil/kit/fayl?u=")+encodeURIComponent(u.replace(/\.(webp|json).*$/,"")),{headers:{"x-session":S.token}});if(!w.ok)throw Error("kalit");return new Uint8Array(await w.arrayBuffer())}
 async function ktJson(u){const b=await ktBuf(u);if(window.DecompressionStream)return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json();return JSON.parse(new TextDecoder().decode(ktInf(b)))}
 // Eski telefonlar uchun gzip ochuvchi
 function ktInf(b){let p=10,bp=0,bv=0,n=0;const o=new Uint8Array(new DataView(b.buffer,b.byteOffset+b.length-4,4).getUint32(0,true));
@@ -1422,7 +1429,16 @@ const ktSrc=u=>{if(!ktOn())return u;const x=ktM.get(u);return x&&x.u||ktPH};
 new MutationObserver(()=>{if(!ktOn())return;document.querySelectorAll("img[data-kt]").forEach(im=>{const u=im.dataset.kt;im.removeAttribute("data-kt");ktPic(u).then(z=>{if(im.isConnected&&im.src!=z)im.src=z}).catch(()=>{im.alt="Rasm ochilmadi. Internetni tekshiring.";im.src="data:,"})})}).observe(document.documentElement,{childList:true,subtree:true});
 // Savolsiz ro'yxat: kirilmagan paytda va ota-ona sahifasida
 async function ktMeta(){const L=await fetch(`q/${BIO?"bmeta":"meta"}.json?v=`+window.__cfg.app).then(r=>{if(!r.ok)throw 0;return r.json()}),D=["oson","o'rta","qiyin"];return L.map(b=>({...b,sections:b.sections.map(([id,title,kind,I])=>({id,title,kind,items:I.map(([i,l],k)=>({id:i,n:k+1,lv:D[l]}))}))}))}
-const ktFull=()=>Promise.all(window.__cfg.books.map(id=>ktJson("data/"+id+".json?v="+((window.__cfg.ver||{})[id]||1))));
+// Yopiq kitobdan faqat ro'yxat olinadi (kx), savollarining o'zi emas
+async function ktFull(){if(!BIO&&!(kkMe()&&kitMe()))try{await ktKeys()}catch(e){if(!S.bk)throw e}
+  const no=id=>!BIO&&ktP2("data/"+id+".")&&(kitShut(id)||!kt2()),I=window.__cfg.books,M=I.some(no)?await ktMeta():[];
+  return Promise.all(I.map(id=>{const m=no(id)&&M.find(b=>b.id==id);if(m){m.kx=1;return m}return ktJson("data/"+id+".json?v="+((window.__cfg.ver||{})[id]||1))}))}
+// Premium olinganda yoki ustoz ochganda: qolgan kitoblarni yuklash
+let kfB=0,kfE=0;async function kitFill(){if(kfB)return;kfB=1;kfE=0;try{await ktKeys();if(!kt2())throw 0;const bs=await ktFull();if(bs.some(b=>b.kx))throw 0;bkSet(bs);BKM=0}catch(e){kfE=1}kfB=0;if(["home","books","book","sec","read"].includes(view.name)&&!document.querySelector(".nypop"))render()}
+function kitWait(){if(!kfE)kitFill();shell("Kitob","",`<div class="card" style="text-align:center"><div style="font-size:44px">📚</div>${kfE?`<b>Kitob ochilmadi</b><p class="small mut">Internetni tekshirib, qayta urinib ko'ring.</p><button class="btn" data-kto="fill">Qayta urinish</button>`:"<b>Kitob ochilmoqda…</b>"}</div>`,{back:true,tab:"home"})}
+// Yopiq kitobdagi alohida savollar (batl, turnir, kun savoli, variant) serverdan olinadi
+const kitMiss=q=>BIO?[]:(q||[]).filter(k=>{const x=batItem(k);return x&&!x.t});
+async function kitNeed(q){const M=kitMiss(q);if(!M.length)return;const d=await prCall("/kit/savol",{ids:M},"/profil");M.forEach(k=>{const x=batItem(k),y=(d.items||{})[k];if(x&&y)Object.assign(x,y)});if(kitMiss(q).length)throw Error("Savollar yuklanmadi")}
 async function ktBooks(plain){if(!ktOn())return plain();if(!PVT&&S.token){try{return await ktFull()}catch(e){ktE="1"}}BKM=1;return ktMeta()}
 function bkSet(bs){BOOKS=bs;BOOKS.forEach(b=>{b.pg=(((window.__cfg||{}).pages)||{})[b.id]||0});PROG=BOOKS.map(b=>{const i=+b.id.slice(1)-1;return {code:PC(i),books:[b.id],name:BIO?b.part:`${ROMN[i]} qism`,els:BIO?b.subtitle:ELS[i]||"",parts:BIO?b.part+" kitobi":`${ROMN[i]} qism`}})}
 // Kirgandan keyin kitoblar shu yerda ochiladi
@@ -1431,7 +1447,7 @@ function ktWait(){document.getElementById("app").innerHTML=`<main id="main"><div
 // Milliy sertifikat variantlari: doim qulflangan fayldan (q/data/srt.bin), kalit faqat kirgan o'quvchida
 let SRT=null,srP=null;const srU=()=>`data/${BIO?"bsrt":"srt"}.json?v=`;const isS=id=>/^b91s/.test(id||"");
 function srLoad(){return SRT?Promise.resolve(SRT):srP=srP||ktJson(srU()+(((window.__cfg||{}).ver||{}).srt||1)).then(j=>SRT=j.sections).catch(e=>{srP=null;throw e})}
-const exLd=q=>srNeed(q)?srLoad():abLoad(),srNeed=q=>!SRT&&(q||[]).some(isS);
+const exLd=async q=>{if(srNeed(q))await srLoad();else if(!ABT&&(q||[]).some(isAb))await abLoad();await kitNeed(q)},srNeed=q=>!SRT&&(q||[]).some(isS);
 let ABV=[],ABT=null,abP=null;const isAb=id=>/^b90s/.test(id||"");
 function abLoad(){if(BIO&&!ABT){ABV=BIOD.map(x=>{const q=findSec(x[1]);return q?q.items.map(i=>x[1]+"|"+i.id):[]});ABT=[];}return ABT?Promise.resolve(ABT):abP=abP||(ktOn()?ktJson("data/abt.json?v="+((window.__cfg.ver||{}).abt||1)):fetch("data/abt.json?v="+(((window.__cfg||{}).ver||{}).abt||1)).then(q=>{if(!q.ok)throw 0;return q.json()})).then(j=>(ABV=j.v||[],ABT=j.sections)).catch(e=>{abP=null;throw e})}
 function abQ(it){const T=x=>fm(x).replace(/_\{([^}]*)\}/g,"<sub>$1</sub>").replace(/\^\{([^}]*)\}/g,"<sup>$1</sup>");
@@ -2218,7 +2234,7 @@ function exTopic(k){const K=EXK[k],T=exDone(k),N=k=="abt"?30:40,w=T.map(x=>(K.w[
 function exMake(k){const K=EXK[k],old=k=="abt"?exSeen():new Set(((S.exO||{})[k]||[]).concat(srSeen().map(x=>x[0]))),used=new Set(),A=[],B=[];
   exL(k).forEach(([g,,m,o])=>{exPick(m.filter(id=>{const s=findSec(id);return s&&s.kind=="test"}),K.w[g]||0,K.lv,old,used).forEach(q=>A.push([q,g]));exPick(o||[],K.o[g]||0,[0,.7,.3],old,used).forEach(q=>B.push([q,g]))});
   const Q=A.concat(B);(S.exO=S.exO||{})[k]=Q.map(x=>x[0]).concat((S.exO||{})[k]||[]).slice(0,k=="abt"?1600:240);return Q}
-const abErr=()=>toastX("<b>Savollar yuklanmadi</b><span>Internetni tekshirib, qayta urining</span>"),abNeed=q=>!ABT&&(q||[]).some(isAb)||srNeed(q);
+const abErr=()=>toastX("<b>Savollar yuklanmadi</b><span>Internetni tekshirib, qayta urining</span>"),abNeed=q=>!ABT&&(q||[]).some(isAb)||srNeed(q)||kitMiss(q).length>0;
 function exStart(k,m){if(!exLeft(k)||S.exR)return;if(k=="abt"&&!ABT){abLoad().then(()=>exStart(k,m)).catch(abErr);return}const N=k=="abt"?30:40,Q=m==2?exTopic(k):m?k=="abt"?exOld(k):srOld():exMake(k);if(m&&Q.length<N)return;S.exR={k,...(m?{m:+m}:{}),q:Q.map(x=>x[0]),g:Q.map(x=>x[1]),a:{},i:0,t0:Date.now(),end:Date.now()+EXK[k].min*6e4};save();exGo()}
 // Abituriyentlar: ABN ta doimiy variant (abt.json dagi v), har savol faqat bitta variantda
 function abStart(v){if(!exLeft("abt")||S.exR)return;abLoad().then(()=>{const Q=ABV[v-1];if(!Q||Q.some(q=>!rvIt(q))){abErr();return}if(S.exR)return;(S.exO=S.exO||{}).abt=[...new Set(Q.concat(S.exO.abt||[]))].slice(0,1600);S.exR={k:"abt",av:v,q:Q.slice(),g:Q.map(abGq),a:{},i:0,t0:Date.now(),end:Date.now()+36e5};save();exGo()}).catch(abErr)}
@@ -2506,8 +2522,8 @@ function hubCard(){
 // ---------- kun savoli ----------
 let QD={st:null,loading:false};
 function allTests(){const out=[];BOOKS.forEach(b=>b.sections.forEach(s=>{if(s.kind=="test")s.items.forEach(it=>{if(it.t=="mcq")out.push([s,it])})}));return out}
-function qotdItem(day=tDay()){const all=allTests();if(!all.length)return null;if(QD.st&&QD.st.day==day&&QD.st.qid){const x=all.find(([s,it])=>s.id+"|"+it.id==QD.st.qid);if(x)return x}const hard=all.filter(([,it])=>it.lv=="qiyin");const pool=hard.length>20?hard:all;return pool[hsh("qotd|"+day)%pool.length]}
-async function loadQotd(){if(!API||!S.token)return;QD.loading=true;try{QD.st=await call("/qotd?day="+tDay())}catch(e){QD.err=e.message}QD.loading=false;if(view.name=="qotd")qotdView()}
+function qotdItem(day=tDay()){const all=allTests();if(!all.length)return null;if(!BIO&&BOOKS.some(b=>b.kx)){const x=QD.st&&QD.st.day==day&&QD.st.qid&&rvIt(QD.st.qid);return x&&x[1].t?x:null}if(QD.st&&QD.st.day==day&&QD.st.qid){const x=all.find(([s,it])=>s.id+"|"+it.id==QD.st.qid);if(x)return x}const hard=all.filter(([,it])=>it.lv=="qiyin");const pool=hard.length>20?hard:all;return pool[hsh("qotd|"+day)%pool.length]}
+async function loadQotd(){if(!API||!S.token)return;QD.loading=true;try{const d=await call("/qotd?day="+tDay());await kitNeed([d.qid].filter(Boolean));QD.st=d}catch(e){QD.err=e.message}QD.loading=false;if(view.name=="qotd")qotdView()}
 function qotdView(){
   const q=qotdItem();if(!q){shell("Kun savoli","",'<div class="card">Savollar yuklanmoqda…</div>',{back:true});return}
   const [s,it]=q,st=QD.st,mine=st&&st.mine;const loc=S.fl.qd&&S.fl.qd.day==tDay()?S.fl.qd:null;const done=mine||loc;
@@ -2555,7 +2571,7 @@ function tourView(){clearInterval(trPoll);const d=TR.d;let h="";
   const els=document.querySelectorAll('[data-cd2]');if(els.length){const t=setInterval(()=>{if(view.name!="tour"){clearInterval(t);return}let re=false;els.forEach(e=>{const ms=+e.dataset.cd2-tnow();e.textContent=hms(ms);if(ms<=0)re=true});if(re){clearInterval(t);loadTour()}},1000)}
   if(live||now<d.end+120000)trPoll=setInterval(()=>{if(view.name!="tour"){clearInterval(trPoll);return}loadTour()},live?5000:20000);
 }
-function tourGo(){const d=TR.d;if(!d)return;let L=(d.qids||[]).map(q=>{const it=batItem(q);return it&&[q,it]});if(!L.length||L.some(x=>!x))L=tourItems(d.week).map(([s,it])=>[s.id+"|"+it.id,it]);const items=L.map(x=>x[1]);call("/tour",{method:"POST",body:{week:d.week,start:1}}).catch(()=>{});TP={week:d.week,items,qids:L.map(x=>x[0]),i:0,ans:{},t0:tnow(),end:d.end,sent:false};go({name:"tourplay"})}
+async function tourGo(){const d=TR.d;if(!d)return;try{await kitNeed(d.qids)}catch(e){abErr();return}let L=(d.qids||[]).map(q=>{const it=batItem(q);return it&&[q,it]});if(!L.length||L.some(x=>!x))L=tourItems(d.week).map(([s,it])=>[s.id+"|"+it.id,it]);const items=L.map(x=>x[1]);call("/tour",{method:"POST",body:{week:d.week,start:1}}).catch(()=>{});TP={week:d.week,items,qids:L.map(x=>x[0]),i:0,ans:{},t0:tnow(),end:d.end,sent:false};go({name:"tourplay"})}
 function tourPlay(){clearInterval(tpTick);if(!TP){go({name:"tour"});return}const it=TP.items[TP.i],sel=TP.ans[TP.i];
   const h=`<div class="qtop"><span class="tag" style="background:#FFF1C2;color:#7A5200">🏆 Turnir</span><div class="bar"><b style="width:${Math.round(100*Object.keys(TP.ans).length/TP.items.length)}%;background:var(--gold)"></b></div><b id="tptm" class="small"></b></div>
    <div class="row" style="margin:6px 0"><span class="small mut">Savol ${TP.i+1} / ${TP.items.length}</span></div>${qH(it)}
@@ -2636,7 +2652,7 @@ const CMP=[["Suv","H2O"],["Osh tuzi (natriy xlorid)","NaCl"],["Karbonat angidrid
 const VALS={H:"I",Li:"I",Na:"I",K:"I",F:"I",Ag:"I",Be:"II",Mg:"II",Ca:"II",Ba:"II",Zn:"II",O:"II",Al:"III",B:"III",Sr:"II",Cd:"II",Rb:"I",Cs:"I",Ga:"III",Sc:"III"};
 let GM=null,gmTick=null;
 function sub(f){return String(f).replace(/(\d+)/g,"<sub>$1</sub>")}
-let bgT=null;function bgPool(){if(bgT&&bgT.n==BOOKS.length)return bgT;const el=[],fm=[];BOOKS.forEach(b=>b.sections.forEach(s=>s.items.forEach(it=>{if(it.t!="mcq"||it.im)return;if(+it.n>=33)fm.push(it);else if(it.q.length<120&&!it.q.includes("\n")&&Object.values(it.o).every(x=>x.length<46))el.push(it)})));return bgT={n:BOOKS.length,el,fm}}
+let bgT=null;function bgPool(){if(bgT&&bgT.n==BOOKS.filter(b=>!b.kx).length)return bgT;const el=[],fm=[];BOOKS.forEach(b=>b.sections.forEach(s=>s.items.forEach(it=>{if(it.t!="mcq"||it.im)return;if(+it.n>=33)fm.push(it);else if(it.q.length<120&&!it.q.includes("\n")&&Object.values(it.o).every(x=>x.length<46))el.push(it)})));return bgT={n:BOOKS.filter(b=>!b.kx).length,el,fm}}
 function gmQ(){const r=Math.random;const g=GM.g;if(BIO){const P=bgPool()[g=="fm"?"fm":"el"],it=P[Math.floor(r()*P.length)],a=it.o[it.a],W=shuf(Object.values(it.o).filter(x=>x!=a),r).slice(0,3);return {q:`<b style="font-size:${g=="fm"?20:18}px;line-height:1.35;display:block">${esc(it.q.split("\n").pop())}</b>`,a,o:shuf([a,...W],r).map(x=>[x,esc(x)])}}
   if(g=="el"){const z=1+Math.floor(r()*56);const ans=PTS[z-1];const opts=new Set([ans]);while(opts.size<4)opts.add(PTS[Math.floor(r()*56)]);return {q:`<b>${PTN[z-1]}</b>`,a:ans,o:shuf([...opts],r).map(x=>[x,x])}}
   if(g=="fm"){const c=CMP[Math.floor(r()*CMP.length)];const opts=new Set([c[1]]);while(opts.size<4)opts.add(CMP[Math.floor(r()*CMP.length)][1]);return {q:`<b>${c[0]}</b>`,a:c[1],o:shuf([...opts],r).map(x=>[x,sub(x)])}}
@@ -3148,7 +3164,7 @@ function batForm(){
   <button class="btn gold" data-act="bt-send" ${F.opp&&F.book&&F.slot&&!F.busy?'':'disabled'}>${F.busy?"Yuborilmoqda…":"⚔️ Taklif yuborish"}</button><button class="btn ghost" data-act="bt-back" style="margin-top:8px">Bekor qilish</button>`;
 }
 let BP=null;
-async function batGo(id){try{const r=await call("/battle/start?id="+id);BT.off=r.now-Date.now();const items=r.qids.map(batItem);if(items.some(x=>!x)){alert("Savollar topilmadi. Ilovani yangilang (sahifani qayta oching).");return}BP={id,items,qids:r.qids,i:0,ans:{},end:r.end,sent:false};go({name:"batplay"})}catch(e){alert(e.message||"Batlni boshlab bo'lmadi");loadBattles()}}
+async function batGo(id){try{const r=await call("/battle/start?id="+id);BT.off=r.now-Date.now();await kitNeed(r.qids);const items=r.qids.map(batItem);if(items.some(x=>!x)){alert("Savollar topilmadi. Ilovani yangilang (sahifani qayta oching).");return}BP={id,items,qids:r.qids,i:0,ans:{},end:r.end,sent:false};go({name:"batplay"})}catch(e){alert(e.message||"Batlni boshlab bo'lmadi");loadBattles()}}
 let bpTick=null;
 function batPlay(){
   clearInterval(bpTick);if(!BP){go({name:"bat"});return}
