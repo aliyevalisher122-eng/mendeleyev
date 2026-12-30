@@ -603,7 +603,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=203;</script>
+<script>var APP_BUILD=204;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -670,7 +670,7 @@ let S={user:null,ans:{},bonus:{},joinClicked:false,week:{},t0:null,act:0,certs:{
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
 S.dirty=Object.assign({a:{},log:[],bon:{},certs:[]},S.dirty||{});
 // Akkaunt ikkala fanda bitta: kirish ma'lumoti kimyo holatidan olinadi va o'zgarsa, unga qaytarib yoziladi
-const SHF=["user","token","pending","lc","bk","kk","joinClicked","tgu","ref"],shJ=()=>JSON.stringify(SHF.map(k=>S[k]));let shS="";
+const SHF=["user","token","pending","lc","bk","kk","joinClicked","tgu","ref","src"],shJ=()=>JSON.stringify(SHF.map(k=>S[k]));let shS="";
 if(BIO){let c={};try{c=JSON.parse(localStorage.getItem(KEY0)||"{}")}catch(e){}if(S.token&&S.token!=c.token&&(c.token||!c.user))S={user:null,ans:{},bonus:{},week:{},t0:null,act:0,certs:{},token:null,dirty:{a:{},log:[],bon:{},certs:[]}};
   SHF.forEach(k=>{if(c[k]===undefined)delete S[k];else S[k]=c[k]});if(S.user)S.user={...S.user,adj:S.badj||0};S.kbsys=true;shS=shJ()}
 function shBack(){const j=shJ();if(j==shS)return;shS=j;try{let c=JSON.parse(localStorage.getItem(KEY0)||"{}");if(S.token&&c.token&&S.token!=c.token)c={};const a=(c.user||{}).adj||0;SHF.forEach(k=>{if(S[k]===undefined)delete c[k];else c[k]=S[k]});if(c.user)c.user={...c.user,adj:a};localStorage.setItem(KEY0,JSON.stringify(c))}catch(e){}}
@@ -861,8 +861,9 @@ async function pollOnce(){
 function startPoll(){clearInterval(pollT);pollT=setInterval(pollOnce,2000);pollOnce()}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&ob.step=="wait")pollOnce()});
 addEventListener("focus",()=>{if(ob.step=="wait")pollOnce()});
+const obG=()=>!!(API&&S.src&&!S.token&&!TGA);
 function onboarding(){
-  const app=document.getElementById('app');
+  if(ob.step==0&&obG())ob.step=3;const G=obG(),app=document.getElementById('app');
   const tiles=BIO?[["5–11","🧬","Genetika","#2B4BB8"],["8","🫀","Odam","#A83A4A"],["6","🌿","O'simlik","#1F7A3D"],["7","🦋","Zoologiya","#8A4B12"],["9","🔬","Hujayra","#6A3FC4"],["11","🌍","Ekologiya","#11806A"]]:[["1","H","Vodorod","#2B4BB8"],["2","He","Geliy","#6A3FC4"],["3","Li","Litiy","#11806A"],["4","Be","Berilliy","#B4521F"],["5","B","Bor","#2A6FC9"],["47","Ag","Kumush","#8A6A1A"]];
   let body="";
   if(ob.step==0) body=`<div class="ob-logo"><span>MK</span><div><b>Mendeleyev kundaligi</b><small>${BIO?"Biologiya":"Kimyo"} bo'yicha interaktiv kitoblar</small></div></div><div class="tiles">${tiles.map(([z,s,n,c],i)=>`<div class="tile" style="--tc:${c};animation-delay:${i*90}ms"><small>${z}</small><b>${s}</b><small>${n}</small></div>`).join('')}</div>
@@ -885,18 +886,18 @@ function onboarding(){
     ${ob.err?`<div class="err">${esc(ob.err)}</div>`:''}
     <a class="chan" href="${CHANNEL}" target="_blank" rel="noopener" data-act="ob-join"><div class="av">MK</div><div class="sp"><b>Mendeleyev kundaligi</b><div class="small" style="opacity:.8">t.me/mendelyevkundaligi</div></div><span style="font-weight:800;color:var(--gold)">A'zo bo'lish ›</span></a>
     <div class="sp"></div><button class="btn gold" data-act="ob-check">A'zolikni tekshirish</button><p class="note" style="color:#c9d2ee">Haqiqiy ilovada bot a'zolikni Telegram orqali tekshiradi. Namunada avval «A'zo bo'lish» bosilgani tekshiriladi.</p>`;
-  if(ob.step==3) body=`<div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div><h2 style="font-size:30px">Ism va familiyangiz</h2>
-    <p>Reyting jadvalida va ustoz panelida shu ism ko'rinadi.</p>${ob.err?`<div class="err">${esc(ob.err)}</div>`:''}
+  if(ob.step==3) body=`${G?`<div class="ob-logo"><span>MK</span><div><b>Mendeleyev kundaligi</b><small>${BIO?"Biologiya":"Kimyo"} bo'yicha interaktiv kitoblar</small></div></div>`:`<div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>`}<h2 style="font-size:30px">${G?"Ismingizni yozing":"Ism va familiyangiz"}</h2>
+    <p>${G?"Bepul. Shu ism reytingda ko'rinadi.":"Reyting jadvalida va ustoz panelida shu ism ko'rinadi."}</p>${ob.err?`<div class="err">${esc(ob.err)}</div>`:''}
     <form id="obf"><label class="field"><span>Ism</span><input id="ob-first" autocomplete="given-name" value="${esc(ob.first)}" required></label>
     <label class="field"><span>Familiya</span><input id="ob-last" autocomplete="family-name" value="${esc(ob.last)}"></label>
-    ${API?`<label class="field"><span>Guruh kodi (ustozingiz beradi, bo'lmasa bo'sh qoldiring)</span><input id="ob-group" autocapitalize="characters" placeholder="masalan: MINOR-3" value="${esc(ob.group||"")}"></label>`:''}
-    <button class="btn gold" type="submit" style="margin-top:8px">Boshlash</button></form>`;
+    ${API&&!G?`<label class="field"><span>Guruh kodi (ustozingiz beradi, bo'lmasa bo'sh qoldiring)</span><input id="ob-group" autocapitalize="characters" placeholder="masalan: MINOR-3" value="${esc(ob.group||"")}"></label>`:''}
+    <button class="btn gold" type="submit" style="margin-top:8px">Boshlash</button></form>${G?`<button class="btn ghost" data-act="ob-tg" style="margin-top:14px;color:#fff;border-color:rgba(255,255,255,.4)">Akkauntim bor: Telegram orqali kirish</button><p class="note" style="color:#c9d2ee"><a href="maxfiylik.html" style="color:inherit">Maxfiylik siyosati</a></p>`:""}`;
   app.innerHTML=`<div class="hero">${body}</div>`;if(window.NY)NY.ob();
   const f=document.getElementById('obf');
   if(f) f.addEventListener('submit',e=>{e.preventDefault();const a=$('#ob-first').value.trim(),b=$('#ob-last').value.trim();
     if(a.length<2){ob.first=a;ob.last=b;ob.err="Ismingizni kiriting.";return onboarding()}
     if(API){const g=($('#ob-group')||{value:""}).value.trim();const btn=f.querySelector('button');btn.disabled=true;
-      call("/me",{method:"POST",body:{first:a,last:b}}).then(async r=>{S.user=r.user;delete S.pending;save();fetch(API.replace(/\/api$/,"/tgapp/mine"),{method:"POST",headers:{"content-type":"application/json","x-session":S.token},body:"{}"}).catch(()=>{});
+      (obG()?prCall("",{src:S.src,first:a,last:b},"/mehmon").then(r=>{S.token=r.token;S.joinClicked=true;kdSeen=true;return r}):call("/me",{method:"POST",body:{first:a,last:b}})).then(async r=>{S.user=r.user;delete S.pending;save();fetch(API.replace(/\/api$/,"/tgapp/mine"),{method:"POST",headers:{"content-type":"application/json","x-session":S.token},body:"{}"}).catch(()=>{});
           if(g){try{const r2=await call("/me",{method:"POST",body:{group:g}});S.user=r2.user;save()}catch(e){setTimeout(()=>alert("Guruh kodi topilmadi. Uni keyinroq Profil bo'limida kiritishingiz mumkin."),300)}}
           view={name:"home"};render();flush()})
         .catch(e=>{btn.disabled=false;ob.first=a;ob.last=b;ob.group=g;ob.err=e.message||"Internetni tekshirib, qayta bosing.";onboarding()});return}
@@ -2770,6 +2771,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(!t
   else if(x=="fact-share"){shareTg("💡 Bilasizmi? "+t.dataset.f+"\n\n— Mendeleyev kundaligi")}
 });
 // taklif havolasi (?ref=ID) — ro'yxatdan o'tishda serverga yuboriladi
+// Instagram yoki YouTube'dan kelgan yangi odam (?m=ig, ?m=yt yoki o'sha saytdan o'tgan): Telegramsiz, ismini yozib kiradi (mehmon funksiyasi)
+try{if(!S.token&&!TGA){const m=new URLSearchParams(location.search).get("m"),h=(document.referrer.match(/^https?:\/\/([^\/]+)/)||[])[1]||"",z=/^(ig|yt)$/.test(m)?m:/(^|\.)instagram\.com$/.test(h)||/Instagram/.test(navigator.userAgent)?"ig":/(^|\.)(youtube\.com|youtu\.be)$/.test(h)?"yt":"";if(z&&S.src!=z){S.src=z;delete S.lc;save()}}}catch(e){}
 try{const rf=new URLSearchParams(location.search).get("ref");if(rf&&/^\d+$/.test(rf)&&!S.token){S.ref=+rf;save()}}catch(e){}
 
 // ---------- Kitob ko'rinishi: haqiqiy kitob betlari, savollar ustida belgilar ----------
