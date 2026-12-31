@@ -609,7 +609,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=217;</script>
+<script>var APP_BUILD=218;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -694,7 +694,7 @@ function progStats(p){let n=0,att=0,solved=0,coins=0,have=0;for(const b of BOOKS
   return {n,att,solved,coins,pct:n?Math.round(100*solved/n):0,done:have==p.books.length&&n>0&&att==n,prog:n?Math.round(100*att/n):0}}
 let syncT=null,syncing=false;
 function markDirty(secId,itemId){S.dirty.a[secId+"|"+itemId]=1;schedSync()}
-function schedSync(){if(!API||!S.token)return;clearTimeout(syncT);syncT=setTimeout(flush,1500)}
+function schedSync(){if(!API||!S.token)return;clearTimeout(syncT);syncT=setTimeout(flush,10000)}
 const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const fmtSec=s=>{const m=Math.floor((s||0)/60);return m<60?`${m} daqiqa`:`${Math.floor(m/60)} soat ${m%60} daqiqa`};
 let lastIn=Date.now();["pointerdown","keydown","touchstart","scroll","input"].forEach(e=>addEventListener(e,()=>{lastIn=Date.now()},{passive:true,capture:true}));
@@ -750,9 +750,9 @@ function secStats(sec){
 }
 function bookStats(b){let n=0,solved=0,coins=0,max=0;for(const s of b.sections){const t=secStats(s);n+=t.n;solved+=t.solved;coins+=t.coins;max+=t.max}return {n,solved,coins,max,pct:n?Math.round(100*solved/n):0}}
 function total(){const t=BOOKS.reduce((s,b)=>s+bookStats(b).coins,0)+xSum()+(Number(S.user&&S.user.adj)||0);return Math.max(0,Math.round(t*10)/10)}
-// onlayn holati, batl natijalari va kanal nazorati uchun har daqiqada serverga xabar
+// onlayn holati, batl natijalari va kanal nazorati uchun har 3 daqiqada serverga xabar
 async function ping(){if(!API||!S.token||!S.user||window.PV||document.visibilityState!="visible")return;try{const r=await call("/ping");const ch=(S.user.adj||0)!=(r.adj||0)||!!S.user.left!=!!r.left;S.user.adj=r.adj||0;if(BIO)S.badj=r.adj||0;S.user.left=!!r.left;save();if(ch&&["home","rank","me"].includes(view.name))render()}catch(e){}}
-setInterval(ping,60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")ping()});setTimeout(ping,3000);
+setInterval(ping,180000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible")ping()});setTimeout(ping,3000);
 function weekCoins(){const now=Date.now();let s=0;for(const sid in S.ans)for(const id in S.ans[sid]){const r=S.ans[sid][id];for(const g of (r.log||[]))if(now-g[0]<7*864e5)s+=g[1]}return s}
 
 // ---------- render shell ----------
@@ -915,8 +915,8 @@ function onboarding(){
 
 function isNY(){const d=new Date(),m=d.getMonth(),x=d.getDate();return (m==11&&x>=15)||(m==0&&x<=14)}
 function nyYear(){const d=new Date();return d.getMonth()==11?d.getFullYear()+1:d.getFullYear()}
-// bayram kunlari kirish oynasi kamida 1,9 soniya turadi
-const nyHold=()=>window.NY?Math.max(0,1900-(Date.now()-NY.t0)):0;
+// bayram kunlari kirish oynasi kamida 0,4 soniya turadi
+const nyHold=()=>window.NY?Math.max(0,400-(Date.now()-NY.t0)):0;
 function nyCard(){if(!isNY())return '';const y=nyYear();const pre=new Date().getMonth()==11;return `<div class="nycard"><div class="txt"><span class="yr">${y}</span><h3>${pre?'Yangi yil yaqinlashmoqda!':'Yangi yil muborak!'}</h3><p>${pre?`${y}-yilni yangi bilimlar va ko'p MenCoin bilan kutib oling!`:`${y}-yil sizga omad, bilim va yuqori natijalar olib kelsin!`}</p></div>${window.NY&&NY.ask?`<button class="nyask" style="position:relative;z-index:1;white-space:nowrap;margin-top:12px;border:0;border-radius:12px;background:#FFD452;color:#3A2800;font:inherit;font-weight:800;font-size:14px;padding:9px 14px">❄️ Qorni jonlantirish</button>`:''}<div class="tree">🎄</div><div class="garland">${'<i></i>'.repeat(12)}</div></div>`}
 function nyPop(){if(BIO)return;if(!fanX){fanNy=true;return}if(emHi&&view.name=="emoji")return;if(!isNY()||!S.user||view.name=="quiz")return;const k='ny'+nyYear();if(S[k])return;S[k]=1;save();const d=document.createElement('div');d.className='nypop';d.innerHTML=`<div class="box"><div class="big">🎄</div><h2>${new Date().getMonth()==11?'Yangi yil yaqin!':'Yangi yil muborak!'}</h2><p>${esc(S.user.first)}, ${nyYear()}-yil sizga yangi bilimlar, ilhom va yuqori natijalar olib kelsin! ✨</p><button class="btn" id="nyok" style="background:#FFD452;color:#3A2800">Rahmat! 🎉</button></div>`;document.body.appendChild(d);d.querySelector('#nyok').onclick=()=>d.remove();d.onclick=e=>{if(e.target==d)d.remove()}}
 let kdSeen=false; // ilova har ochilganda avval kundalik muqovasi chiqadi, keyin odatdagi bosh sahifa
@@ -975,8 +975,8 @@ function home0(part){if(!part&&h2On()){home2();return}
 // ---------- book ----------
 // ---------- Kirishi cheklangan o'quvchi: ilova faqat to'langan Premium bilan ochiladi (ro'yxat serverda, ustoz ruxsat beradi) ----------
 let blkAt=0;const blkOn=()=>!!(API&&S.token&&S.user&&S.user.role=="student"&&S.blk==String(S.token).slice(0,8));
-async function blkLd(){if(!API||!S.token||!S.user||window.PV||S.user.role!="student"||Date.now()-blkAt<60000)return;blkAt=Date.now();try{const d=await prCall("/blk",null,"/profil"),o=blkOn();if(typeof d.blk!="boolean")return;S.blk=d.blk?String(S.token).slice(0,8):"";if(o!=blkOn()){save();if(blkOn())RUN=null;render()}}catch(e){}}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)blkLd()});setInterval(()=>{if(!document.hidden)blkLd()},120000);
+async function blkLd(){if(!API||!S.token||!S.user||window.PV||S.user.role!="student"||Date.now()-blkAt<(blkOn()?60000:290000))return;blkAt=Date.now();try{const d=await prCall("/blk",null,"/profil"),o=blkOn();if(typeof d.blk!="boolean")return;S.blk=d.blk?String(S.token).slice(0,8):"";if(o!=blkOn()){save();if(blkOn())RUN=null;render()}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)blkLd()});setInterval(()=>{if(!document.hidden)blkLd()},300000);
 document.addEventListener("click",e=>{const t=e.target.closest("[data-blk]");if(!t)return;if(t.dataset.blk=="re"){blkAt=0;blkLd().then(()=>{if(blkOn())toastX("<b>Kirish hali yopiq</b><span>Premium olsangiz yoki ustozingiz ruxsat bersa ochiladi</span>")});return}if(!BIO){go({name:"prem"});return}try{sessionStorage.setItem("mk_fan","kimyo");localStorage.setItem("mk_fan","kimyo");sessionStorage.setItem("mk_go","prem")}catch(x){}location.reload()});
 function blkView(){document.querySelectorAll(".nypop").forEach(x=>x.remove());shell("Mendeleyev kundaligi","",`<div class="card" style="text-align:center;padding:24px 18px"><div style="font-size:46px">🔒</div><h2 style="margin:6px 0 8px">Kirish cheklangan</h2><p style="margin:0 0 14px">Telegram botimizni bloklagansiz, shuning uchun ustozingiz kirishni chekladi.${PLAY?" Ustozingizga murojaat qiling.":" Ilova sizga <b>Premium</b> bilan ochiladi."}</p>${PLAY?"":`<button class="btn gold" data-blk="prem">Premium olish</button>`}<button class="btn ghost" data-blk="re" style="margin-top:8px">Qayta tekshirish</button></div><p class="note">Natijalaringiz va MenCoinlaringiz saqlangan. Savolingiz bo'lsa, ustozingizga yozing.</p>`,{tab:"home"})}
 // ---------- Kitob qulfi (kimyo): 1-kitob hammaga ochiq; qolganlari 30-dekabrgacha kirganlarga, ustoz ochganlarga va Premium vaqtida ----------
@@ -3198,7 +3198,7 @@ function ptPop(c){const body=document.getElementById("ptbody"),pop=document.getE
 let BT={rows:null,loading:false,tab:"my",form:null,players:null,rank:null,msg:"",off:0};
 const hhmm=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
 const ddmm=t=>{const d=new Date(t),n=new Date();const tm=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);if(d.toDateString()==n.toDateString())return "Bugun";if(d.toDateString()==tm.toDateString())return "Ertaga";return `${String(d.getDate()).padStart(2,"0")}.${String(d.getMonth()+1).padStart(2,"0")}`};
-const isOn=t=>t&&Date.now()-t<3*60000;
+const isOn=t=>t&&Date.now()-t<5*60000;
 const seenTxt=t=>{if(t===undefined)return "";if(!t)return "hali kirmagan";if(isOn(t))return "onlayn";const m=Math.round((Date.now()-t)/60000);return m<60?`${m} daqiqa oldin`:m<1440?`${Math.round(m/60)} soat oldin`:`${Math.round(m/1440)} kun oldin`};
 const dot=t=>t===undefined?"":`<i class="odot ${isOn(t)?'on':''}" title="${seenTxt(t)}"></i>`;
 const bnow=()=>Date.now()+BT.off;
