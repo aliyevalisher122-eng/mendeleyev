@@ -623,7 +623,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=229;</script>
+<script>var APP_BUILD=230;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1427,14 +1427,32 @@ function secView(){
 }
 // ---------- Ingliz tili: kun so'zlari (test bo'limidagi w), talaffuz va foydali saytlar ----------
 function ingWords(sec){const n=+sec.id.split("s")[1],x=sec.w?sec:findSec(sec.id.replace(/s\d+$/,"s"+(n-10)));if(!x||!x.w)return "";const yz=!sec.w;
-  return `<div class="card"><${yz?"details":"div"}>${yz?`<summary><b>Kun so'zlarini ko'rish</b></summary>`:`<b style="font-size:18px">Avval so'zlarni o'rganing</b><div class="small mut" style="margin:4px 0 6px">Karnay tugmasi so'zni o'qib beradi. So'zning o'zini bossangiz, YouGlish'da jonli talaffuzini eshitasiz.</div>`}${x.w.map(([e,u,g])=>`<div class="igw"><button data-say="${esc(e)}. ${esc(g)}" aria-label="${esc(e)} talaffuzi">🔊</button><div><a href="https://youglish.com/pronounce/${encodeURIComponent(e)}/english" target="_blank" rel="noopener">${esc(e)}</a> <span>${esc(u)}</span><small>${esc(g)}</small></div></div>`).join("")}</${yz?"details":"div"}></div>`}
+  return `<div class="card"><${yz?"details":"div"}>${yz?`<summary><b>Kun so'zlarini ko'rish</b></summary>`:`<b style="font-size:18px">Avval so'zlarni o'rganing</b><div class="small mut" style="margin:4px 0 6px">Karnayni bossangiz, so'z aytiladi. So'zning o'zini bossangiz, YouGlish videolari ochiladi.</div>`}${x.w.map(([e,u,g])=>`<div class="igw"><button data-say="${esc(e)}" aria-label="${esc(e)} talaffuzi">🔊</button><div><a href="https://youglish.com/pronounce/${encodeURIComponent(e)}/english" target="_blank" rel="noopener">${esc(e)}</a> <span>${esc(u)}</span><small>${esc(g)}</small></div></div>`).join("")}</${yz?"details":"div"}><details class="small mut ovm" style="margin-top:12px"><summary>Ovozlar manbasi</summary><div></div></details></div>`}
 const INGS=[["youglish.com","🗣","YouGlish","So'zning jonli talaffuzi"],["elllo.org","🎧","ELLLO","Tinglash darslari, A1–C1"],["writeandimprove.com","✍️","Write & Improve","Yozgan matningizni tekshiradi"],["lyricstraining.com","🎵","LyricsTraining","Qo'shiq orqali tinglash"],["ludwig.guru","🔎","Ludwig","Gapingizga o'xshash misollar"]];
 const ingSites=()=>`<h2 class="sec">Foydali saytlar</h2><div class="card l2 igs">${INGS.map(([u,i,n,t])=>`<a href="https://${u}" target="_blank" rel="noopener"><i>${i}</i><span>${n}<small>${t}</small></span>›</a>`).join("")}</div>`;
 // Matematika: darslik ilovaga yuklanmaydi, tugma uni jdpu.uz saytida ochadi. Testlar o'zimizniki
 const matBook=()=>`<h2 class="sec">Darslik</h2><div class="card l2 igs"><a href="https://jdpu.uz/wp-content/uploads/2020/08/Matematikadan-qollanma-1-qism.-%D0%A3%D1%81%D0%BC%D0%BE%D0%BD%D0%BE%D0%B2.pdf" target="_blank" rel="noopener"><i>📘</i><span>Matematikadan qo'llanma, 1-qism<small>F. Usmonov, R. Isomov, B. Xo'jayev. jdpu.uz saytida ochiladi</small></span>›</a></div>`;
 const ttsOk=()=>!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
 function ingSay(t){const y=window.speechSynthesis;if(!ttsOk())return false;y.cancel();const m=new SpeechSynthesisUtterance(t),v=y.getVoices().filter(z=>/^en/i.test(z.lang));m.lang="en-US";m.rate=.85;if(v.length)m.voice=v.find(z=>/en[-_]US/i.test(z.lang))||v[0];y.speak(m);return true}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b&&!ingSay(b.dataset.say))toastX("<b>Bu qurilmada ovoz yo'q</b><span>So'zning o'zini bosib, YouGlish'da eshiting</span>")});
+// Karnay: jonli odam ovozi Wikimedia Commons'dan (En-us-/En-uk- fayllari), topilmasa telefon ovozi. OVZ: so'z -> [fayl, muallif, litsenziya] yoki 0 (ovozi yo'q)
+const OVZ=(()=>{try{return JSON.parse(localStorage.getItem("mk_ovoz"))||{}}catch(e){return {}}})(),ovW=t=>String(t).split(" ").filter(Boolean),ovA=new Audio();let ovP=null,ovN=0;
+async function ovGet(L){const q=[...new Set(L.flatMap(ovW))].filter(x=>OVZ[x]===undefined);
+  for(let i=0;i<q.length;i+=25){const c=q.slice(i,i+25),T=c.flatMap(x=>[`File:En-us-${x}.ogg`,`File:En-uk-${x}.ogg`]);
+    const r=await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=imageinfo&iiprop=url%7Cextmetadata&iiextmetadatafilter=LicenseShortName%7CArtist&titles="+encodeURIComponent(T.join("|")),{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});
+    if(!r.ok)throw new Error("ovoz "+r.status);const j=await r.json();if(!j.query)throw new Error("ovoz");const M={};(j.query.pages||[]).forEach(p=>{const f=p.imageinfo&&p.imageinfo[0];if(f){const m=f.extmetadata||{},d=new DOMParser().parseFromString((m.Artist||{}).value||"","text/html");M[p.title]=[f.url.split("?")[0],d.body.textContent.trim().slice(0,60),(m.LicenseShortName||{}).value||""]}});
+    c.forEach(x=>{OVZ[x]=M[`File:En-us-${x}.ogg`]||M[`File:En-uk-${x}.ogg`]||0})}
+  if(q.length)try{localStorage.setItem("mk_ovoz",JSON.stringify(OVZ))}catch(e){}}
+const ovPre=()=>{if(!ING||ovP)return;const L=[...document.querySelectorAll("#app [data-say]")].map(b=>b.dataset.say);if(L.flatMap(ovW).some(x=>OVZ[x]===undefined))ovP=ovGet(L).catch(()=>{}).finally(()=>{ovP=null})};
+// mp3 nusxasi hamma telefonda ishlaydi, u bo'lmasa asl ogg
+const ovPlay=(u,n)=>new Promise((ok,no)=>{const S=[u.replace("/commons/","/commons/transcoded/")+"/"+u.split("/").pop()+".mp3",u];const go=()=>{const x=S.shift();if(!x||n!=ovN){no(new Error("ovoz"));return}let done=0;const bad=()=>{if(!done){done=1;go()}};ovA.onended=()=>{done=1;ok()};ovA.onerror=bad;ovA.src=x;const p=ovA.play();if(p)p.catch(bad)};go()});
+async function ovSay(t){const n=++ovN;ovA.pause();if(ttsOk())window.speechSynthesis.cancel();const W=ovW(t);let net=false;
+  try{if(W.some(x=>OVZ[x]===undefined)){if(ovP)await ovP;await ovGet([t])}}catch(e){net=true}
+  if(n!=ovN)return;
+  if(W.every(x=>OVZ[x])){try{for(const x of W){await ovPlay(OVZ[x][0],n);if(n!=ovN)return}return}catch(e){if(n!=ovN)return;net=true}}
+  if(ingSay(t))return;toastX(net?"<b>Ovoz yuklanmadi</b><span>Internetni tekshirib, qayta bosing</span>":"<b>Bu so'zning ovozi yo'q</b><span>So'zning o'zini bosib, YouGlish'da eshiting</span>")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)ovSay(b.dataset.say)});
+if(ING)new MutationObserver(ovPre).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("toggle",e=>{const d=e.target;if(!d.classList||!d.classList.contains("ovm")||!d.open)return;const L=[...new Set([...d.parentElement.querySelectorAll("[data-say]")].flatMap(b=>ovW(b.dataset.say)))].filter(x=>OVZ[x]);d.lastElementChild.innerHTML="Wikimedia Commons. "+L.map(x=>`<a href="https://commons.wikimedia.org/wiki/File:${esc(OVZ[x][0].split("/").pop())}" target="_blank" rel="noopener">${esc(x)}</a>: ${esc(OVZ[x][1])}, ${esc(OVZ[x][2])}`).join("; ")},true);
 // Tinglash bo'limi (b46): ELLLO darsiga havola, savollar o'zimizniki
 const ingLk=sec=>sec.lk?`<div class="card"><b style="font-size:18px">🎧 Avval tinglang</b><p class="small mut" style="margin:4px 0 12px">${esc(sec.lk[2])}. Dars ELLLO saytida ochiladi. 2 marta tinglab, keyin savollarga javob bering.</p><a class="btn" href="${esc(sec.lk[0])}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">ELLLO'da tinglash, ${esc(sec.lk[1])}</a></div>`:"";
 // Bugungi so'zlar: hali topilmagan birinchi 5 ta so'z; tinglash va haftalik yozish kartalari
