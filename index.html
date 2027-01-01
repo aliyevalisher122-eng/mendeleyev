@@ -623,7 +623,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=238;</script>
+<script>var APP_BUILD=239;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1456,9 +1456,11 @@ if(ING)new MutationObserver(ovPre).observe(document.documentElement,{childList:t
 document.addEventListener("toggle",e=>{const d=e.target;if(!d.classList||!d.classList.contains("ovm")||!d.open)return;const L=[...new Set([...d.parentElement.querySelectorAll("[data-say]")].flatMap(b=>ovW(b.dataset.say)))].filter(x=>OVZ[x]);d.lastElementChild.innerHTML="Wikimedia Commons. "+L.map(x=>`<a href="https://commons.wikimedia.org/wiki/File:${esc(OVZ[x][0].split("/").pop())}" target="_blank" rel="noopener">${esc(x)}</a>: ${esc(OVZ[x][1])}, ${esc(OVZ[x][2])}`).join("; ")},true);
 // ---------- Rus tili: voqea (suhbat), eslab gapirish va gaplar. Ovoz telefonning ruscha ovozidan (ru-RU) ----------
 const rusV=()=>ttsOk()?window.speechSynthesis.getVoices().filter(z=>/^ru/i.test(z.lang)):[];
-function rusSay(t,end){const y=window.speechSynthesis;if(!ttsOk()||y.getVoices().length&&!rusV().length){if(!end)toastX("<b>Telefonda ruscha ovoz yo'q</b><span>Sozlamalardan ruscha nutq ovozini o'rnating yoki ilovani Chrome'da oching</span>");return false}
+function rusSay(t,end){const y=window.speechSynthesis;if(!ttsOk()||y.getVoices().length&&!rusV().length){if(!end)toastX("<b>Telefonda ruscha ovoz yo'q</b><span>Telefon sozlamalaridan ruscha nutq ovozini o'rnating</span>");return false}
   const m=new SpeechSynthesisUtterance(t),v=rusV();m.lang="ru-RU";m.rate=.85;if(v.length)m.voice=v[0];if(end)m.onend=end;else y.cancel();y.speak(m);return true}
-const rsB=t=>`<button data-rsay="${esc(t)}" aria-label="Tinglash: ${esc(t)}">🔊</button>`,rsL=(r,u,x)=>`<div class="rsl">${rsB(r)}<div><b>${esc(x||r)}</b><small>${esc(u)}</small></div></div>`;
+// APK va Telegram ichida nutq ovozi yo'q: tinglash sahifasi (ovoz.html) "ovoz" funksiyasi orqali brauzerda ochiladi
+const rsOv=n=>ttsOk()?"":`<a class="btn gold" href="${API.replace(/\/api$/,"/ovoz")}?d=${n}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin:10px 0 4px">🔊 Ovozi bilan tinglash</a><div class="small mut">Dars brauzerda ovoz bilan ochiladi. Tinglab bo'lgach, shu yerga qayting.</div>`;
+const rsB=t=>!ttsOk()?"":`<button data-rsay="${esc(t)}" aria-label="Tinglash: ${esc(t)}">🔊</button>`,rsL=(r,u,x)=>`<div class="rsl">${rsB(r)}<div><b>${esc(x||r)}</b><small>${esc(u)}</small></div></div>`;
 // Takror: shu darsdan 8 ta gap, oldingi 1-, 3- va 6-darslardan 2 tadan
 const rsQ=sec=>{const n=+sec.id.split("s")[1],L=sec.w.map(w=>[w[1],w[0]]);[1,3,6].forEach(k=>{const p=n>k&&findSec("b61s"+(n-k));if(p)L.push(...p.w.slice().sort(()=>Math.random()-.5).slice(0,2).map(w=>[w[1],w[0]]))});return L};
 let RT=null,rsT=0;
@@ -1468,7 +1470,7 @@ function rusTr(){if(!RT)return `<div class="rst"><button class="btn gold" data-r
 function rusDraw(){const e=document.getElementById("rut");clearTimeout(rsT);if(!e)return;e.innerHTML=rusTr();if(RT&&RT.q[RT.i]&&!RT.ok)rsT=setTimeout(rusSee,4000)}
 function rusSee(){if(!RT||!document.getElementById("rut")||!RT.q[RT.i])return;RT.ok=1;rusDraw();rusSay(RT.q[RT.i][1])}
 function rusSec(sec){clearTimeout(rsT);RT=null;if(!sec.d){const x=findSec("b61s"+(sec.id.split("s")[1]-10));return x?`<div class="card"><details><summary><b>Dars gaplarini ko'rish</b></summary>${x.w.map(w=>rsL(w[0],w[1],w[2])).join("")}</details></div>`:""}
-  return `<div class="card"><b style="font-size:18px">1. Voqeani tinglang</b><button class="btn ghost" data-rall="${sec.id}" style="margin:10px 0 4px">▶ Hammasini tinglash</button>${sec.d.map(([k,r,u])=>`<div class="rsl">${rsB(r)}<div><small>${esc(k)}</small><b>${esc(r)}</b><small>${esc(u)}</small></div></div>`).join("")}<div class="rsh"><b>${esc(sec.h[0])}</b><small>${esc(sec.h[1])}</small></div></div>
+  return `<div class="card"><b style="font-size:18px">1. Voqeani tinglang</b>${rsOv(+sec.id.split("s")[1])||`<button class="btn ghost" data-rall="${sec.id}" style="margin:10px 0 4px">▶ Hammasini tinglash</button>`}${sec.d.map(([k,r,u])=>`<div class="rsl">${rsB(r)}<div><small>${esc(k)}</small><b>${esc(r)}</b><small>${esc(u)}</small></div></div>`).join("")}<div class="rsh"><b>${esc(sec.h[0])}</b><small>${esc(sec.h[1])}</small></div></div>
   <div class="card"><b style="font-size:18px">2. Takrorlang</b><div class="small mut" style="margin:4px 0 6px">Har gapni tinglab, ortidan 3 marta ayting. Belgi urg'uni ko'rsatadi.</div>${sec.w.map(w=>rsL(w[0],w[1],w[2])).join("")}<p class="small" style="margin:10px 0 0">💡 ${esc(sec.nt)}</p></div>
   <div class="card"><b style="font-size:18px">3. Eslab gapiring</b><div class="small mut" style="margin:4px 0 6px">O'zbekchasini o'qing va 4 soniyada ruschasini ayting.</div><div id="rut">${rusTr()}</div></div>`}
 function rusHome(){const L=(BOOKS[0]||{sections:[]}).sections.filter(x=>x.d),x=L.find(s=>secStats(s).pct<100)||L[0];if(!x)return "";const p=L[L.indexOf(x)-1];

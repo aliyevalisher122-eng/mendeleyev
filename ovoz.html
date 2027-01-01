@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Rus tili: tinglash</title>
+<style>
+@font-face{font-family:Manrope;font-weight:500;src:url(fonts/manrope-latin-500-normal.woff2)}@font-face{font-family:Manrope;font-weight:800;src:url(fonts/manrope-latin-800-normal.woff2)}
+:root{--bg:#F3F5FB;--card:#fff;--ink:#13182B;--mut:#58607A;--line:#DFE4F0;--navy:#13235B;--gold:#F5B301}
+@media(prefers-color-scheme:dark){:root{--bg:#0D1326;--card:#18203A;--ink:#F1F4FF;--mut:#A9B2CF;--line:#2B3557}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Manrope,system-ui,sans-serif}header{background:var(--navy);color:#fff;padding:22px 16px}header h1{margin:0;font-size:24px}header small{opacity:.85;font-size:14px}
+main{max-width:560px;margin:auto;padding:16px}select,.b{font:inherit;width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-weight:800;margin-bottom:10px}.b{cursor:pointer}.g{background:var(--gold);border-color:var(--gold);color:#2B1E00}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:6px 0 16px}.c h2{font-size:18px;margin:0 0 6px}.r{display:flex;gap:12px;width:100%;text-align:left;padding:10px 6px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;cursor:pointer}.r.on{background:#F5B30133}.r i{font-style:normal;font-size:22px}.r b{display:block;font-size:18px}.r small{color:var(--mut);font-size:14px}.w{background:#FFF1C9;color:#3A2800;border-radius:14px;padding:14px;margin-bottom:12px}button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style></head><body><header><h1>Rus tili: tinglash</h1><small>Mendeleyev kundaligi</small></header>
+<main><div id="w" class="w" hidden></div><select id="s" aria-label="Darsni tanlang"></select><button class="b g" id="all">▶ Hammasini tinglash</button><button class="b" id="rep">🗣 Tinglab takrorlash</button><div id="l">Yuklanmoqda…</div><p style="color:var(--mut);font-size:14px">Testlar va MenCoin ilovada. Tugatgach, ilovaga qayting.</p></main>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),Y=window.speechSynthesis;let D=[],run=0,tm=0;
+const ru=()=>Y?Y.getVoices().filter(v=>/^ru/i.test(v.lang)):[];
+function warn(){const n=!Y?"Bu brauzerda nutq ovozi yo'q. Sahifani Chrome'da oching.":Y.getVoices().length&&!ru().length?"Telefonda ruscha ovoz o'rnatilmagan. Sozlamalarda «Matnni nutqqa aylantirish» bo'limini toping, Google ovozlaridan «Русский»ni yuklang va sahifani yangilang.":"";$("w").textContent=n;$("w").hidden=!n;return !!n}
+function say(t,end){const m=new SpeechSynthesisUtterance(t),v=ru()[0];m.lang="ru-RU";m.rate=.85;if(v)m.voice=v;let d=0;const f=()=>{if(!d){d=1;end&&end()}};m.onend=f;m.onerror=e=>{if(!/interrupted|canceled/.test(e.error))f()};window.__m=m;Y.speak(m)}
+function stop(){run++;clearTimeout(tm);if(Y)Y.cancel();document.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));$("all").textContent="▶ Hammasini tinglash";$("rep").textContent="🗣 Tinglab takrorlash"}
+function play(L,gap){const me=run;const go=i=>{if(me!=run)return;document.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));const e=L[i];if(!e){stop();return}e.classList.add("on");if(L.length>1)e.scrollIntoView({block:"center",behavior:"smooth"});say(e.dataset.t,()=>{if(me==run)tm=setTimeout(()=>go(i+1),gap(e.dataset.t))})};go(0)}
+function draw(){stop();const s=D[$("s").value-1],R=(t,a,b,k)=>`<button class="r" data-t="${esc(t)}"><i>🔊</i><span>${k?`<small>${esc(k)}</small>`:""}<b>${esc(a)}</b><small>${esc(b)}</small></span></button>`;
+$("l").innerHTML=`<div class="c"><h2>Voqea</h2>${s.d.map(x=>R(x[1],x[1],x[2],x[0])).join("")}${R(s.h[0],s.h[0],s.h[1])}</div><div class="c" id="g"><h2>Dars gaplari</h2>${s.w.map(x=>R(x[0],x[2],x[1])).join("")}</div>`}
+document.addEventListener("click",e=>{const r=e.target.closest(".r"),b=e.target.closest("#all,#rep");if(!r&&!b)return;if(warn())return;if(r){stop();play([r],()=>0);return}const was=b.textContent[0]=="■";stop();if(was)return;b.textContent="■ To'xtatish";if(b.id=="all")play([...document.querySelectorAll(".r")],()=>500);else play([...document.querySelectorAll("#g .r")],t=>2000+t.length*90)});
+fetch("data/b61.json?v=1").then(r=>r.json()).then(j=>{D=j.sections.filter(x=>x.d);$("s").innerHTML=D.map((x,i)=>`<option value="${i+1}">${esc(x.title)}</option>`).join("");const d=+new URLSearchParams(location.search).get("d");$("s").value=D[d-1]?d:1;$("s").onchange=draw;draw();setTimeout(warn,1200)}).catch(()=>{$("l").textContent="Dars yuklanmadi. Internetni tekshirib, sahifani yangilang."});
+addEventListener("pagehide",()=>Y&&Y.cancel());
+</script></body></html>
