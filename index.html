@@ -623,7 +623,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=227;</script>
+<script>var APP_BUILD=228;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -2305,7 +2305,7 @@ const EXK={abt:{t:"Abituriyentlar",i:"🎓",c:"#2546B0",min:60,sub:"Kirish imtih
  srt:{t:"Sertifikatchilar",i:"📜",c:"#8A3FB5",min:120,sub:"Kitoblardan 40 ta savol, 120 daqiqa",w:{atom:3,elek:3,bog:3,sinf:4,mol:3,ulush:2,zich:2,gaz:3,reak:3,eruv:2,foiz:2,molar:2},o:{elek:1,zich:1,gaz:1,reak:1,eruv:1,foiz:1,molar:1,oqr:1},lv:[.1,.5,.4]}};
 if(BIO){const n=BIOC.books.length;EXK.abt.w={};EXK.srt.w={};EXK.srt.o={};BIOC.books.forEach((b,i)=>{EXK.abt.w[b]=i<30-2*n?3:2;EXK.srt.w[b]=3;if(i<40-3*n)EXK.srt.o[b]=1})}
 // Biologiyada variantlar kitob nomi bilan ko'rsatiladi
-const abN=v=>v>83?v-3:v,vNm=v=>BIO?BIOV[v-1]:srN(v)+"-variant",aNm=v=>BIO?(d=>BIOS[d[0]]+", "+(v-BIOD.findIndex(x=>x[0]==d[0]))+"-variant")(BIOD[v-1]):v>80&&v<84?`Yangi tipdagi ${v-80}-variant`:abN(v)+"-variant";
+const abN=v=>v<84?v:v<88?v-3:AB2.includes(v)?85+AB2.indexOf(v):v-3+AB2.length,vNm=v=>BIO?BIOV[v-1]:srN(v)+"-variant",aNm=v=>BIO?(d=>BIOS[d[0]]+", "+(v-BIOD.findIndex(x=>x[0]==d[0]))+"-variant")(BIOD[v-1]):v>80&&v<84?`Yangi tipdagi ${v-80}-variant`:abN(v)+"-variant";
 const EXD=[["A+",70],["A",65],["B+",60],["B",55],["C+",50],["C",46]],exG=(k,e)=>(e=="abt"?EXA:EXG).find(x=>x[0]==k)||EXG.concat(EXA).find(x=>x[0]==k);
 // Boshlang'ich daraja, 5–8: abituriyentlarda guruh oxirida, sertifikatchilarda tayyorgarlik uchun ham ko'rinadi
 const AB2=[94,95,96,97];
