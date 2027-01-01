@@ -623,7 +623,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=225;</script>
+<script>var APP_BUILD=226;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1424,7 +1424,7 @@ function secView(){
 }
 // ---------- Ingliz tili: kun so'zlari (test bo'limidagi w), talaffuz va foydali saytlar ----------
 function ingWords(sec){const n=+sec.id.split("s")[1],x=sec.w?sec:findSec(sec.id.replace(/s\d+$/,"s"+(n-10)));if(!x||!x.w)return "";const yz=!sec.w;
-  return `<div class="card"><${yz?"details":"div"}>${yz?`<summary><b>Kun so'zlarini ko'rish</b></summary>`:`<b style="font-size:18px">Avval so'zlarni o'rganing</b><div class="small mut" style="margin:4px 0 6px">Karnay tugmasi so'zni o'qib beradi. So'zning o'zini bossangiz, YouGlish'da jonli talaffuzini eshitasiz.</div>`}${x.w.map(([e,u,g])=>`<div class="igw"><button data-say="${esc(e)}. ${esc(g)}" aria-label="${esc(e)} talaffuzi">🔊</button><div><a href="https://youglish.com/pronounce/${encodeURIComponent(e)}/english" target="_blank" rel="noopener">${esc(e)}</a> <span>${esc(u)}</span><small>${esc(g)}</small></div></div>`).join("")}</${yz?"details":"div"}><div class="small mut" style="margin-top:10px">So'zlar tanlovi: Miss Mushtari, «1000 ta eng kerakli inglizcha so'z».</div></div>`}
+  return `<div class="card"><${yz?"details":"div"}>${yz?`<summary><b>Kun so'zlarini ko'rish</b></summary>`:`<b style="font-size:18px">Avval so'zlarni o'rganing</b><div class="small mut" style="margin:4px 0 6px">Karnay tugmasi so'zni o'qib beradi. So'zning o'zini bossangiz, YouGlish'da jonli talaffuzini eshitasiz.</div>`}${x.w.map(([e,u,g])=>`<div class="igw"><button data-say="${esc(e)}. ${esc(g)}" aria-label="${esc(e)} talaffuzi">🔊</button><div><a href="https://youglish.com/pronounce/${encodeURIComponent(e)}/english" target="_blank" rel="noopener">${esc(e)}</a> <span>${esc(u)}</span><small>${esc(g)}</small></div></div>`).join("")}</${yz?"details":"div"}></div>`}
 const INGS=[["youglish.com","🗣","YouGlish","So'zning jonli talaffuzi"],["elllo.org","🎧","ELLLO","Tinglash darslari, A1–C1"],["writeandimprove.com","✍️","Write & Improve","Yozgan matningizni tekshiradi"],["lyricstraining.com","🎵","LyricsTraining","Qo'shiq orqali tinglash"],["ludwig.guru","🔎","Ludwig","Gapingizga o'xshash misollar"]];
 const ingSites=()=>`<h2 class="sec">Foydali saytlar</h2><div class="card l2 igs">${INGS.map(([u,i,n,t])=>`<a href="https://${u}" target="_blank" rel="noopener"><i>${i}</i><span>${n}<small>${t}</small></span>›</a>`).join("")}</div>`;
 const ttsOk=()=>!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
