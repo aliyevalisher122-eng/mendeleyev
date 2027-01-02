@@ -623,7 +623,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=260;</script>
+<script>var APP_BUILD=261;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -974,7 +974,7 @@ function home2(){try{markActive();streakCheck();achCheck()}catch(e){}
   <div class="card c2"><h2>Bugungi vazifalar</h2>${ts.map(t=>`<button class="t2 ${t.done?"ok":""}" ${TG(t)}><i>${t.done?"✓":TI[t.id]||"✏️"}</i><div class="sp"><span>${t.t}</span><div class="bar"><b style="width:${Math.round(100*t.cur/t.n)}%"></b></div></div><small>${t.cur}/${t.n} ›</small></button>`).join("")}<button class="ch2 ${dn==3&&!op?"go":""}" data-x="chest" ${dn<3||op?"disabled":""}><img src="gifts/chest.webp" width="260" height="217" alt=""><span>${op?`<b>Sandiq ochildi</b>+${fmtC(S.bonus["x:day:"+tDay()])} coin oldingiz`:dn==3?"<b>Sandiq tayyor!</b>Bosing va coinni oling":`<b>${dn}/3 bajarildi</b>Uchalasi bajarilsa, sandiqda 5–15 coin bor`}</span></button></div><h2 class="sec">${RUS?"Razgovor darslari":ING?"Kunlik so'zlar":MAT?"Matematika boblari":BIO?"Biologiya kitoblari":"Kitoblar"}</h2>${BIO&&!ING&&!MAT&&!RUS?tbTabs():""}`;
   if(BIO&&bkTb)h+=tbShelf();else BOOKS.forEach(b=>{const t=bookStats(b),i=+b.id.slice(1);h+=`<button class="book" data-book="${b.id}"><div class="cover" style="${COVC[i-1]||''}"><small>${CN(i)}</small><b>${ELS[i-1]||''}</b><small>${CB(b.id)}</small></div><div class="sp"><h3>${kitShut(b.id)?"🔒 ":""}${esc(b.part)}</h3><div class="small mut">${esc(b.subtitle)}</div><div class="row small" style="margin:8px 0 6px"><b>${t.pct}%</b><span class="mut">o'zlashtirildi</span></div><div class="bar"><b style="width:${t.pct}%"></b></div></div></button>`});
   if(ING)h+=ingSites();if(MAT)h+=matBook();
-  h+=`<h2 class="sec">Yana</h2><div class="card l2"><button data-x="go" data-v="hub"><i>🎮</i><span>O'yinlar, turnir va sertifikatlar</span>›</button>${kdOn()?`<button data-kd="ban"><i>📔</i><span>Yo'qolgan kundalik hikoyasi</span>›</button>`:""}${BIO?"":`<button data-x="go" data-v="invite"><i>🤝</i><span>Do'stni chaqirish</span>›</button>`}</div>`;
+  h+=`<h2 class="sec">Yana</h2><div class="card l2">${BIO?"":`<button data-org="1"><i>⚗️</i><span>Organik kimyo<small class="igsm">10-sinf darsligidagi reaksiyalar, mashqlar va laboratoriyalar</small></span>›</button>`}<button data-x="go" data-v="hub"><i>🎮</i><span>O'yinlar, turnir va sertifikatlar</span>›</button>${kdOn()?`<button data-kd="ban"><i>📔</i><span>Yo'qolgan kundalik hikoyasi</span>›</button>`:""}${BIO?"":`<button data-x="go" data-v="invite"><i>🤝</i><span>Do'stni chaqirish</span>›</button>`}</div>`;
   shell("","",h,{tab:"home"});
   document.querySelector(".top").innerHTML=`<div class="h2t"><h1>${S.user.first.length>7?"":"Salom, "}${esc(S.user.first)}!</h1>${emMe()}<span>🔥 ${streak()}</span><span><i>MC</i>${fmtC(Math.floor(total()))}</span><button data-tab="bat" aria-label="Batl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON.bat}</svg></button></div>`}
 function home0(part){if(!part&&h2On()){home2();return}
