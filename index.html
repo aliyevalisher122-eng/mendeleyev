@@ -623,7 +623,7 @@ sub,sup{font-size:.72em;line-height:0}
  .kcv>.ksc{width:calc(100% - var(--kg));margin:0 0 0 var(--kg)}.kcb{padding:24px var(--kg) 24px 0}
 }
 </style>
-<script>var APP_BUILD=263;</script>
+<script>var APP_BUILD=264;</script>
 <script>window.MK_API='https://qgqyrgqntplzhwixswhu.supabase.co/functions/v1/api';</script><script>
 {
 const C={"oson":1,"o'rta":2,"qiyin":3}, RC={"oson":0.1,"o'rta":0.2,"qiyin":0.3};
@@ -1554,13 +1554,17 @@ function orgMol(z){try{z=z.replace(/[=≡]/g,"");const st=[{}];let i=0;const add
     const m=z.slice(i).match(/^([A-Z][a-z]?)(\d*)/);if(!m)return null;add(st[st.length-1],m[1],m[2]?+m[2]:1);i+=m[0].length}
   const o=st[0];return Object.keys(o).sort().map(e=>e+o[e]).join("")}catch(e){return null}}
 const orgMs=a=>a.slice().sort().join("|");
+function orgPerm(a){return a.length<2?[a]:a.flatMap((x,i)=>orgPerm(a.slice(0,i).concat(a.slice(i+1))).map(p=>[x,...p]))}
+function orgCat(inp,exp){if(!exp.length||exp.length>4)return false;const s=orgSub(inp).replace(/[↓↑\s–\-—+]/g,""),E=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  return orgPerm(exp).some(p=>new RegExp("^"+p.map(z=>"\\d*n?"+E(z)).join("")+"$").test(s))}
 function orgChk(){const S=orgS;if(!S)return;const inp=S.tk.join("");const got=orgTerms(inp),exp=orgExp(S.q[1]),known=orgTerms(orgRhs(S.q[0]).replace("?","")),miss=exp.filter(z=>!known.includes(z)),R=document.getElementById("orgres");
   if(!got.length){R.innerHTML=`<div class="orgr w">Avval mahsulotlarni yozing</div>`;return}
   const ok=orgMs(got)==orgMs(exp)||(known.length&&orgMs(got)==orgMs(miss));
   const mm=a=>orgMs(a.map(orgMol)),near=!ok&&(mm(got)==mm(exp)||(known.length&&mm(got)==mm(miss)));
-  if(ok||near){const D=orgDone();D[S.t+":"+S.i]=1;try{localStorage.setItem("orgDone",JSON.stringify(D))}catch(e){}}
-  R.innerHTML=`<div class="orgr ${ok?"g":near?"y":"r"}"><b>${ok?"To'g'ri! ✓":near?"Tarkibi to'g'ri ✓ Tuzilish formulasini solishtiring:":"Xato. To'g'ri javob:"}</b>${ok?"":`<div class="orgeq">${orgF(S.q[1])}</div>`}${ok||near?`<button class="btn gold" data-orgnx="1" style="margin-top:10px">Keyingi mashq ›</button>`:`<button class="btn ghost" data-ok="cl" style="margin-top:10px">Qaytadan yozish</button>`}</div>`;
-  const kb=document.querySelector(".orgkb");if(kb)kb.classList.toggle("fin",ok||near)}
+  const np=!ok&&!near&&(orgCat(inp,exp)||(known.length&&orgCat(inp,miss)));
+  if(ok||near||np){const D=orgDone();D[S.t+":"+S.i]=1;try{localStorage.setItem("orgDone",JSON.stringify(D))}catch(e){}}
+  R.innerHTML=`<div class="orgr ${ok?"g":near?"y":"r"}"><b>${ok?"To'g'ri! ✓":np?"To'g'ri! ✓ Faqat moddalar orasiga «+» qo'yishni unutmang":near?"Tarkibi to'g'ri ✓ Tuzilish formulasini solishtiring:":"Xato. To'g'ri javob:"}</b>${ok?"":`<div class="orgeq">${orgF(S.q[1])}</div>`}${ok||near||np?`<button class="btn gold" data-orgnx="1" style="margin-top:10px">Keyingi mashq ›</button>`:`<button class="btn ghost" data-ok="cl" style="margin-top:10px">Qaytadan yozish</button>`}</div>`;
+  const kb=document.querySelector(".orgkb");if(kb)kb.classList.toggle("fin",ok||near||np)}
 function orgDisp(){const S=orgS,el=document.getElementById("orgin");if(!S||!el)return;const s=S.tk.join("");
   el.innerHTML=s?orgF(s.replace(/([A-Za-z)\]])(\d+|n)/g,(m,a,b)=>a+[...b].map(c=>c=="n"?"ₙ":"₀₁₂₃₄₅₆₇₈₉"[+c]).join("")))+'<i class="cur"></i>':'<span class="ph">Pastdagi tugmalar bilan yozing</span><i class="cur"></i>';const r=document.getElementById("orgres");if(r)r.innerHTML=""}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-orgnx]");if(!b||!orgS)return;const x=ORG.ch.flatMap(c=>c.tp).find(z=>z.n==orgS.t),n=(x.mq||[]).length;if(orgS.i+1<n)go({name:"org",t:orgS.t,m:"m",i:orgS.i+1});else{toastX("<b>Mashqlar tugadi</b><span>Keyingi mavzuga o'ting</span>")}});
